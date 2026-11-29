@@ -25,9 +25,9 @@ struct GoalCelebrationModifier: ViewModifier {
     @State private var dismissTask: Task<Void, Never>?
 
     private static let appearDelay: Duration = .milliseconds(500)
-    /// Full burst + card on-screen feel (~1.5–2s motion, then auto-dismiss).
-    private static let autoDismissAfter: Duration = .milliseconds(1900)
-    private static let burstDuration: TimeInterval = 1.55
+    /// Full burst + card on-screen feel (~2s+ motion, then auto-dismiss).
+    private static let autoDismissAfter: Duration = .milliseconds(2300)
+    private static let burstDuration: TimeInterval = 2.1
 
     /// Production path requires current period; Debug may override via `debugCelebratePastPeriods`.
     private var allowsCelebration: Bool {
@@ -43,10 +43,6 @@ struct GoalCelebrationModifier: ViewModifier {
                         let screenCenter = CGPoint(x: UIScreen.main.bounds.midX, y: UIScreen.main.bounds.midY)
                         let center = CGPoint(x: screenCenter.x - frame.minX, y: screenCenter.y - frame.minY)
                         ZStack {
-                            Color.black.opacity(0.14)
-                                .ignoresSafeArea()
-                                .onTapGesture { dismiss() }
-
                             ForEach(particles) { particle in
                                 Text(particle.emoji)
                                     .font(.system(size: particle.size))
@@ -56,7 +52,7 @@ struct GoalCelebrationModifier: ViewModifier {
                                         x: burstActive ? particle.end.x : particle.start.x,
                                         y: burstActive ? particle.end.y : particle.start.y
                                     )
-                                    .opacity(burstActive ? 0 : 1)
+                                    .opacity(burstActive ? particle.endOpacity : 1)
                                     .animation(
                                         .easeOut(duration: Self.burstDuration)
                                             .delay(particle.delay),
@@ -88,6 +84,8 @@ struct GoalCelebrationModifier: ViewModifier {
                             .transition(.scale.combined(with: .opacity))
                             .onTapGesture { dismiss() }
                         }
+                        .contentShape(Rectangle())
+                        .onTapGesture { dismiss() }
                         .frame(width: geo.size.width, height: geo.size.height)
                         .onAppear { overlayCenter = center }
                         .onChange(of: frame) { _, _ in
@@ -196,12 +194,12 @@ struct GoalCelebrationModifier: ViewModifier {
     private func spawnParticles() {
         let fallback = CGPoint(x: UIScreen.main.bounds.midX, y: UIScreen.main.bounds.midY)
         let origin = overlayCenter == .zero ? fallback : overlayCenter
-        // Party-popper language: poppers + a few sparks (no confetti-ball soup).
-        let emojis = ["🎉", "🎉", "🎉", "✨", "✨"]
-        particles = (0..<22).map { index in
+        // Party-popper language: dense poppers + bright sparks for obvious visibility.
+        let emojis = ["🎉", "🎉", "🎉", "✨", "✨", "⭐️", "💥"]
+        particles = (0..<46).map { index in
             // Symmetric burst around the center so the effect reads truly centered.
             let angle = Double.random(in: 0...360) * .pi / 180
-            let distance = CGFloat.random(in: 80...190)
+            let distance = CGFloat.random(in: 120...280)
             let end = CGPoint(
                 x: origin.x + CGFloat(cos(angle)) * distance,
                 y: origin.y + CGFloat(sin(angle)) * distance
@@ -211,10 +209,11 @@ struct GoalCelebrationModifier: ViewModifier {
                 emoji: emojis[index % emojis.count],
                 start: origin,
                 end: end,
-                size: CGFloat.random(in: 20...36),
-                spin: Double.random(in: -140...140),
-                endScale: CGFloat.random(in: 0.85...1.25),
-                delay: Double(index) * 0.018
+                size: CGFloat.random(in: 24...46),
+                spin: Double.random(in: -220...220),
+                endScale: CGFloat.random(in: 1.0...1.45),
+                endOpacity: Double.random(in: 0.18...0.42),
+                delay: Double(index) * 0.01
             )
         }
     }
@@ -228,6 +227,7 @@ private struct CelebrationParticle: Identifiable {
     let size: CGFloat
     let spin: Double
     let endScale: CGFloat
+    let endOpacity: Double
     let delay: Double
 }
 

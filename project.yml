@@ -40,7 +40,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.mujassir.runcheck
         PRODUCT_NAME: Stride
         MARKETING_VERSION: "1.2.0"
-        CURRENT_PROJECT_VERSION: "13"
+        CURRENT_PROJECT_VERSION: "14"
         DEVELOPMENT_TEAM: KMW97A6XG2
         INFOPLIST_FILE: Stride/Info.plist
         GENERATE_INFOPLIST_FILE: false
@@ -85,7 +85,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.mujassir.runcheck.widgets
         PRODUCT_NAME: RunCheckWidgets
         MARKETING_VERSION: "1.2.0"
-        CURRENT_PROJECT_VERSION: "13"
+        CURRENT_PROJECT_VERSION: "14"
         DEVELOPMENT_TEAM: KMW97A6XG2
         INFOPLIST_FILE: RunCheckWidgets/Info.plist
         GENERATE_INFOPLIST_FILE: false
