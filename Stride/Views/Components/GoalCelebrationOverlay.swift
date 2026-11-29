@@ -2,16 +2,22 @@ import SwiftUI
 import UIKit
 
 /// Party-pop overlay shown once per achieved goal (tab × period × calendar anchor).
+/// Only for the **current** day / week / month, after a short delay so the screen can settle.
 struct GoalCelebrationModifier: ViewModifier {
     @Environment(AppModel.self) private var model
     let tabs: [ActivityTab]
     let breakdown: ActivityStatsBreakdown
     let goalPeriod: GoalPeriod
     let periodAnchor: Date
+    /// False when the user is browsing an earlier day, week, or month.
+    let isCurrentPeriod: Bool
 
     @State private var pendingTitles: [String] = []
     @State private var showOverlay = false
     @State private var particles: [CelebrationParticle] = []
+    @State private var pendingTask: Task<Void, Never>?
+
+    private static let appearDelay: Duration = .seconds(1)
 
     func body(content: Content) -> some View {
         content
@@ -48,18 +54,35 @@ struct GoalCelebrationModifier: ViewModifier {
                     .allowsHitTesting(true)
                 }
             }
-            .onAppear { evaluate() }
-            .onChange(of: celebrationToken) { _, _ in evaluate() }
+            .onAppear { scheduleEvaluate() }
+            .onChange(of: celebrationToken) { _, _ in scheduleEvaluate() }
+            .onDisappear { cancelPending() }
             .sensoryFeedback(.success, trigger: showOverlay)
     }
 
     private var celebrationToken: String {
         tabs.map(\.rawValue).joined(separator: ",")
-            + "|\(goalPeriod.rawValue)|\(periodAnchor.timeIntervalSince1970)|\(Int(breakdown.totals.steps))"
+            + "|\(goalPeriod.rawValue)|\(periodAnchor.timeIntervalSince1970)"
+            + "|\(isCurrentPeriod)|\(Int(breakdown.totals.steps))"
+    }
+
+    private func scheduleEvaluate() {
+        cancelPending()
+        guard isCurrentPeriod, !showOverlay else { return }
+        pendingTask = Task { @MainActor in
+            try? await Task.sleep(for: Self.appearDelay)
+            guard !Task.isCancelled else { return }
+            evaluate()
+        }
+    }
+
+    private func cancelPending() {
+        pendingTask?.cancel()
+        pendingTask = nil
     }
 
     private func evaluate() {
-        guard !showOverlay else { return }
+        guard isCurrentPeriod, !showOverlay else { return }
         var newly: [String] = []
         var keys: [String] = []
         for tab in tabs {
@@ -125,14 +148,16 @@ extension View {
         tabs: [ActivityTab],
         breakdown: ActivityStatsBreakdown,
         goalPeriod: GoalPeriod,
-        periodAnchor: Date
+        periodAnchor: Date,
+        isCurrentPeriod: Bool
     ) -> some View {
         modifier(
             GoalCelebrationModifier(
                 tabs: tabs,
                 breakdown: breakdown,
                 goalPeriod: goalPeriod,
-                periodAnchor: periodAnchor
+                periodAnchor: periodAnchor,
+                isCurrentPeriod: isCurrentPeriod
             )
         )
     }

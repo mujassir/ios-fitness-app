@@ -10,6 +10,7 @@ struct KindFocusStack: View {
     let goalPeriod: GoalPeriod
     /// Days in the period up to today; the by-day list shows when more than one.
     var days: [Date] = []
+    var isCurrentPeriod: Bool = true
 
     private var stats: ActivityKindStats {
         breakdown.byKind[kind] ?? ActivityKindStats()
@@ -82,7 +83,8 @@ struct KindFocusStack: View {
             tabs: [activityTab],
             breakdown: breakdown,
             goalPeriod: goalPeriod,
-            periodAnchor: GoalPeriod.celebrationAnchor(goalPeriod)
+            periodAnchor: GoalPeriod.celebrationAnchor(goalPeriod),
+            isCurrentPeriod: isCurrentPeriod
         )
     }
 
@@ -184,6 +186,7 @@ struct StepsFocusStack: View {
     let caption: String
     let days: [Date]
     let goalPeriod: GoalPeriod
+    var isCurrentPeriod: Bool = true
 
     private var metric: Bool { model.settings.usesMetric }
 
@@ -231,7 +234,8 @@ struct StepsFocusStack: View {
             tabs: [.stepper],
             breakdown: breakdown,
             goalPeriod: goalPeriod,
-            periodAnchor: GoalPeriod.celebrationAnchor(goalPeriod)
+            periodAnchor: GoalPeriod.celebrationAnchor(goalPeriod),
+            isCurrentPeriod: isCurrentPeriod
         )
     }
 
@@ -492,6 +496,7 @@ struct EnergyFocusStack: View {
     let caption: String
     let days: [Date]
     let goalPeriod: GoalPeriod
+    var isCurrentPeriod: Bool = true
 
     private var metric: Bool { model.settings.usesMetric }
 
@@ -554,7 +559,8 @@ struct EnergyFocusStack: View {
             tabs: [.energy],
             breakdown: breakdown,
             goalPeriod: goalPeriod,
-            periodAnchor: GoalPeriod.celebrationAnchor(goalPeriod)
+            periodAnchor: GoalPeriod.celebrationAnchor(goalPeriod),
+            isCurrentPeriod: isCurrentPeriod
         )
     }
 
