@@ -52,7 +52,10 @@ enum ActivityTab: String, CaseIterable, Identifiable {
         }
     }
 
-    static let defaultEnabled: Set<ActivityTab> = [.run]
+    /// New installs default to Steps. Existing users who never saved tabs keep Running via migration in `AppSettings`.
+    static let defaultEnabled: Set<ActivityTab> = [.stepper]
+    /// Pre–1.2 default used when onboarding was completed before tabs were persisted.
+    static let legacyDefaultEnabled: Set<ActivityTab> = [.run]
 }
 
 /// What a stats screen shows: everything, one activity kind, or steps.
@@ -182,6 +185,18 @@ enum GoalPeriod: String, CaseIterable, Identifiable {
         case (.walk, .daily): 3
         case (.walk, .weekly): 20
         case (.walk, .monthly): 80
+        }
+    }
+
+    /// Calendar anchor used for one-shot goal celebration keys.
+    static func celebrationAnchor(_ period: GoalPeriod, now: Date = .now) -> Date {
+        switch period {
+        case .daily:
+            Calendar.current.startOfDay(for: now)
+        case .weekly:
+            StatsPeriod.startOfWeek(containing: now)
+        case .monthly:
+            Calendar.current.date(from: Calendar.current.dateComponents([.year, .month], from: now)) ?? now
         }
     }
 }

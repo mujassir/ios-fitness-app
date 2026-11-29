@@ -78,6 +78,20 @@ struct KindFocusStack: View {
                 sessionList
             }
         }
+        .celebrateGoals(
+            tabs: [activityTab],
+            breakdown: breakdown,
+            goalPeriod: goalPeriod,
+            periodAnchor: GoalPeriod.celebrationAnchor(goalPeriod)
+        )
+    }
+
+    private var activityTab: ActivityTab {
+        switch kind {
+        case .run: .run
+        case .jog: .jog
+        case .walk: .walk
+        }
     }
 
     /// Distance of this kind on each day, against the daily goal.
@@ -213,6 +227,12 @@ struct StepsFocusStack: View {
                 dayList
             }
         }
+        .celebrateGoals(
+            tabs: [.stepper],
+            breakdown: breakdown,
+            goalPeriod: goalPeriod,
+            periodAnchor: GoalPeriod.celebrationAnchor(goalPeriod)
+        )
     }
 
     private var dayList: some View {
@@ -530,6 +550,12 @@ struct EnergyFocusStack: View {
                 dayList
             }
         }
+        .celebrateGoals(
+            tabs: [.energy],
+            breakdown: breakdown,
+            goalPeriod: goalPeriod,
+            periodAnchor: GoalPeriod.celebrationAnchor(goalPeriod)
+        )
     }
 
     private var dayList: some View {

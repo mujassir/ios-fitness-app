@@ -28,10 +28,10 @@ The bottom bar has **Summary**, up to five optional tabs, and **You**.
 | Tab | Shows | On by default |
 |---|---|---|
 | Summary | Every kind together: rings, totals and activity cards | Always |
-| Running | Running distance, time, pace, energy, steps and sessions | Yes |
+| Running | Running distance, time, pace, energy, steps and sessions | No (picker) |
 | Jogging | The same for jogging | No |
 | Walk | The same for walking | No |
-| Steps | Steps against the step goal, distance and energy | No |
+| Steps | Steps against the step goal, distance and energy | Yes (new installs) |
 | Energy | Active energy against the energy goal, and energy by kind | No |
 | You | Settings | Always |
 
@@ -128,6 +128,8 @@ RunCheck builds sessions from Health's minute-by-minute steps, distance and spee
 | Jogging | 5 to 8 km/h | 5 min | 30 s |
 | Running | over 8 km/h | 5 min | 10 s |
 
+Jogging or running under **500 m** is reclassified as Walk (totals and session kind). Walk listability rules still apply for the Sessions list.
+
 Because Health data comes in one-minute steps, a break is always joined if it's a minute or less, whatever the setting. All of these can be changed in **You → Pace** and **You → Sessions**.
 
 ## Session detail
@@ -203,7 +205,7 @@ Each kind has one colour, used for its tab icon, rings, chips, cards and goal va
 1.0.0 had two tabs (Stats and You), a single daily step goal and a sessions list on the Stats tab. Since then:
 
 **Navigation**
-- Stats is now **Summary**, and there are new optional **Running**, **Jogging**, **Walk**, **Steps** and **Energy** tabs. Only Running is on by default.
+- Stats is now **Summary**, and there are new optional **Running**, **Jogging**, **Walk**, **Steps** and **Energy** tabs. New installs default to Steps and choose tabs on first launch.
 - The tab bar scrolls when there are more tabs than fit.
 - **Today** is now **Daily**. The day strip moved to Daily, and Week shows the month's weeks as **Week 1–5** chips that you swipe by month.
 - The Daily/Week/Month choice, the selected day or week, and the scroll position are kept when you switch tabs.

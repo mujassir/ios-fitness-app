@@ -165,7 +165,7 @@ struct SettingsView: View {
                         sessionKindLabel(.run, summary: "\(Int(model.settings.runMinSessionMinutes)) min")
                     }
 
-                    Text("Walk sessions are steady walks, not indoor wandering. Shorter or casual movement stays in the Walk tile only. Brief stops, walks, or jogs inside the join window are merged into the same session.")
+                    Text("Walk sessions are steady walks, not indoor wandering. Shorter or casual movement stays in the Walk tile only. Brief stops, walks, or jogs inside the join window are merged into the same session. Jogging or running under 500 m is counted as Walk.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -214,8 +214,8 @@ struct SettingsView: View {
                             Task { await model.updates.check(force: true) }
                         }
                     }
-                    Link("Privacy Policy", destination: URL(string: "https://mujassir.com/runcheck/privacy/")!)
-                    Link("Support", destination: URL(string: "https://mujassir.github.io/ios-fitness-app/support")!)
+                    Link("Privacy Policy", destination: URL(string: "https://mujassir.com/runcheck/privacy")!)
+                    Link("Support", destination: URL(string: "https://mujassir.com/runcheck/support")!)
                     Text("Shows daily steps plus walk, jog, and run sessions from Apple Health.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)

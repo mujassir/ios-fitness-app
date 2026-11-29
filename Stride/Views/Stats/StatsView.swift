@@ -740,6 +740,12 @@ private struct StatsBreakdownStack: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
+        .celebrateGoals(
+            tabs: SummaryRings.shownTabs(model.settings),
+            breakdown: breakdown,
+            goalPeriod: goalPeriod,
+            periodAnchor: GoalPeriod.celebrationAnchor(goalPeriod)
+        )
     }
 
     private var paceFootnote: String {

@@ -15,11 +15,13 @@ Open the Health app, tap your profile picture, then **Apps → RunCheck**, and t
 From Apple Health: your iPhone's step counting, an Apple Watch, or any app that saves walks and runs to Health. RunCheck only reads it.
 
 **How is a session counted as a walk, jog, or run?**
-By your average speed. You can change the jog and run speed thresholds in the **You** tab.
+By your average speed. You can change the jog and run speed thresholds in the **You** tab. Jogging or running under 500 metres is counted as Walk.
 
 **Does RunCheck need an account or internet?**
-No account. RunCheck works offline. When online, it checks the App Store about once a day for a newer version and lets you know. Your Health data stays on your iPhone. See the [Privacy Policy](privacy).
+No account. RunCheck works offline. When online, it checks the App Store about once a day for a newer version and lets you know. Your Health data stays on your iPhone. See the [Privacy Policy](https://mujassir.com/runcheck/privacy).
 
 ## Contact
 
 Report a problem or ask a question by opening an issue at [github.com/mujassir/ios-fitness-app/issues](https://github.com/mujassir/ios-fitness-app/issues).
+
+Canonical support page: [mujassir.com/runcheck/support](https://mujassir.com/runcheck/support).

@@ -193,6 +193,22 @@ struct HealthActivitySession: Identifiable, Hashable {
 
     var end: Date { start.addingTimeInterval(duration) }
 
+    /// Jog/run under 500 m counts as Walk for totals and session kind.
+    func applyingMinJogRunDistance(_ minMeters: Double = ActivitySessionBuilder.minDistanceMetersForJogRun) -> HealthActivitySession {
+        guard kind == .jog || kind == .run, distanceMeters < minMeters else { return self }
+        return HealthActivitySession(
+            id: id,
+            kind: .walk,
+            start: start,
+            duration: duration,
+            distanceMeters: distanceMeters,
+            calories: calories,
+            steps: steps,
+            source: source,
+            samples: samples
+        )
+    }
+
     var movingSamples: [SessionSample] {
         samples.filter { $0.speedKmh >= 0.5 }
     }
@@ -404,6 +420,9 @@ struct ActivityDetectionResult {
 }
 
 enum ActivitySessionBuilder {
+    /// Jog and run sessions shorter than this are reclassified as Walk.
+    static let minDistanceMetersForJogRun: Double = 500
+
     static func detect(
         bins: [ActivityBin],
         workouts: [HKWorkout],
@@ -423,7 +442,9 @@ enum ActivitySessionBuilder {
                 overlaps(step, workout)
             }
         }
-        let allSessions = (workoutSessions + uniqueStepSessions).sorted { $0.start < $1.start }
+        let allSessions = (workoutSessions + uniqueStepSessions)
+            .map { $0.applyingMinJogRunDistance() }
+            .sorted { $0.start < $1.start }
         let listed = allSessions.filter { detection.isListable($0) }
 
         var byKind: [ActivityKind: ActivityKindStats] = [:]
