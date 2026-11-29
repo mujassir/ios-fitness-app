@@ -20,7 +20,7 @@ struct GoalCelebrationModifier: ViewModifier {
     @State private var showOverlay = false
     @State private var burstActive = false
     @State private var particles: [CelebrationParticle] = []
-    @State private var overlaySize: CGSize = .zero
+    @State private var overlayCenter: CGPoint = .zero
     @State private var pendingTask: Task<Void, Never>?
     @State private var dismissTask: Task<Void, Never>?
 
@@ -39,7 +39,9 @@ struct GoalCelebrationModifier: ViewModifier {
             .overlay {
                 if showOverlay {
                     GeometryReader { geo in
-                        let center = CGPoint(x: geo.size.width / 2, y: geo.size.height / 2)
+                        let frame = geo.frame(in: .global)
+                        let screenCenter = CGPoint(x: UIScreen.main.bounds.midX, y: UIScreen.main.bounds.midY)
+                        let center = CGPoint(x: screenCenter.x - frame.minX, y: screenCenter.y - frame.minY)
                         ZStack {
                             Color.black.opacity(0.14)
                                 .ignoresSafeArea()
@@ -87,9 +89,9 @@ struct GoalCelebrationModifier: ViewModifier {
                             .onTapGesture { dismiss() }
                         }
                         .frame(width: geo.size.width, height: geo.size.height)
-                        .onAppear { overlaySize = geo.size }
-                        .onChange(of: geo.size) { _, newSize in
-                            overlaySize = newSize
+                        .onAppear { overlayCenter = center }
+                        .onChange(of: frame) { _, _ in
+                            overlayCenter = center
                         }
                     }
                     .allowsHitTesting(true)
@@ -192,8 +194,8 @@ struct GoalCelebrationModifier: ViewModifier {
     }
 
     private func spawnParticles() {
-        let size = overlaySize == .zero ? UIScreen.main.bounds.size : overlaySize
-        let origin = CGPoint(x: size.width / 2, y: size.height / 2)
+        let fallback = CGPoint(x: UIScreen.main.bounds.midX, y: UIScreen.main.bounds.midY)
+        let origin = overlayCenter == .zero ? fallback : overlayCenter
         // Party-popper language: poppers + a few sparks (no confetti-ball soup).
         let emojis = ["🎉", "🎉", "🎉", "✨", "✨"]
         particles = (0..<22).map { index in
