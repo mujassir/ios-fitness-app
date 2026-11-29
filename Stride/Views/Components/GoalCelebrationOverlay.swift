@@ -25,9 +25,9 @@ struct GoalCelebrationModifier: ViewModifier {
     @State private var dismissTask: Task<Void, Never>?
 
     private static let appearDelay: Duration = .milliseconds(500)
-    /// Full burst + card on-screen feel (~2s+ motion, then auto-dismiss).
-    private static let autoDismissAfter: Duration = .milliseconds(2300)
-    private static let burstDuration: TimeInterval = 2.1
+    /// Short celebratory burst with quick fade-out.
+    private static let autoDismissAfter: Duration = .milliseconds(1850)
+    private static let burstDuration: TimeInterval = 1.35
 
     /// Production path requires current period; Debug may override via `debugCelebratePastPeriods`.
     private var allowsCelebration: Bool {
@@ -194,12 +194,12 @@ struct GoalCelebrationModifier: ViewModifier {
     private func spawnParticles() {
         let fallback = CGPoint(x: UIScreen.main.bounds.midX, y: UIScreen.main.bounds.midY)
         let origin = overlayCenter == .zero ? fallback : overlayCenter
-        // Party-popper language: dense poppers + bright sparks for obvious visibility.
-        let emojis = ["🎉", "🎉", "🎉", "✨", "✨", "⭐️", "💥"]
-        particles = (0..<46).map { index in
+        // Party-popper language, tuned down a bit per feedback.
+        let emojis = ["🎉", "🎉", "✨", "⭐️", "💥"]
+        particles = (0..<30).map { index in
             // Symmetric burst around the center so the effect reads truly centered.
             let angle = Double.random(in: 0...360) * .pi / 180
-            let distance = CGFloat.random(in: 120...280)
+            let distance = CGFloat.random(in: 95...210)
             let end = CGPoint(
                 x: origin.x + CGFloat(cos(angle)) * distance,
                 y: origin.y + CGFloat(sin(angle)) * distance
@@ -209,11 +209,11 @@ struct GoalCelebrationModifier: ViewModifier {
                 emoji: emojis[index % emojis.count],
                 start: origin,
                 end: end,
-                size: CGFloat.random(in: 24...46),
-                spin: Double.random(in: -220...220),
-                endScale: CGFloat.random(in: 1.0...1.45),
-                endOpacity: Double.random(in: 0.18...0.42),
-                delay: Double(index) * 0.01
+                size: CGFloat.random(in: 20...34),
+                spin: Double.random(in: -160...160),
+                endScale: CGFloat.random(in: 0.9...1.2),
+                endOpacity: 0,
+                delay: Double(index) * 0.014
             )
         }
     }
