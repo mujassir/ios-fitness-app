@@ -1,4 +1,5 @@
 import SwiftUI
+import Charts
 
 /// Running, Jogging or Walk tab: distance against the goal, that kind's
 /// totals, and its sessions.
@@ -10,8 +11,10 @@ struct KindFocusStack: View {
     let goalPeriod: GoalPeriod
     /// Days in the period up to today; the by-day list shows when more than one.
     var days: [Date] = []
+    var selectedDay: Date = .now
     var isCurrentPeriod: Bool = true
     var celebrationPeriodAnchor: Date = GoalPeriod.celebrationAnchor(.daily)
+    @State private var celebrationRingCenter: CGPoint?
 
     private var stats: ActivityKindStats {
         breakdown.byKind[kind] ?? ActivityKindStats()
@@ -42,6 +45,7 @@ struct KindFocusStack: View {
                 caption: "of \(Formatters.distance(goalMeters, metric: metric)) \(kind.title.lowercased()) goal",
                 color: kind.color
             )
+            .captureCelebrationRingCenter()
             .frame(maxWidth: 280)
             .frame(maxWidth: .infinity)
 
@@ -79,13 +83,22 @@ struct KindFocusStack: View {
             if !sessions.isEmpty {
                 sessionList
             }
+
+            PeriodComparisonChartCard(
+                title: "\(kind.title): day vs averages",
+                points: periodComparisonPoints(),
+                tint: kind.color
+            )
         }
+        .coordinateSpace(name: "celebration-ring-space")
+        .onPreferenceChange(CelebrationRingCenterPreferenceKey.self) { celebrationRingCenter = $0 }
         .celebrateGoals(
             tabs: [activityTab],
             breakdown: breakdown,
             goalPeriod: goalPeriod,
             periodAnchor: celebrationPeriodAnchor,
-            isCurrentPeriod: isCurrentPeriod
+            isCurrentPeriod: isCurrentPeriod,
+            burstOrigin: celebrationRingCenter
         )
     }
 
@@ -187,8 +200,10 @@ struct StepsFocusStack: View {
     let caption: String
     let days: [Date]
     let goalPeriod: GoalPeriod
+    var selectedDay: Date = .now
     var isCurrentPeriod: Bool = true
     var celebrationPeriodAnchor: Date = GoalPeriod.celebrationAnchor(.daily)
+    @State private var celebrationRingCenter: CGPoint?
 
     private var metric: Bool { model.settings.usesMetric }
 
@@ -210,6 +225,7 @@ struct StepsFocusStack: View {
                 caption: "of \(Formatters.steps(goal)) steps",
                 color: Palette.steps
             )
+            .captureCelebrationRingCenter()
             .frame(maxWidth: 280)
             .frame(maxWidth: .infinity)
 
@@ -231,13 +247,22 @@ struct StepsFocusStack: View {
             if days.count > 1 {
                 dayList
             }
+
+            PeriodComparisonChartCard(
+                title: "Steps: day vs averages",
+                points: periodComparisonPoints(),
+                tint: Palette.steps
+            )
         }
+        .coordinateSpace(name: "celebration-ring-space")
+        .onPreferenceChange(CelebrationRingCenterPreferenceKey.self) { celebrationRingCenter = $0 }
         .celebrateGoals(
             tabs: [.stepper],
             breakdown: breakdown,
             goalPeriod: goalPeriod,
             periodAnchor: celebrationPeriodAnchor,
-            isCurrentPeriod: isCurrentPeriod
+            isCurrentPeriod: isCurrentPeriod,
+            burstOrigin: celebrationRingCenter
         )
     }
 
@@ -498,8 +523,10 @@ struct EnergyFocusStack: View {
     let caption: String
     let days: [Date]
     let goalPeriod: GoalPeriod
+    var selectedDay: Date = .now
     var isCurrentPeriod: Bool = true
     var celebrationPeriodAnchor: Date = GoalPeriod.celebrationAnchor(.daily)
+    @State private var celebrationRingCenter: CGPoint?
 
     private var metric: Bool { model.settings.usesMetric }
 
@@ -521,6 +548,7 @@ struct EnergyFocusStack: View {
                 caption: "of \(Formatters.steps(goal)) kcal",
                 color: SummaryRings.energyColor
             )
+            .captureCelebrationRingCenter()
             .frame(maxWidth: 280)
             .frame(maxWidth: .infinity)
 
@@ -557,13 +585,22 @@ struct EnergyFocusStack: View {
             if days.count > 1 {
                 dayList
             }
+
+            PeriodComparisonChartCard(
+                title: "Energy: day vs averages",
+                points: periodComparisonPoints(),
+                tint: SummaryRings.energyColor
+            )
         }
+        .coordinateSpace(name: "celebration-ring-space")
+        .onPreferenceChange(CelebrationRingCenterPreferenceKey.self) { celebrationRingCenter = $0 }
         .celebrateGoals(
             tabs: [.energy],
             breakdown: breakdown,
             goalPeriod: goalPeriod,
             periodAnchor: celebrationPeriodAnchor,
-            isCurrentPeriod: isCurrentPeriod
+            isCurrentPeriod: isCurrentPeriod,
+            burstOrigin: celebrationRingCenter
         )
     }
 
@@ -593,6 +630,134 @@ struct EnergyFocusStack: View {
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("\(day.formatted(.dateTime.weekday(.wide).month().day())): \(Formatters.calories(kcal)) kilocalories")
             }
+        }
+        .padding(16)
+        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+}
+
+private struct PeriodComparisonPoint: Identifiable {
+    let id: String
+    let label: String
+    let value: Double
+    let formatted: String
+}
+
+@MainActor
+private enum ComparisonMath {
+    static func stats(on day: Date, model: AppModel) -> ActivityStatsBreakdown {
+        model.health.stats(
+            on: day,
+            detection: model.settings.detection,
+            weightKilograms: model.settings.weightKilograms
+        )
+    }
+
+    static func daysInMonth(containing day: Date) -> [Date] {
+        let calendar = StatsPeriod.sundayCalendar
+        guard let month = calendar.dateInterval(of: .month, for: day) else { return [day] }
+        let today = calendar.startOfDay(for: .now)
+        var cursor = month.start
+        var days: [Date] = []
+        while cursor < month.end {
+            if cursor <= today { days.append(cursor) }
+            cursor = calendar.date(byAdding: .day, value: 1, to: cursor) ?? month.end
+        }
+        return days
+    }
+
+    static func average(
+        dates: [Date],
+        model: AppModel,
+        metric: (ActivityStatsBreakdown) -> Double
+    ) -> Double {
+        guard !dates.isEmpty else { return 0 }
+        let total = dates.reduce(0.0) { partial, day in
+            partial + metric(stats(on: day, model: model))
+        }
+        return total / Double(dates.count)
+    }
+
+    static func points(
+        selectedDay: Date,
+        model: AppModel,
+        metric: (ActivityStatsBreakdown) -> Double,
+        format: (Double) -> String
+    ) -> [PeriodComparisonPoint] {
+        let daily = metric(stats(on: selectedDay, model: model))
+        let weekDays = StatsPeriod.daysInWeek(containing: selectedDay).filter { !StatsPeriod.isFutureDay($0) }
+        let monthDays = daysInMonth(containing: selectedDay)
+        let weekAvg = average(dates: weekDays, model: model, metric: metric)
+        let monthAvg = average(dates: monthDays, model: model, metric: metric)
+        return [
+            .init(id: "daily", label: "Day", value: daily, formatted: format(daily)),
+            .init(id: "weekly", label: "Week avg", value: weekAvg, formatted: format(weekAvg)),
+            .init(id: "monthly", label: "Month avg", value: monthAvg, formatted: format(monthAvg))
+        ]
+    }
+}
+
+private extension KindFocusStack {
+    func periodComparisonPoints() -> [PeriodComparisonPoint] {
+        ComparisonMath.points(
+            selectedDay: selectedDay,
+            model: model,
+            metric: { breakdown in (breakdown.byKind[kind] ?? ActivityKindStats()).distanceMeters },
+            format: { meters in Formatters.distance(meters, metric: metric) }
+        )
+    }
+}
+
+private extension StepsFocusStack {
+    func periodComparisonPoints() -> [PeriodComparisonPoint] {
+        ComparisonMath.points(
+            selectedDay: selectedDay,
+            model: model,
+            metric: { Double($0.totals.steps) },
+            format: { value in Formatters.steps(Int(value)) }
+        )
+    }
+}
+
+private extension EnergyFocusStack {
+    func periodComparisonPoints() -> [PeriodComparisonPoint] {
+        ComparisonMath.points(
+            selectedDay: selectedDay,
+            model: model,
+            metric: { $0.totals.calories },
+            format: { value in "\(Formatters.calories(value)) kcal" }
+        )
+    }
+}
+
+private struct PeriodComparisonChartCard: View {
+    let title: String
+    let points: [PeriodComparisonPoint]
+    let tint: Color
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(title)
+                .font(.headline)
+
+            Chart(points) { point in
+                BarMark(
+                    x: .value("Period", point.label),
+                    y: .value("Value", point.value)
+                )
+                .foregroundStyle(tint.gradient)
+                .cornerRadius(8)
+                .annotation(position: .top) {
+                    Text(point.formatted)
+                        .font(.caption2.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .frame(height: 180)
+
+            Text("Comparison uses selected day vs week/month daily averages.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
         .padding(16)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
@@ -648,5 +813,26 @@ struct DailyRingsList: View {
         }
         .padding(16)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+}
+
+private struct CelebrationRingCenterPreferenceKey: PreferenceKey {
+    static let defaultValue: CGPoint? = nil
+    static func reduce(value: inout CGPoint?, nextValue: () -> CGPoint?) {
+        value = nextValue() ?? value
+    }
+}
+
+private extension View {
+    func captureCelebrationRingCenter() -> some View {
+        background(
+            GeometryReader { proxy in
+                Color.clear.preference(
+                    key: CelebrationRingCenterPreferenceKey.self,
+                    value: CGPoint(x: proxy.frame(in: .named("celebration-ring-space")).midX,
+                                   y: proxy.frame(in: .named("celebration-ring-space")).midY)
+                )
+            }
+        )
     }
 }

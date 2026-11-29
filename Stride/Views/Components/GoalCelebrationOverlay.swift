@@ -3,8 +3,7 @@ import UIKit
 
 /// Party-popper burst shown once per achieved goal (tab × period × calendar anchor).
 /// Production: only the **current** day / week / month, after a short delay, one-shot keys.
-/// TEMPORARY Debug: `debugCelebratePastPeriods` also allows past periods;
-/// `debugCelebrateEveryVisit` replays on every visit (skips one-shot keys).
+/// Celebration is production-gated: current period only, one-shot per key.
 struct GoalCelebrationModifier: ViewModifier {
     @Environment(AppModel.self) private var model
     let tabs: [ActivityTab]
@@ -13,22 +12,25 @@ struct GoalCelebrationModifier: ViewModifier {
     let periodAnchor: Date
     /// False when the user is browsing an earlier day, week, or month.
     let isCurrentPeriod: Bool
+    /// Reserved for future tuning; current behavior always uses fixed screen center.
+    let burstOrigin: CGPoint?
 
     @State private var pendingTitles: [String] = []
     @State private var showOverlay = false
-    @State private var burstActive = false
+    @State private var burstProgress: CGFloat = 0
     @State private var particles: [CelebrationParticle] = []
+    @State private var overlayCenter: CGPoint = .zero
     @State private var pendingTask: Task<Void, Never>?
     @State private var dismissTask: Task<Void, Never>?
 
     private static let appearDelay: Duration = .milliseconds(500)
-    /// Full burst + card on-screen feel (~1.5–2s motion, then auto-dismiss).
-    private static let autoDismissAfter: Duration = .milliseconds(1900)
-    private static let burstDuration: TimeInterval = 1.55
+    /// Short celebratory burst with quick fade-out.
+    private static let autoDismissAfter: Duration = .milliseconds(1850)
+    private static let burstDuration: TimeInterval = 1.15
 
-    /// Production path requires current period; Debug may override via `debugCelebratePastPeriods`.
+    /// Celebrations run only on the current day/week/month view.
     private var allowsCelebration: Bool {
-        isCurrentPeriod || DebugFlags.debugCelebratePastPeriods
+        isCurrentPeriod
     }
 
     func body(content: Content) -> some View {
@@ -36,36 +38,18 @@ struct GoalCelebrationModifier: ViewModifier {
             .overlay {
                 if showOverlay {
                     GeometryReader { geo in
+                        let frame = geo.frame(in: .global)
+                        let screenCenter = CGPoint(x: UIScreen.main.bounds.midX, y: UIScreen.main.bounds.midY)
+                        let center = CGPoint(x: screenCenter.x - frame.minX, y: screenCenter.y - frame.minY)
                         ZStack {
-                            Color.black.opacity(0.14)
-                                .ignoresSafeArea()
-                                .onTapGesture { dismiss() }
-
-                            ForEach(particles) { particle in
-                                Text(particle.emoji)
-                                    .font(.system(size: particle.size))
-                                    .rotationEffect(.degrees(burstActive ? particle.spin : 0))
-                                    .scaleEffect(burstActive ? particle.endScale : 0.35)
-                                    .position(
-                                        x: burstActive ? particle.end.x : particle.start.x,
-                                        y: burstActive ? particle.end.y : particle.start.y
-                                    )
-                                    .opacity(burstActive ? 0 : 1)
-                                    .animation(
-                                        .easeOut(duration: Self.burstDuration)
-                                            .delay(particle.delay),
-                                        value: burstActive
-                                    )
-                            }
-
                             VStack(spacing: 10) {
                                 Text("🎉")
                                     .font(.system(size: 44))
-                                    .scaleEffect(burstActive ? 1 : 0.4)
-                                    .opacity(burstActive ? 1 : 0.2)
+                                    .scaleEffect(0.8 + 0.2 * burstProgress)
+                                    .opacity(0.5 + 0.5 * burstProgress)
                                     .animation(
                                         .spring(response: 0.42, dampingFraction: 0.62),
-                                        value: burstActive
+                                        value: burstProgress
                                     )
                                 Text("Goal reached!")
                                     .font(.title2.bold())
@@ -78,11 +62,31 @@ struct GoalCelebrationModifier: ViewModifier {
                             .padding(.vertical, 22)
                             .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
                             .padding(.horizontal, 40)
-                            .position(x: geo.size.width / 2, y: geo.size.height * 0.42)
+                            .position(center)
                             .transition(.scale.combined(with: .opacity))
                             .onTapGesture { dismiss() }
+
+                            // Keep particles above the card so the burst is always visible.
+                            ForEach(particles) { particle in
+                                let p = particleProgress(for: particle)
+                                Text(particle.emoji)
+                                    .font(.system(size: particle.size))
+                                    .rotationEffect(.degrees(particle.spin * p))
+                                    .scaleEffect(0.35 + (particle.endScale - 0.35) * p)
+                                    .position(
+                                        x: particle.start.x + (particle.end.x - particle.start.x) * p,
+                                        y: particle.start.y + (particle.end.y - particle.start.y) * p
+                                    )
+                                    .opacity(max(0, 1 - p))
+                            }
                         }
+                        .contentShape(Rectangle())
+                        .onTapGesture { dismiss() }
                         .frame(width: geo.size.width, height: geo.size.height)
+                        .onAppear { overlayCenter = center }
+                        .onChange(of: frame) { _, _ in
+                            overlayCenter = center
+                        }
                     }
                     .allowsHitTesting(true)
                 }
@@ -99,7 +103,7 @@ struct GoalCelebrationModifier: ViewModifier {
     private var celebrationToken: String {
         tabs.map(\.rawValue).joined(separator: ",")
             + "|\(goalPeriod.rawValue)|\(periodAnchor.timeIntervalSince1970)"
-            + "|\(allowsCelebration)|\(DebugFlags.debugCelebrateEveryVisit)"
+            + "|\(allowsCelebration)"
             + "|\(Int(breakdown.totals.steps))"
     }
 
@@ -125,7 +129,6 @@ struct GoalCelebrationModifier: ViewModifier {
 
     private func evaluate() {
         guard allowsCelebration, !showOverlay else { return }
-        let replay = DebugFlags.debugCelebrateEveryVisit
         var newly: [String] = []
         var keys: [String] = []
         for tab in tabs {
@@ -137,28 +140,27 @@ struct GoalCelebrationModifier: ViewModifier {
             )
             guard ring.progress >= 1 else { continue }
             let key = AppSettings.celebrationKey(tab: tab, period: goalPeriod, anchor: periodAnchor)
-            if !replay {
-                guard !model.settings.hasCelebrated(key) else { continue }
-            }
+            guard !model.settings.hasCelebrated(key) else { continue }
             newly.append(tab.title)
             keys.append(key)
         }
         guard !newly.isEmpty else { return }
-        if !replay {
-            for key in keys {
-                model.settings.markCelebrated(key)
-            }
+        for key in keys {
+            model.settings.markCelebrated(key)
         }
         pendingTitles = newly
-        spawnParticles()
-        burstActive = false
+        particles = []
+        burstProgress = 0
         withAnimation(.spring(response: 0.4, dampingFraction: 0.84)) {
             showOverlay = true
         }
-        // Next run-loop so particles start collapsed, then burst outward.
+        // Wait for overlay layout so particle origin uses real on-screen center.
         Task { @MainActor in
             await Task.yield()
-            burstActive = true
+            spawnParticles()
+            withAnimation(.easeOut(duration: Self.burstDuration)) {
+                burstProgress = 1
+            }
         }
         scheduleAutoDismiss()
     }
@@ -176,20 +178,21 @@ struct GoalCelebrationModifier: ViewModifier {
         cancelAutoDismiss()
         withAnimation(.easeOut(duration: 0.22)) {
             showOverlay = false
-            burstActive = false
+            burstProgress = 0
             particles = []
             pendingTitles = []
         }
     }
 
     private func spawnParticles() {
-        let bounds = UIScreen.main.bounds
-        let origin = CGPoint(x: bounds.width / 2, y: bounds.height * 0.38)
-        // Party-popper language: poppers + a few sparks (no confetti-ball soup).
-        let emojis = ["🎉", "🎉", "🎉", "✨", "✨"]
-        particles = (0..<22).map { index in
-            let angle = Double.random(in: -210...30) * .pi / 180 // upward spray
-            let distance = CGFloat.random(in: 90...220)
+        let fallback = CGPoint(x: UIScreen.main.bounds.midX, y: UIScreen.main.bounds.midY)
+        let origin = overlayCenter == .zero ? fallback : overlayCenter
+        // Party-popper language, tuned down a bit per feedback.
+        let emojis = ["🎉", "🎉", "✨", "⭐️", "💥"]
+        particles = (0..<30).map { index in
+            // Symmetric burst around the center so the effect reads truly centered.
+            let angle = Double.random(in: 0...360) * .pi / 180
+            let distance = CGFloat.random(in: 95...210)
             let end = CGPoint(
                 x: origin.x + CGFloat(cos(angle)) * distance,
                 y: origin.y + CGFloat(sin(angle)) * distance
@@ -199,12 +202,18 @@ struct GoalCelebrationModifier: ViewModifier {
                 emoji: emojis[index % emojis.count],
                 start: origin,
                 end: end,
-                size: CGFloat.random(in: 20...36),
-                spin: Double.random(in: -140...140),
-                endScale: CGFloat.random(in: 0.85...1.25),
-                delay: Double(index) * 0.018
+                size: CGFloat.random(in: 20...34),
+                spin: Double.random(in: -160...160),
+                endScale: CGFloat.random(in: 0.9...1.2),
+                delay: Double(index) * 0.014
             )
         }
+    }
+
+    private func particleProgress(for particle: CelebrationParticle) -> CGFloat {
+        guard particle.delay > 0 else { return burstProgress }
+        let adjusted = (burstProgress - CGFloat(particle.delay)) / max(0.001, 1 - CGFloat(particle.delay))
+        return min(max(adjusted, 0), 1)
     }
 }
 
@@ -225,7 +234,8 @@ extension View {
         breakdown: ActivityStatsBreakdown,
         goalPeriod: GoalPeriod,
         periodAnchor: Date,
-        isCurrentPeriod: Bool
+        isCurrentPeriod: Bool,
+        burstOrigin: CGPoint? = nil
     ) -> some View {
         modifier(
             GoalCelebrationModifier(
@@ -233,7 +243,8 @@ extension View {
                 breakdown: breakdown,
                 goalPeriod: goalPeriod,
                 periodAnchor: periodAnchor,
-                isCurrentPeriod: isCurrentPeriod
+                isCurrentPeriod: isCurrentPeriod,
+                burstOrigin: burstOrigin
             )
         )
     }
