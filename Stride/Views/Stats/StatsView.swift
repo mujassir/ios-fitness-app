@@ -668,6 +668,29 @@ private struct MonthWeekTile: View {
     }
 }
 
+private struct CelebrationRingCenterPreferenceKey: PreferenceKey {
+    static let defaultValue: CGPoint? = nil
+    static func reduce(value: inout CGPoint?, nextValue: () -> CGPoint?) {
+        value = nextValue() ?? value
+    }
+}
+
+private extension View {
+    func captureCelebrationRingCenter() -> some View {
+        background(
+            GeometryReader { proxy in
+                Color.clear.preference(
+                    key: CelebrationRingCenterPreferenceKey.self,
+                    value: CGPoint(
+                        x: proxy.frame(in: .named("celebration-ring-space")).midX,
+                        y: proxy.frame(in: .named("celebration-ring-space")).midY
+                    )
+                )
+            }
+        )
+    }
+}
+
 /// Shown at the top of every stats tab when Health can't be read.
 struct HealthAccessBanner: View {
     @Environment(AppModel.self) private var model
@@ -715,6 +738,7 @@ private struct StatsBreakdownStack: View {
     var days: [Date] = []
     var isCurrentPeriod: Bool = true
     var celebrationPeriodAnchor: Date = GoalPeriod.celebrationAnchor(.daily)
+    @State private var celebrationRingCenter: CGPoint?
 
     private var kindsWithData: [ActivityKind] {
         ActivityKind.allCases.filter { kind in
@@ -738,6 +762,7 @@ private struct StatsBreakdownStack: View {
                 dayHero
             } else {
                 SummaryRings(breakdown: breakdown, goalPeriod: goalPeriod)
+                    .captureCelebrationRingCenter()
             }
 
             totalsCard
@@ -775,12 +800,15 @@ private struct StatsBreakdownStack: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
+        .coordinateSpace(name: "celebration-ring-space")
+        .onPreferenceChange(CelebrationRingCenterPreferenceKey.self) { celebrationRingCenter = $0 }
         .celebrateGoals(
             tabs: SummaryRings.shownTabs(model.settings),
             breakdown: breakdown,
             goalPeriod: goalPeriod,
             periodAnchor: celebrationPeriodAnchor,
-            isCurrentPeriod: isCurrentPeriod
+            isCurrentPeriod: isCurrentPeriod,
+            burstOrigin: celebrationRingCenter
         )
     }
 
@@ -796,6 +824,7 @@ private struct StatsBreakdownStack: View {
     private var dayHero: some View {
         VStack(spacing: 16) {
             SummaryRings(breakdown: breakdown, goalPeriod: .daily)
+                .captureCelebrationRingCenter()
 
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                 MetricTile(

@@ -13,6 +13,8 @@ struct GoalCelebrationModifier: ViewModifier {
     let periodAnchor: Date
     /// False when the user is browsing an earlier day, week, or month.
     let isCurrentPeriod: Bool
+    /// Ring center in local overlay coordinates when available.
+    let burstOrigin: CGPoint?
 
     @State private var pendingTitles: [String] = []
     @State private var showOverlay = false
@@ -184,7 +186,8 @@ struct GoalCelebrationModifier: ViewModifier {
 
     private func spawnParticles() {
         let bounds = UIScreen.main.bounds
-        let origin = CGPoint(x: bounds.width / 2, y: bounds.height * 0.38)
+        let fallback = CGPoint(x: bounds.width / 2, y: bounds.height * 0.38)
+        let origin = burstOrigin ?? fallback
         // Party-popper language: poppers + a few sparks (no confetti-ball soup).
         let emojis = ["🎉", "🎉", "🎉", "✨", "✨"]
         particles = (0..<22).map { index in
@@ -225,7 +228,8 @@ extension View {
         breakdown: ActivityStatsBreakdown,
         goalPeriod: GoalPeriod,
         periodAnchor: Date,
-        isCurrentPeriod: Bool
+        isCurrentPeriod: Bool,
+        burstOrigin: CGPoint? = nil
     ) -> some View {
         modifier(
             GoalCelebrationModifier(
@@ -233,7 +237,8 @@ extension View {
                 breakdown: breakdown,
                 goalPeriod: goalPeriod,
                 periodAnchor: periodAnchor,
-                isCurrentPeriod: isCurrentPeriod
+                isCurrentPeriod: isCurrentPeriod,
+                burstOrigin: burstOrigin
             )
         )
     }

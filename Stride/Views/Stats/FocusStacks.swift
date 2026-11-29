@@ -12,6 +12,7 @@ struct KindFocusStack: View {
     var days: [Date] = []
     var isCurrentPeriod: Bool = true
     var celebrationPeriodAnchor: Date = GoalPeriod.celebrationAnchor(.daily)
+    @State private var celebrationRingCenter: CGPoint?
 
     private var stats: ActivityKindStats {
         breakdown.byKind[kind] ?? ActivityKindStats()
@@ -42,6 +43,7 @@ struct KindFocusStack: View {
                 caption: "of \(Formatters.distance(goalMeters, metric: metric)) \(kind.title.lowercased()) goal",
                 color: kind.color
             )
+            .captureCelebrationRingCenter()
             .frame(maxWidth: 280)
             .frame(maxWidth: .infinity)
 
@@ -80,12 +82,15 @@ struct KindFocusStack: View {
                 sessionList
             }
         }
+        .coordinateSpace(name: "celebration-ring-space")
+        .onPreferenceChange(CelebrationRingCenterPreferenceKey.self) { celebrationRingCenter = $0 }
         .celebrateGoals(
             tabs: [activityTab],
             breakdown: breakdown,
             goalPeriod: goalPeriod,
             periodAnchor: celebrationPeriodAnchor,
-            isCurrentPeriod: isCurrentPeriod
+            isCurrentPeriod: isCurrentPeriod,
+            burstOrigin: celebrationRingCenter
         )
     }
 
@@ -189,6 +194,7 @@ struct StepsFocusStack: View {
     let goalPeriod: GoalPeriod
     var isCurrentPeriod: Bool = true
     var celebrationPeriodAnchor: Date = GoalPeriod.celebrationAnchor(.daily)
+    @State private var celebrationRingCenter: CGPoint?
 
     private var metric: Bool { model.settings.usesMetric }
 
@@ -210,6 +216,7 @@ struct StepsFocusStack: View {
                 caption: "of \(Formatters.steps(goal)) steps",
                 color: Palette.steps
             )
+            .captureCelebrationRingCenter()
             .frame(maxWidth: 280)
             .frame(maxWidth: .infinity)
 
@@ -232,12 +239,15 @@ struct StepsFocusStack: View {
                 dayList
             }
         }
+        .coordinateSpace(name: "celebration-ring-space")
+        .onPreferenceChange(CelebrationRingCenterPreferenceKey.self) { celebrationRingCenter = $0 }
         .celebrateGoals(
             tabs: [.stepper],
             breakdown: breakdown,
             goalPeriod: goalPeriod,
             periodAnchor: celebrationPeriodAnchor,
-            isCurrentPeriod: isCurrentPeriod
+            isCurrentPeriod: isCurrentPeriod,
+            burstOrigin: celebrationRingCenter
         )
     }
 
@@ -500,6 +510,7 @@ struct EnergyFocusStack: View {
     let goalPeriod: GoalPeriod
     var isCurrentPeriod: Bool = true
     var celebrationPeriodAnchor: Date = GoalPeriod.celebrationAnchor(.daily)
+    @State private var celebrationRingCenter: CGPoint?
 
     private var metric: Bool { model.settings.usesMetric }
 
@@ -521,6 +532,7 @@ struct EnergyFocusStack: View {
                 caption: "of \(Formatters.steps(goal)) kcal",
                 color: SummaryRings.energyColor
             )
+            .captureCelebrationRingCenter()
             .frame(maxWidth: 280)
             .frame(maxWidth: .infinity)
 
@@ -558,12 +570,15 @@ struct EnergyFocusStack: View {
                 dayList
             }
         }
+        .coordinateSpace(name: "celebration-ring-space")
+        .onPreferenceChange(CelebrationRingCenterPreferenceKey.self) { celebrationRingCenter = $0 }
         .celebrateGoals(
             tabs: [.energy],
             breakdown: breakdown,
             goalPeriod: goalPeriod,
             periodAnchor: celebrationPeriodAnchor,
-            isCurrentPeriod: isCurrentPeriod
+            isCurrentPeriod: isCurrentPeriod,
+            burstOrigin: celebrationRingCenter
         )
     }
 
@@ -648,5 +663,26 @@ struct DailyRingsList: View {
         }
         .padding(16)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+}
+
+private struct CelebrationRingCenterPreferenceKey: PreferenceKey {
+    static let defaultValue: CGPoint? = nil
+    static func reduce(value: inout CGPoint?, nextValue: () -> CGPoint?) {
+        value = nextValue() ?? value
+    }
+}
+
+private extension View {
+    func captureCelebrationRingCenter() -> some View {
+        background(
+            GeometryReader { proxy in
+                Color.clear.preference(
+                    key: CelebrationRingCenterPreferenceKey.self,
+                    value: CGPoint(x: proxy.frame(in: .named("celebration-ring-space")).midX,
+                                   y: proxy.frame(in: .named("celebration-ring-space")).midY)
+                )
+            }
+        )
     }
 }
