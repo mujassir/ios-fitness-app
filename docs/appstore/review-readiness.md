@@ -32,9 +32,9 @@ Checked on 29 November 2026 against the App Review Guidelines and the code on `d
 | Sign-in required | 2.1 | OK. Off on 1.2.0. |
 | Text fields on 1.2.0 | 2.1, 2.3 | **Done.** Promotional text (shortened to 166 of 170), description, What's New and review notes saved from `metadata.md` and `review-notes.md`; keywords unchanged. |
 | Screenshots | 2.3.3 | OK as is. 5 screenshots carried over from 1.1.0 (5 of 10). Optional: replace them with the newer ones in `/Users/mujassir/Downloads/Runcheck_Screenshots` (1206 × 2622). |
-| Screen recording | 2.1 | **To do (you).** The 1.2.0 attachment is empty. See below. |
+| Screen recording | 2.1 | **Skipped for 1.2.0** (your choice). Notes section 1 now says none is attached and one can be provided on request. If Apple replies with 2.1 Information Needed, record it using the list below and reply with it. |
 | TestFlight pass | 2.1 | **To do (you).** Install build 20 (or 21) from TestFlight on your iPhone and run the flow once. |
-| Submit for Review | — | **To do (you).** After everything above. |
+| Submit for Review | — | **Submitted** 29 November 2026, 5:45 PM. Status: Waiting for Review (Apple says up to 48 hours). Releases automatically after approval. |
 
 ## Screen recording: what to record
 

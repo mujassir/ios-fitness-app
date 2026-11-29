@@ -3,8 +3,8 @@
 Paste the text below into App Store Connect → App Review Information → Notes (plain text, under 4,000 characters).
 
 ```
-1. SCREEN RECORDING
-Attached in the App Review attachments: recorded on a physical iPhone running the latest iOS. It starts by launching RunCheck from the Home Screen and shows the Apple Health permission sheet, the first-launch tab picker (Steps selected by default), Summary (Daily, Week and Month rings and totals), swiping left and right between days, a Running or Steps tab with its goal ring and the "by this point" comparison chart, a session's detail, You (Tabs, Goals, Appearance, Units, Apple Health status, Check for Updates, Privacy Policy, Support), and adding the Home Screen widget. RunCheck has no accounts, no user-generated content and no paid content.
+1. WALKTHROUGH
+No screen recording is attached to this update; we can provide one on request. From launch, the main flow is: the Apple Health permission sheet, the first-launch tab picker (Steps selected by default), Summary (Daily, Week and Month rings and totals), swiping left and right between days, a Running or Steps tab with its goal ring and the "by this point" comparison chart, a session's detail, and You (Tabs, Goals, Appearance, Units, Apple Health status, Check for Updates, Privacy Policy, Support). Steps are in section 3. RunCheck has no accounts, no user-generated content and no paid content.
 
 2. PURPOSE AND TARGET AUDIENCE
 RunCheck is a stats app for people who walk, jog or run and want a simple, private view of that activity. It reads the data their iPhone and Apple Watch already save to Apple Health, sorts movement into walk, jog and run sessions by speed, and shows daily, weekly and monthly totals against goals they set. There is no account or subscription, and it works offline.

@@ -83,7 +83,7 @@ struct MainTabView: View {
 
     private var tabs: [AppTab] {
         [.summary]
-            + ActivityTab.allCases.filter { model.settings.isTabEnabled($0) }.map(AppTab.activity)
+            + model.settings.orderedEnabledTabs.map(AppTab.activity)
             + [.you]
     }
 

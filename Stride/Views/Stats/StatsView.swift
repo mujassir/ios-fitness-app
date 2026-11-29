@@ -364,10 +364,17 @@ struct StatsView: View {
             weightKilograms: model.settings.weightKilograms
         ).sorted { $0.start > $1.start }
 
+        let caption = Date.now.formatted(.dateTime.month(.wide).year())
         return VStack(alignment: .leading, spacing: 16) {
-            Text(Date.now.formatted(.dateTime.month(.wide).year()))
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.secondary)
+            CaptionShareRow(
+                caption: caption,
+                content: breakdown.isEmpty ? nil : ShareCards.summary(
+                    caption: caption,
+                    breakdown: breakdown,
+                    goalPeriod: .monthly,
+                    settings: model.settings
+                )
+            )
 
             HealthAccessBanner(isEmpty: breakdown.isEmpty)
 
@@ -865,10 +872,15 @@ private struct StatsBreakdownStack: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            Text(caption)
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            CaptionShareRow(
+                caption: caption,
+                content: breakdown.isEmpty ? nil : ShareCards.summary(
+                    caption: caption,
+                    breakdown: breakdown,
+                    goalPeriod: goalPeriod,
+                    settings: model.settings
+                )
+            )
 
             HealthAccessBanner(isEmpty: breakdown.isEmpty)
 

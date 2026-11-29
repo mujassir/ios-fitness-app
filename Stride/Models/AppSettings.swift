@@ -50,6 +50,7 @@ final class AppSettings {
         static let jogMergeGapSeconds = "jogMergeGapSeconds"
         static let runMergeGapSeconds = "runMergeGapSeconds"
         static let enabledTabs = "enabledActivityTabs"
+        static let tabOrder = "activityTabOrder"
         static let runGoalKm = "runDailyGoalKm"
         static let jogGoalKm = "jogDailyGoalKm"
         static let walkGoalKm = "walkDailyGoalKm"
@@ -100,6 +101,34 @@ final class AppSettings {
 
     private static var sharedDefaults: UserDefaults? {
         UserDefaults(suiteName: RunCheckAppGroup.id)
+    }
+
+    /// Order of the optional tabs in the tab bar, rings, goals and widgets.
+    /// Holds every tab, on or off.
+    var tabOrder: [ActivityTab] {
+        didSet {
+            let values = tabOrder.map(\.rawValue)
+            UserDefaults.standard.set(values, forKey: Keys.tabOrder)
+            Self.sharedDefaults?.set(values, forKey: Keys.tabOrder)
+        }
+    }
+
+    /// Tabs that are on, in the chosen order.
+    var orderedEnabledTabs: [ActivityTab] {
+        tabOrder.filter(isTabEnabled)
+    }
+
+    func moveTabs(from source: IndexSet, to destination: Int) {
+        tabOrder.move(fromOffsets: source, toOffset: destination)
+    }
+
+    /// Keeps a saved order and adds any tab it doesn't mention yet, such
+    /// as one added in a later version.
+    static func normalizedTabOrder(_ saved: [String]?) -> [ActivityTab] {
+        var order = (saved ?? []).compactMap(ActivityTab.init(rawValue:))
+        order = order.enumerated().filter { index, tab in order.firstIndex(of: tab) == index }.map(\.element)
+        order += ActivityTab.allCases.filter { !order.contains($0) }
+        return order
     }
 
     func isTabEnabled(_ tab: ActivityTab) -> Bool {
@@ -323,6 +352,7 @@ final class AppSettings {
         } else {
             hasChosenPreferredTabs = false
         }
+        tabOrder = Self.normalizedTabOrder(defaults.stringArray(forKey: Keys.tabOrder))
         celebratedGoalKeys = Set(defaults.stringArray(forKey: Keys.celebratedGoals) ?? [])
         runGoalKm = (defaults.object(forKey: Keys.runGoalKm) as? Double) ?? 3
         jogGoalKm = (defaults.object(forKey: Keys.jogGoalKm) as? Double) ?? 2

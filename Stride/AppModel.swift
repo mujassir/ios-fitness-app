@@ -62,7 +62,7 @@ final class AppModel {
             detection: settings.detection,
             weightKilograms: settings.weightKilograms
         )
-        let tabs = ActivityTab.allCases.filter { settings.isTabEnabled($0) }
+        let tabs = settings.orderedEnabledTabs
         let modes: [WidgetModeProgress] = tabs.map { tab in
             let ring = SummaryRings.ring(
                 for: tab,

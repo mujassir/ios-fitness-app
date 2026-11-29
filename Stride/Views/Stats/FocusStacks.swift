@@ -32,10 +32,10 @@ struct KindFocusStack: View {
 
     var body: some View {
         VStack(spacing: 20) {
-            Text(caption)
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            CaptionShareRow(
+                caption: caption,
+                content: breakdown.isEmpty ? nil : ShareCards.kind(kind, caption: caption, breakdown: breakdown, settings: model.settings)
+            )
 
             HealthAccessBanner(isEmpty: breakdown.isEmpty)
 
@@ -218,10 +218,10 @@ struct StepsFocusStack: View {
     var body: some View {
         let totals = breakdown.totals
         VStack(spacing: 20) {
-            Text(caption)
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            CaptionShareRow(
+                caption: caption,
+                content: breakdown.isEmpty ? nil : ShareCards.steps(caption: caption, breakdown: breakdown, days: days, daySummary: model.health.metrics(on:), settings: model.settings)
+            )
 
             HealthAccessBanner(isEmpty: breakdown.isEmpty)
 
@@ -373,7 +373,7 @@ struct SummaryRings: View {
     private var metric: Bool { model.settings.usesMetric }
 
     private var rings: [Ring] {
-        let enabled = ActivityTab.allCases.filter { model.settings.isTabEnabled($0) }
+        let enabled = model.settings.orderedEnabledTabs
         // With no activity tabs on, the ring still shows steps.
         let shown = enabled.isEmpty ? [ActivityTab.stepper] : enabled
         return shown
@@ -383,7 +383,7 @@ struct SummaryRings: View {
 
     /// The modes shown as rings: the tabs that are on, or Steps when none are.
     static func shownTabs(_ settings: AppSettings) -> [ActivityTab] {
-        let enabled = ActivityTab.allCases.filter { settings.isTabEnabled($0) }
+        let enabled = settings.orderedEnabledTabs
         return enabled.isEmpty ? [ActivityTab.stepper] : enabled
     }
 
@@ -547,10 +547,10 @@ struct EnergyFocusStack: View {
     var body: some View {
         let totals = breakdown.totals
         VStack(spacing: 20) {
-            Text(caption)
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            CaptionShareRow(
+                caption: caption,
+                content: breakdown.isEmpty ? nil : ShareCards.energy(caption: caption, breakdown: breakdown, days: days, daySummary: model.health.metrics(on:))
+            )
 
             HealthAccessBanner(isEmpty: breakdown.isEmpty)
 
