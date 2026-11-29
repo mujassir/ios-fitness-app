@@ -50,6 +50,26 @@ enum StatsPeriod: String, CaseIterable, Identifiable {
         calendar.startOfDay(for: date) > calendar.startOfDay(for: now)
     }
 
+    /// Whether the stats UI is showing the live current period (not history).
+    /// Celebrations only run when this is true.
+    static func isViewingCurrentPeriod(
+        _ period: StatsPeriod,
+        selectedDay: Date,
+        selectedWeekStart: Date,
+        monthOffset: Int,
+        now: Date = .now,
+        calendar: Calendar = sundayCalendar
+    ) -> Bool {
+        switch period {
+        case .daily:
+            calendar.isDate(selectedDay, inSameDayAs: now)
+        case .week:
+            selectedWeekStart == startOfWeek(containing: now, calendar: calendar)
+        case .month:
+            monthOffset == 0
+        }
+    }
+
     static func weekStarts(inMonthOf date: Date, now: Date = .now, calendar: Calendar = sundayCalendar) -> [Date] {
         guard let month = Calendar.current.dateInterval(of: .month, for: date) else { return [] }
         let today = calendar.startOfDay(for: now)
@@ -192,6 +212,22 @@ struct HealthActivitySession: Identifiable, Hashable {
     let samples: [SessionSample]
 
     var end: Date { start.addingTimeInterval(duration) }
+
+    /// Jog/run under 500 m counts as Walk for totals and session kind.
+    func applyingMinJogRunDistance(_ minMeters: Double = ActivitySessionBuilder.minDistanceMetersForJogRun) -> HealthActivitySession {
+        guard kind == .jog || kind == .run, distanceMeters < minMeters else { return self }
+        return HealthActivitySession(
+            id: id,
+            kind: .walk,
+            start: start,
+            duration: duration,
+            distanceMeters: distanceMeters,
+            calories: calories,
+            steps: steps,
+            source: source,
+            samples: samples
+        )
+    }
 
     var movingSamples: [SessionSample] {
         samples.filter { $0.speedKmh >= 0.5 }
@@ -401,9 +437,15 @@ struct ActivityStatsBreakdown {
 struct ActivityDetectionResult {
     var listedSessions: [HealthActivitySession]
     var byKind: [ActivityKind: ActivityKindStats]
+    /// Every session, including short ones that aren't listed but still
+    /// count toward the per-kind totals.
+    var allSessions: [HealthActivitySession] = []
 }
 
 enum ActivitySessionBuilder {
+    /// Jog and run sessions shorter than this are reclassified as Walk.
+    static let minDistanceMetersForJogRun: Double = 500
+
     static func detect(
         bins: [ActivityBin],
         workouts: [HKWorkout],
@@ -423,7 +465,9 @@ enum ActivitySessionBuilder {
                 overlaps(step, workout)
             }
         }
-        let allSessions = (workoutSessions + uniqueStepSessions).sorted { $0.start < $1.start }
+        let allSessions = (workoutSessions + uniqueStepSessions)
+            .map { $0.applyingMinJogRunDistance() }
+            .sorted { $0.start < $1.start }
         let listed = allSessions.filter { detection.isListable($0) }
 
         var byKind: [ActivityKind: ActivityKindStats] = [:]
@@ -441,7 +485,7 @@ enum ActivitySessionBuilder {
             byKind[kind] = stats
         }
 
-        return ActivityDetectionResult(listedSessions: listed, byKind: byKind)
+        return ActivityDetectionResult(listedSessions: listed, byKind: byKind, allSessions: allSessions)
     }
 
     private static func overlaps(_ lhs: HealthActivitySession, _ rhs: HealthActivitySession) -> Bool {

@@ -1,38 +1,35 @@
-# App Review notes: RunCheck 1.1.0
+# App Review notes: RunCheck 1.2.0
 
-Paste everything inside the block into **App Review Information → Notes** (plain text, under 4,000 characters).
+Paste the text below into App Store Connect → App Review Information → Notes (plain text, under 4,000 characters).
 
 ```
 1. SCREEN RECORDING
-Attached in the App Review attachments: recorded on a physical iPhone running the latest iOS. It starts by launching RunCheck from the Home Screen and shows onboarding (if needed), the Apple Health permission sheet, Summary (Today/Week/Month with rings and walk/jog/run tiles), the optional Running, Jogging, Walk, Steps and Energy tabs, Sessions with a session detail, and the You tab (Tabs, Goals, units, speed thresholds, Apple Health status, Check for Updates, Privacy Policy). RunCheck has no accounts, no user-generated content and no paid content.
+Attached in the App Review attachments: recorded on a physical iPhone running the latest iOS. It starts by launching RunCheck from the Home Screen and shows the Apple Health permission sheet, the first-launch tab picker (Steps selected by default), Summary (Daily, Week and Month rings and totals), swiping left and right between days, a Running or Steps tab with its goal ring and the "by this point" comparison chart, a session's detail, You (Tabs, Goals, Appearance, Units, Apple Health status, Check for Updates, Privacy Policy, Support), and adding the Home Screen widget. RunCheck has no accounts, no user-generated content and no paid content.
 
 2. PURPOSE AND TARGET AUDIENCE
-RunCheck is a stats app for people who walk, jog or run and want a simple, private view of that activity. It reads the data their iPhone and Apple Watch already save to Apple Health, sorts movement into walk, jog and run sessions by speed, and shows daily, weekly and monthly totals on Summary plus optional focus tabs. Casual indoor steps are kept separate from real sessions. There is no account or subscription, and it works offline.
+RunCheck is a stats app for people who walk, jog or run and want a simple, private view of that activity. It reads the data their iPhone and Apple Watch already save to Apple Health, sorts movement into walk, jog and run sessions by speed, and shows daily, weekly and monthly totals against goals they set. There is no account or subscription, and it works offline.
 
 3. SETUP AND MAIN FEATURES
-No login is needed. No sample files are needed.
-RunCheck shows data that already exists in Apple Health. On a device with an empty Health history the screens show zeros. Any iPhone that has been carried for a day, or an Apple Watch, provides steps, distance and workouts.
-a) Launch RunCheck and tap Continue on the onboarding screen (or open Summary if already onboarded).
-b) The Apple Health sheet asks for read access only. Tap Turn On All, then Allow.
-c) Summary: switch between Today, Week and Month. Rings show goals; tiles show walk, jog and run. Tap a session in Sessions.
-d) You → Tabs: turn on Running, Jogging, Walk, Steps or Energy to show those tabs. Each has its own Daily/Week/Month views and goals.
-e) You → About: Check for Updates, Privacy Policy and Support.
+No login is needed. RunCheck shows data that already exists in Apple Health, so please test on an iPhone that has some step history (any iPhone carried for a day, or one paired with an Apple Watch). With an empty Health history the screens show zeros.
+a) Launch, tap Continue, then Turn On All and Allow on the Health sheet.
+b) On the tab picker, keep Steps on (optionally add Running), then Continue.
+c) Summary: switch Daily, Week and Month. Swipe the stats left or right to move between days or weeks.
+d) Steps or Running tab: the goal ring, "By each day", and the comparison chart against the 7 days (or 4 weeks) before.
+e) You: Tabs, Goals (daily, weekly, monthly), Appearance, Units, About.
+f) Optional: long-press the Home Screen, Add Widget, RunCheck.
 
-NEW IN 1.1.0
-- Optional focus tabs (Running, Jogging, Walk, Steps, Energy) with per-kind goals for day, week and month. Only Running is on by default; enable the others in You → Tabs.
-- Summary rings for each enabled tab. Sessions remain a separate tab.
-- Daily App Store update check (itunes.apple.com/lookup, app ID and country only) with an alert and a Check for Updates button in About.
-- Re-prompt for any unanswered Health read types; if access was granted but Health returns no data, a banner points to Health → Apps → RunCheck.
+New in 1.2.0: first-launch tab picker (Steps by default), Home Screen widgets, a one-time goal celebration per day/week/month, the comparison chart, swiping between days and weeks, and jogs or runs under 500 m counted as Walk.
 
 4. EXTERNAL SERVICES
-None. The only network request is an update check to Apple's App Store lookup service (itunes.apple.com/lookup, app ID and country code only), at most once a day, which shows an "Update available" alert linking to the App Store. RunCheck includes no third-party SDKs, analytics, advertising, authentication, payment or AI services. Everything runs on the device using Apple frameworks (HealthKit, SwiftUI, Swift Charts).
+None, apart from one request: about once a day RunCheck asks Apple's App Store lookup service (itunes.apple.com/lookup) for its latest version number, sending only the app ID and a country code, so it can offer an update. There are no third-party SDKs, analytics, advertising, authentication, payment or AI services. Everything runs on the device using Apple frameworks (HealthKit, SwiftUI, Swift Charts, WidgetKit).
 
 5. REGIONAL DIFFERENCES
-None. The app works the same in every region where it is available. Distance can be shown in kilometres or miles.
+None. The app works the same in every region where it is available.
 
 6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
-Not applicable. RunCheck is not a medical device, gives no medical advice, and ships no third-party content.
+Not applicable. RunCheck shows activity statistics only; it is not a medical device and gives no medical advice. It contains no third-party content.
 
-Permissions: Apple Health, read only (steps, walking and running distance, walking and running speed, active energy, exercise minutes, workouts) to calculate the stats. RunCheck does not write to Apple Health. The NSHealthUpdateUsageDescription string is present only because the HealthKit entitlement requires it. RunCheck does not use location, motion, camera, microphone, contacts or notifications. HealthKit background delivery is used only to refresh step totals when Health gets new data. Health data never leaves the device, is never stored in iCloud, and is never used for advertising.
-Privacy policy: https://mujassir.com/runcheck/privacy/
+Permissions: Apple Health, read only (steps, walking and running distance, walking and running speed, active energy, exercise minutes, workouts) to calculate the stats. RunCheck never writes to Apple Health; the update usage string is present only because HealthKit requires it, and it says so. HealthKit background delivery only refreshes step totals. Health data never leaves the device, is not stored in iCloud and is not used for advertising. The App Group (group.com.mujassir.runcheck) only shares an on-device progress snapshot with the widget. RunCheck does not use location, motion, camera, microphone, contacts or notifications.
+Privacy policy: https://mujassir.com/runcheck/privacy
+Support: https://mujassir.com/runcheck/support
 ```

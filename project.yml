@@ -39,8 +39,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mujassir.runcheck
         PRODUCT_NAME: Stride
-        MARKETING_VERSION: "1.1.0"
-        CURRENT_PROJECT_VERSION: "3"
+        MARKETING_VERSION: "1.2.0"
+        CURRENT_PROJECT_VERSION: "21"
         DEVELOPMENT_TEAM: KMW97A6XG2
         INFOPLIST_FILE: Stride/Info.plist
         GENERATE_INFOPLIST_FILE: false
@@ -61,15 +61,78 @@ targets:
       properties:
         com.apple.developer.healthkit: true
         com.apple.developer.healthkit.background-delivery: true
+        com.apple.security.application-groups:
+          - group.com.mujassir.runcheck
+    dependencies:
+      - target: RunCheckWidgets
+        embed: true
+    scheme:
+      testTargets:
+        - StrideTests
+
+  RunCheckWidgets:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: RunCheckWidgets
+        excludes:
+          - Info.plist
+          - RunCheckWidgets.entitlements
+      - path: Stride/Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mujassir.runcheck.widgets
+        PRODUCT_NAME: RunCheckWidgets
+        MARKETING_VERSION: "1.2.0"
+        CURRENT_PROJECT_VERSION: "21"
+        DEVELOPMENT_TEAM: KMW97A6XG2
+        INFOPLIST_FILE: RunCheckWidgets/Info.plist
+        GENERATE_INFOPLIST_FILE: false
+        CODE_SIGN_ENTITLEMENTS: RunCheckWidgets/RunCheckWidgets.entitlements
+        CODE_SIGN_STYLE: Automatic
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+        SKIP_INSTALL: "YES"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_STRICT_CONCURRENCY: complete
+    entitlements:
+      path: RunCheckWidgets/RunCheckWidgets.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.mujassir.runcheck
+
+  StrideTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: StrideTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mujassir.runcheck.tests
+        PRODUCT_NAME: StrideTests
+        DEVELOPMENT_TEAM: KMW97A6XG2
+        GENERATE_INFOPLIST_FILE: true
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Stride.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Stride"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+    dependencies:
+      - target: Stride
+
 schemes:
   Stride:
     build:
       targets:
         Stride: all
+        RunCheckWidgets: all
+        StrideTests: [test]
     run:
       config: Debug
     test:
       config: Debug
+      targets:
+        - StrideTests
     profile:
       config: Release
     analyze:

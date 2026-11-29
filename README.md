@@ -29,7 +29,7 @@ No account, no ads, works offline. RunCheck only reads Apple Health, and your da
 The full list, with screenshots of each screen, is in [docs/features.md](docs/features.md).
 
 ### Tabs
-- **Summary** and **You** are always shown. **Running**, **Jogging**, **Walk**, **Steps** and **Energy** are optional tabs; only Running is on by default. Turn the others on in **You → Tabs**.
+- **Summary** and **You** are always shown. **Running**, **Jogging**, **Walk**, **Steps** and **Energy** are optional tabs. New installs default to **Steps** and pick tabs on first launch; change them any time in **You → Tabs**.
 - When the tabs don't all fit, swipe the tab bar.
 - Each kind has one colour everywhere: Summary green, Running red, Jogging orange, Walk blue, Steps cyan, Energy purple.
 
@@ -96,7 +96,7 @@ Health data is loaded on launch, when the app comes back from the background, an
 - **Update check.** About once a day RunCheck asks Apple's App Store lookup service (`itunes.apple.com/lookup`) for its latest version number and offers to open the App Store if a newer one is out. The request carries only the app's App Store ID and a country code. It's the only network request the app makes.
 - **Settings** (tabs, goals, appearance, units, weight, thresholds) are saved on the device.
 
-App Store privacy label: **Data Not Collected**. Full policy: [mujassir.com/runcheck/privacy](https://mujassir.com/runcheck/privacy/). Support: [mujassir.github.io/ios-fitness-app/support](https://mujassir.github.io/ios-fitness-app/support). Product site: [mujassir.com/runcheck](https://mujassir.com/runcheck/).
+App Store privacy label: **Data Not Collected**. Full policy: [mujassir.com/runcheck/privacy](https://mujassir.com/runcheck/privacy). Support: [mujassir.com/runcheck/support](https://mujassir.com/runcheck/support). Product site: [mujassir.com/runcheck](https://mujassir.com/runcheck/).
 
 ## Requirements
 

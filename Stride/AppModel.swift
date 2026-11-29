@@ -1,4 +1,5 @@
 import Foundation
+import WidgetKit
 
 @Observable
 @MainActor
@@ -20,6 +21,7 @@ final class AppModel {
         await health.refreshWeek()
         await health.refreshWorkouts(weightKilograms: settings.weightKilograms)
         await prewarm()
+        publishWidgetSnapshot()
     }
 
     /// Works out this week and month in the background so Week and Month open
@@ -34,10 +36,57 @@ final class AppModel {
         )
     }
 
-    func completeOnboarding() async {
+    /// Health intro finished — still need the mode picker before MainTabView.
+    func completeHealthOnboarding() async {
         await health.requestAuthorization()
         settings.hasCompletedOnboarding = true
-        await refresh()
+        // New installs keep Steps as the picker default until they confirm.
+        if !settings.hasChosenPreferredTabs, settings.enabledTabs.isEmpty {
+            settings.enabledTabs = ActivityTab.defaultEnabled
+        }
+    }
+
+    func finishModePicker(_ tabs: Set<ActivityTab>) {
+        settings.enabledTabs = tabs.isEmpty ? ActivityTab.defaultEnabled : tabs
+        settings.hasChosenPreferredTabs = true
+        publishWidgetSnapshot()
+        WidgetCenter.shared.reloadAllTimelines()
+        Task { await refresh() }
+    }
+
+    /// Writes daily progress for enabled tabs into the App Group for widgets.
+    func publishWidgetSnapshot() {
+        let day = Calendar.current.startOfDay(for: .now)
+        let breakdown = health.stats(
+            on: day,
+            detection: settings.detection,
+            weightKilograms: settings.weightKilograms
+        )
+        let tabs = ActivityTab.allCases.filter { settings.isTabEnabled($0) }
+        let modes: [WidgetModeProgress] = tabs.map { tab in
+            let ring = SummaryRings.ring(
+                for: tab,
+                settings: settings,
+                breakdown: breakdown,
+                goalPeriod: .daily
+            )
+            return WidgetModeProgress(
+                tabRaw: tab.rawValue,
+                title: tab.title,
+                symbol: tab.symbol,
+                valueText: ring.detail,
+                progress: min(max(ring.progress, 0), 1.5),
+                colorName: AppSettings.widgetColorName(for: tab)
+            )
+        }
+        let snapshot = WidgetSnapshot(
+            updatedAt: .now,
+            usesMetric: settings.usesMetric,
+            enabledTabRaws: tabs.map(\.rawValue),
+            modes: modes
+        )
+        WidgetSnapshotStore.save(snapshot)
+        WidgetCenter.shared.reloadAllTimelines()
     }
 }
 

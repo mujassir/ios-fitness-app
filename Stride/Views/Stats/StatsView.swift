@@ -11,6 +11,11 @@ struct StatsView: View {
     /// False until this page has scrolled to the shared position, so its
     /// starting offset of 0 doesn't overwrite the saved one.
     @State private var restoredScroll = false
+    /// How far the stats follow the finger during a sideways swipe.
+    @State private var dragOffset: CGFloat = 0
+    /// Only swipes slide the content; period or strip changes don't.
+    @State private var isSwiping = false
+    @State private var slideForward = true
 
     private var period: StatsPeriod {
         get { selection.period }
@@ -99,6 +104,7 @@ struct StatsView: View {
                         EmptyView()
                     }
 
+                    Group {
                     if !isReady {
                         PeriodLoadingCard(period: period)
                     } else {
@@ -129,6 +135,12 @@ struct StatsView: View {
                         }
                     }
                     }
+                    }
+                    .id(swipeKey)
+                    .transition(swipeTransition)
+                    .offset(x: dragOffset)
+                    .contentShape(Rectangle())
+                    .gesture(periodSwipe)
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 20)
@@ -193,8 +205,26 @@ struct StatsView: View {
         case .summary: listsDays = period == .week
         default: listsDays = false
         }
-        guard listsDays else { return base }
-        return base + periodDays.map(HealthKitService.dayRange)
+        var ranges = base
+        // Running, Jogging and Walk compare the day or week with the ones
+        // before it, which needs those sessions too.
+        if case .kind = focus, let scope = comparisonScope {
+            ranges.append(HealthKitService.comparisonRange(scope, containing: comparisonDate))
+        }
+        guard listsDays else { return ranges }
+        return ranges + periodDays.map(HealthKitService.dayRange)
+    }
+
+    private var comparisonScope: PeriodComparison.Scope? {
+        switch period {
+        case .daily: .day
+        case .week: .week
+        case .month: nil
+        }
+    }
+
+    private var comparisonDate: Date {
+        period == .week ? selectedWeekStart : selectedDay
     }
 
     private var periodDays: [Date] {
@@ -233,10 +263,35 @@ struct StatsView: View {
         )
     }
 
+    /// True when Daily / Week / Month is showing the live current period (not history).
+    private var isViewingCurrentPeriod: Bool {
+        StatsPeriod.isViewingCurrentPeriod(
+            period,
+            selectedDay: selectedDay,
+            selectedWeekStart: selectedWeekStart,
+            monthOffset: monthOffset,
+            calendar: calendar
+        )
+    }
+
+    /// Calendar anchor for the period currently on screen (today / selected week / month).
+    private var celebrationPeriodAnchor: Date {
+        switch period {
+        case .daily:
+            calendar.startOfDay(for: selectedDay)
+        case .week:
+            selectedWeekStart
+        case .month:
+            monthStart(for: monthOffset)
+        }
+    }
+
     /// The screen body for this tab's focus. `days` are the days in the
     /// period (up to today). Goals come from the period's own goal.
     @ViewBuilder
     private func content(caption: String, totalsTitle: String, days: [Date]) -> some View {
+        let current = isViewingCurrentPeriod
+        let anchor = celebrationPeriodAnchor
         switch focus {
         case .summary:
             StatsBreakdownStack(
@@ -246,7 +301,9 @@ struct StatsView: View {
                 isMonth: period != .daily,
                 goalPeriod: GoalPeriod(period),
                 totalsTitle: totalsTitle,
-                days: days
+                days: days,
+                isCurrentPeriod: current,
+                celebrationPeriodAnchor: anchor
             )
         case .kind(let kind):
             KindFocusStack(
@@ -254,21 +311,30 @@ struct StatsView: View {
                 breakdown: breakdown,
                 caption: caption,
                 goalPeriod: GoalPeriod(period),
-                days: days
+                days: days,
+                selectedDay: selectedDay,
+                isCurrentPeriod: current,
+                celebrationPeriodAnchor: anchor
             )
         case .energy:
             EnergyFocusStack(
                 breakdown: breakdown,
                 caption: caption,
                 days: days,
-                goalPeriod: GoalPeriod(period)
+                goalPeriod: GoalPeriod(period),
+                selectedDay: selectedDay,
+                isCurrentPeriod: current,
+                celebrationPeriodAnchor: anchor
             )
         case .steps:
             StepsFocusStack(
                 breakdown: breakdown,
                 caption: caption,
                 days: days,
-                goalPeriod: GoalPeriod(period)
+                goalPeriod: GoalPeriod(period),
+                selectedDay: selectedDay,
+                isCurrentPeriod: current,
+                celebrationPeriodAnchor: anchor
             )
         }
     }
@@ -351,6 +417,87 @@ struct StatsView: View {
         selectedWeekStart = start
         period = .week
         ensureCoverage(of: start)
+    }
+
+    // MARK: - Swipe the stats to change day or week
+
+    /// Swiping the stats (ring to chart) sideways moves to the next or
+    /// previous day in Daily, or week in Week. The stats follow the finger,
+    /// then slide out as the next day or week slides in.
+    private var periodSwipe: HorizontalPanGesture {
+        HorizontalPanGesture { translation in
+            guard period != .month else { return }
+            // Resist when there's nothing further that way (today, or the
+            // oldest day or week shown).
+            let canMove = target(for: translation < 0 ? 1 : -1) != nil
+            dragOffset = translation * (canMove ? 0.6 : 0.15)
+        } onEnded: { translation, velocity in
+            let projected = translation + velocity * 0.2
+            let delta = projected < 0 ? 1 : -1
+            guard period != .month, abs(projected) > 80, let apply = target(for: delta) else {
+                withAnimation(.snappy) { dragOffset = 0 }
+                return
+            }
+            slideForward = delta > 0
+            isSwiping = true
+            withAnimation(.snappy(duration: 0.3)) {
+                dragOffset = 0
+                apply()
+            } completion: {
+                isSwiping = false
+            }
+        }
+    }
+
+    /// Changes with the day or week shown, so a swipe swaps the stats view.
+    private var swipeKey: String {
+        switch period {
+        case .daily: "day-\(selectedDay.timeIntervalSinceReferenceDate)"
+        case .week: "week-\(selectedWeekStart.timeIntervalSinceReferenceDate)"
+        case .month: "month"
+        }
+    }
+
+    private var swipeTransition: AnyTransition {
+        guard isSwiping else { return .identity }
+        return .push(from: slideForward ? .trailing : .leading)
+    }
+
+    /// What moving one day or week does; +1 is later, -1 earlier. Nil at
+    /// today and at the oldest week or month the strips show.
+    private func target(for delta: Int) -> (() -> Void)? {
+        switch period {
+        case .daily:
+            guard let day = calendar.date(byAdding: .day, value: delta, to: selectedDay),
+                  !StatsPeriod.isFutureDay(day) else { return nil }
+            let weeks = calendar.dateComponents(
+                [.weekOfYear],
+                from: StatsPeriod.startOfWeek(containing: .now),
+                to: StatsPeriod.startOfWeek(containing: day)
+            ).weekOfYear ?? 0
+            guard weeks >= -pastWeekLimit else { return nil }
+            return {
+                selectedDay = day
+                // The strip follows; keeping the weekday leaves `day` selected.
+                if weeks != weekOffset { weekOffset = weeks }
+            }
+        case .week:
+            guard let start = calendar.date(byAdding: .weekOfYear, value: delta, to: selectedWeekStart),
+                  start <= StatsPeriod.startOfWeek(containing: .now) else { return nil }
+            // A week that spans two months shows in both; stay on this month
+            // while it does, then move with the week.
+            let contains: (Int) -> Bool = {
+                StatsPeriod.weekStarts(inMonthOf: monthStart(for: $0)).contains(start)
+            }
+            let offset = contains(monthOffset) ? monthOffset : monthOffset + delta
+            guard offset >= -pastMonthLimit, offset <= 0, contains(offset) else { return nil }
+            return {
+                selectedWeekStart = start
+                if offset != monthOffset { monthOffset = offset }
+            }
+        case .month:
+            return nil
+        }
     }
 
     // MARK: - Daily: day strip, swipe for weeks
@@ -635,6 +782,29 @@ private struct MonthWeekTile: View {
     }
 }
 
+private struct CelebrationRingCenterPreferenceKey: PreferenceKey {
+    static let defaultValue: CGPoint? = nil
+    static func reduce(value: inout CGPoint?, nextValue: () -> CGPoint?) {
+        value = nextValue() ?? value
+    }
+}
+
+private extension View {
+    func captureCelebrationRingCenter() -> some View {
+        background(
+            GeometryReader { proxy in
+                Color.clear.preference(
+                    key: CelebrationRingCenterPreferenceKey.self,
+                    value: CGPoint(
+                        x: proxy.frame(in: .named("celebration-ring-space")).midX,
+                        y: proxy.frame(in: .named("celebration-ring-space")).midY
+                    )
+                )
+            }
+        )
+    }
+}
+
 /// Shown at the top of every stats tab when Health can't be read.
 struct HealthAccessBanner: View {
     @Environment(AppModel.self) private var model
@@ -680,6 +850,9 @@ private struct StatsBreakdownStack: View {
     var totalsTitle: String = "Activity"
     /// Days of the week so far, for the Week view's By each day list.
     var days: [Date] = []
+    var isCurrentPeriod: Bool = true
+    var celebrationPeriodAnchor: Date = GoalPeriod.celebrationAnchor(.daily)
+    @State private var celebrationRingCenter: CGPoint?
 
     private var kindsWithData: [ActivityKind] {
         ActivityKind.allCases.filter { kind in
@@ -703,6 +876,7 @@ private struct StatsBreakdownStack: View {
                 dayHero
             } else {
                 SummaryRings(breakdown: breakdown, goalPeriod: goalPeriod)
+                    .captureCelebrationRingCenter()
             }
 
             totalsCard
@@ -740,6 +914,16 @@ private struct StatsBreakdownStack: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
+        .coordinateSpace(name: "celebration-ring-space")
+        .onPreferenceChange(CelebrationRingCenterPreferenceKey.self) { celebrationRingCenter = $0 }
+        .celebrateGoals(
+            tabs: SummaryRings.shownTabs(model.settings),
+            breakdown: breakdown,
+            goalPeriod: goalPeriod,
+            periodAnchor: celebrationPeriodAnchor,
+            isCurrentPeriod: isCurrentPeriod,
+            burstOrigin: celebrationRingCenter
+        )
     }
 
     private var paceFootnote: String {
@@ -754,6 +938,7 @@ private struct StatsBreakdownStack: View {
     private var dayHero: some View {
         VStack(spacing: 16) {
             SummaryRings(breakdown: breakdown, goalPeriod: .daily)
+                .captureCelebrationRingCenter()
 
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                 MetricTile(
@@ -981,5 +1166,58 @@ private struct KindSessionsView: View {
         .navigationTitle(sessions.count == 1 ? "1 \(kind.title.lowercased()) session" : "\(sessions.count) \(kind.title.lowercased()) sessions")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
+    }
+}
+
+/// A sideways pan that leaves vertical drags to the scroll view around it.
+/// A SwiftUI `DragGesture` inside a `ScrollView` takes the touch from the
+/// scroll view on iOS 18, so this uses UIKit's pan recogniser, which only
+/// starts when the drag is mostly sideways and runs alongside scrolling.
+struct HorizontalPanGesture: UIGestureRecognizerRepresentable {
+    /// Horizontal distance moved so far.
+    var onChanged: (CGFloat) -> Void
+    /// Horizontal distance and speed (points per second) when let go.
+    var onEnded: (CGFloat, CGFloat) -> Void
+
+    func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
+        let recognizer = UIPanGestureRecognizer()
+        recognizer.delegate = context.coordinator
+        return recognizer
+    }
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator {
+        Coordinator()
+    }
+
+    func handleUIGestureRecognizerAction(_ recognizer: UIPanGestureRecognizer, context: Context) {
+        let translation = recognizer.translation(in: recognizer.view).x
+        switch recognizer.state {
+        case .began, .changed:
+            onChanged(translation)
+        case .ended:
+            onEnded(translation, recognizer.velocity(in: recognizer.view).x)
+        case .cancelled, .failed:
+            onEnded(0, 0)
+        default:
+            break
+        }
+    }
+
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+            guard let pan = gestureRecognizer as? UIPanGestureRecognizer else { return false }
+            // Judge by how far the finger has moved; speed can still be
+            // near zero at this point.
+            var movement = pan.translation(in: pan.view)
+            if movement == .zero { movement = pan.velocity(in: pan.view) }
+            return abs(movement.x) > abs(movement.y) * 1.2
+        }
+
+        func gestureRecognizer(
+            _ gestureRecognizer: UIGestureRecognizer,
+            shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer
+        ) -> Bool {
+            true
+        }
     }
 }
