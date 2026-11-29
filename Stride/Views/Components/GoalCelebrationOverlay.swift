@@ -197,8 +197,9 @@ struct GoalCelebrationModifier: ViewModifier {
         // Party-popper language: poppers + a few sparks (no confetti-ball soup).
         let emojis = ["🎉", "🎉", "🎉", "✨", "✨"]
         particles = (0..<22).map { index in
-            let angle = Double.random(in: -210...30) * .pi / 180 // upward spray
-            let distance = CGFloat.random(in: 90...220)
+            // Symmetric burst around the center so the effect reads truly centered.
+            let angle = Double.random(in: 0...360) * .pi / 180
+            let distance = CGFloat.random(in: 80...190)
             let end = CGPoint(
                 x: origin.x + CGFloat(cos(angle)) * distance,
                 y: origin.y + CGFloat(sin(angle)) * distance
