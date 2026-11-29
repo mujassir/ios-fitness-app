@@ -50,6 +50,26 @@ enum StatsPeriod: String, CaseIterable, Identifiable {
         calendar.startOfDay(for: date) > calendar.startOfDay(for: now)
     }
 
+    /// Whether the stats UI is showing the live current period (not history).
+    /// Celebrations only run when this is true.
+    static func isViewingCurrentPeriod(
+        _ period: StatsPeriod,
+        selectedDay: Date,
+        selectedWeekStart: Date,
+        monthOffset: Int,
+        now: Date = .now,
+        calendar: Calendar = sundayCalendar
+    ) -> Bool {
+        switch period {
+        case .daily:
+            calendar.isDate(selectedDay, inSameDayAs: now)
+        case .week:
+            selectedWeekStart == startOfWeek(containing: now, calendar: calendar)
+        case .month:
+            monthOffset == 0
+        }
+    }
+
     static func weekStarts(inMonthOf date: Date, now: Date = .now, calendar: Calendar = sundayCalendar) -> [Date] {
         guard let month = Calendar.current.dateInterval(of: .month, for: date) else { return [] }
         let today = calendar.startOfDay(for: now)

@@ -1,4 +1,4 @@
-# App Review readiness: RunCheck 1.2.0 (build 4)
+# App Review readiness: RunCheck 1.2.0 (build 5)
 
 Checked against the App Review Guidelines, the code and the App Store Connect record (app ID 6838771772). What's entered there is in `metadata.md`.
 
@@ -13,9 +13,9 @@ Checked against the App Review Guidelines, the code and the App Store Connect re
 
 | Area | Guideline | Status |
 |---|---|---|
-| Version bump | — | **Done in repo.** `project.yml` → MARKETING_VERSION 1.2.0, CURRENT_PROJECT_VERSION 4. |
-| Archive + upload | — | **Uploaded.** Archive `RunCheck-1.2.0.xcarchive`; IPA uploaded to App Store Connect (processing → TestFlight). Build **1.2.0 (4)**. |
-| ASC version 1.2.0 | — | **To do (you).** Create version; attach build 4 once processing finishes. |
+| Version bump | — | **Done in repo.** `project.yml` → MARKETING_VERSION 1.2.0, CURRENT_PROJECT_VERSION 5. |
+| Archive + upload | — | Build **1.2.0 (4)** uploaded earlier; **5** includes celebration current-period + 1s delay hardening. Upload 5 for TestFlight when ready. |
+| ASC version 1.2.0 | — | **To do (you).** Create version; attach the latest processed build. |
 | What's New / promo / description / notes | 2.3, 2.1 | Copy ready in `metadata.md` and `review-notes.md`. |
 | **ASC URLs (three fields)** | 1.5, 5.1.1 | **Set manually:** Marketing `https://mujassir.com/runcheck`; Privacy `https://mujassir.com/runcheck/privacy`; Support `https://mujassir.com/runcheck/support`. Confirm Support page returns 200 before submit. |
 | Screen recording attachment | 2.1 | **To do (you).** Attachments do not carry over. |
