@@ -244,11 +244,24 @@ struct StatsView: View {
         )
     }
 
+    /// Calendar anchor for the period currently on screen (today / selected week / month).
+    private var celebrationPeriodAnchor: Date {
+        switch period {
+        case .daily:
+            calendar.startOfDay(for: selectedDay)
+        case .week:
+            selectedWeekStart
+        case .month:
+            monthStart(for: monthOffset)
+        }
+    }
+
     /// The screen body for this tab's focus. `days` are the days in the
     /// period (up to today). Goals come from the period's own goal.
     @ViewBuilder
     private func content(caption: String, totalsTitle: String, days: [Date]) -> some View {
         let current = isViewingCurrentPeriod
+        let anchor = celebrationPeriodAnchor
         switch focus {
         case .summary:
             StatsBreakdownStack(
@@ -259,7 +272,8 @@ struct StatsView: View {
                 goalPeriod: GoalPeriod(period),
                 totalsTitle: totalsTitle,
                 days: days,
-                isCurrentPeriod: current
+                isCurrentPeriod: current,
+                celebrationPeriodAnchor: anchor
             )
         case .kind(let kind):
             KindFocusStack(
@@ -268,7 +282,8 @@ struct StatsView: View {
                 caption: caption,
                 goalPeriod: GoalPeriod(period),
                 days: days,
-                isCurrentPeriod: current
+                isCurrentPeriod: current,
+                celebrationPeriodAnchor: anchor
             )
         case .energy:
             EnergyFocusStack(
@@ -276,7 +291,8 @@ struct StatsView: View {
                 caption: caption,
                 days: days,
                 goalPeriod: GoalPeriod(period),
-                isCurrentPeriod: current
+                isCurrentPeriod: current,
+                celebrationPeriodAnchor: anchor
             )
         case .steps:
             StepsFocusStack(
@@ -284,7 +300,8 @@ struct StatsView: View {
                 caption: caption,
                 days: days,
                 goalPeriod: GoalPeriod(period),
-                isCurrentPeriod: current
+                isCurrentPeriod: current,
+                celebrationPeriodAnchor: anchor
             )
         }
     }
@@ -697,6 +714,7 @@ private struct StatsBreakdownStack: View {
     /// Days of the week so far, for the Week view's By each day list.
     var days: [Date] = []
     var isCurrentPeriod: Bool = true
+    var celebrationPeriodAnchor: Date = GoalPeriod.celebrationAnchor(.daily)
 
     private var kindsWithData: [ActivityKind] {
         ActivityKind.allCases.filter { kind in
@@ -761,7 +779,7 @@ private struct StatsBreakdownStack: View {
             tabs: SummaryRings.shownTabs(model.settings),
             breakdown: breakdown,
             goalPeriod: goalPeriod,
-            periodAnchor: GoalPeriod.celebrationAnchor(goalPeriod),
+            periodAnchor: celebrationPeriodAnchor,
             isCurrentPeriod: isCurrentPeriod
         )
     }

@@ -2,7 +2,8 @@ import SwiftUI
 import UIKit
 
 /// Party-pop overlay shown once per achieved goal (tab × period × calendar anchor).
-/// Only for the **current** day / week / month, after a short delay so the screen can settle.
+/// Production: only the **current** day / week / month, after a short delay.
+/// TEMPORARY Debug: `DebugFlags.debugCelebratePastPeriods` also allows past periods.
 struct GoalCelebrationModifier: ViewModifier {
     @Environment(AppModel.self) private var model
     let tabs: [ActivityTab]
@@ -18,6 +19,11 @@ struct GoalCelebrationModifier: ViewModifier {
     @State private var pendingTask: Task<Void, Never>?
 
     private static let appearDelay: Duration = .seconds(1)
+
+    /// Production path requires current period; Debug may override via `debugCelebratePastPeriods`.
+    private var allowsCelebration: Bool {
+        isCurrentPeriod || DebugFlags.debugCelebratePastPeriods
+    }
 
     func body(content: Content) -> some View {
         content
@@ -63,12 +69,12 @@ struct GoalCelebrationModifier: ViewModifier {
     private var celebrationToken: String {
         tabs.map(\.rawValue).joined(separator: ",")
             + "|\(goalPeriod.rawValue)|\(periodAnchor.timeIntervalSince1970)"
-            + "|\(isCurrentPeriod)|\(Int(breakdown.totals.steps))"
+            + "|\(allowsCelebration)|\(Int(breakdown.totals.steps))"
     }
 
     private func scheduleEvaluate() {
         cancelPending()
-        guard isCurrentPeriod, !showOverlay else { return }
+        guard allowsCelebration, !showOverlay else { return }
         pendingTask = Task { @MainActor in
             try? await Task.sleep(for: Self.appearDelay)
             guard !Task.isCancelled else { return }
@@ -82,7 +88,7 @@ struct GoalCelebrationModifier: ViewModifier {
     }
 
     private func evaluate() {
-        guard isCurrentPeriod, !showOverlay else { return }
+        guard allowsCelebration, !showOverlay else { return }
         var newly: [String] = []
         var keys: [String] = []
         for tab in tabs {
