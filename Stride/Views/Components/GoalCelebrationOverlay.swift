@@ -21,7 +21,7 @@ struct GoalCelebrationModifier: ViewModifier {
     @State private var pendingTask: Task<Void, Never>?
     @State private var dismissTask: Task<Void, Never>?
 
-    private static let appearDelay: Duration = .seconds(1)
+    private static let appearDelay: Duration = .milliseconds(500)
     /// Full burst + card on-screen feel (~1.5–2s motion, then auto-dismiss).
     private static let autoDismissAfter: Duration = .milliseconds(1900)
     private static let burstDuration: TimeInterval = 1.55
