@@ -18,6 +18,7 @@
 		4AB9F9DFD0B5C810679AF5DB /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4E5E020E3FC147BC47B3BF2 /* OnboardingView.swift */; };
 		521DBE47030E5FB23087B93A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 938CF037DCC0AEF38957683A /* SettingsView.swift */; };
 		524C0C8407460316F5524C5F /* MetricTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CFCD56FA4C86331A1E9C56D /* MetricTile.swift */; };
+		54885C7F709980A5B33437A1 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9E44CBBAF04623FE7307E92B /* PrivacyInfo.xcprivacy */; };
 		56FD46411FE0F2256E68D806 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75C14026A45848BF0A981338 /* RootView.swift */; };
 		57A5C8E3B3F79249591A3670 /* RunCheckWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DCFC11C36223C229066E1A8 /* RunCheckWidgetsBundle.swift */; };
 		59E19DAB15A0786D2DF0ECBB /* WorkoutStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07E086300864A0CC3537BB9 /* WorkoutStats.swift */; };
@@ -101,6 +102,7 @@
 		8FF7FC109F85DE60F66530D6 /* RunCheckWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = RunCheckWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		938CF037DCC0AEF38957683A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		9BB01452FD4AD5A55E0153E0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9E44CBBAF04623FE7307E92B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A07E086300864A0CC3537BB9 /* WorkoutStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutStats.swift; sourceTree = "<group>"; };
 		B4E5E020E3FC147BC47B3BF2 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		BE4BBD5C5AFE5577DC86DC65 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
@@ -128,6 +130,7 @@
 		0D06F55966F3039E72F45AE0 /* RunCheckWidgets */ = {
 			isa = PBXGroup;
 			children = (
+				9E44CBBAF04623FE7307E92B /* PrivacyInfo.xcprivacy */,
 				77A92C822DED61B75A478C3E /* RunCheckProgressWidget.swift */,
 				5DCFC11C36223C229066E1A8 /* RunCheckWidgetsBundle.swift */,
 			);
@@ -315,6 +318,7 @@
 			buildConfigurationList = 2BBFA5550C46054DD5FE73B3 /* Build configuration list for PBXNativeTarget "RunCheckWidgets" */;
 			buildPhases = (
 				374F52536CA9A4D2C51B0509 /* Sources */,
+				DC3A75F8936BCBF9016E57EB /* Resources */,
 			);
 			buildRules = (
 			);
@@ -378,6 +382,14 @@
 			files = (
 				DB60CA2C7DFE11AAED07DA02 /* Assets.xcassets in Resources */,
 				EEF6FE01548ACB8A3B38D37D /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DC3A75F8936BCBF9016E57EB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				54885C7F709980A5B33437A1 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -521,7 +533,7 @@
 				CODE_SIGN_ENTITLEMENTS = Stride/Stride.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 20;
+				CURRENT_PROJECT_VERSION = 21;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -659,7 +671,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = RunCheckWidgets/RunCheckWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 20;
+				CURRENT_PROJECT_VERSION = 21;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = RunCheckWidgets/Info.plist;
@@ -680,7 +692,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = RunCheckWidgets/RunCheckWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 20;
+				CURRENT_PROJECT_VERSION = 21;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = RunCheckWidgets/Info.plist;
@@ -704,7 +716,7 @@
 				CODE_SIGN_ENTITLEMENTS = Stride/Stride.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 20;
+				CURRENT_PROJECT_VERSION = 21;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;

@@ -23,18 +23,20 @@ Steps is now the default tab for new installs, with a first-launch picker for Ru
 
 Home Screen widgets show daily progress for the tabs you enabled. Hitting a goal plays a one-time celebration on Summary or that mode’s screen.
 
-Jogging or running under 500 m counts as Walk. App Store / marketing screenshots for this version use the latest captures (1206 × 2622).
+A new "by this point" chart on each tab compares your day with the 7 days before, or your week with the 4 weeks before, and tells you whether you're ahead of usual. Swipe the stats left or right to move between days or weeks.
+
+Jogging or running under 500 m now counts as Walk.
 
 ### Promotional text
 
-Your walks, jogs and runs from Apple Health — pick your tabs on first launch, hit goals with a celebration, and check progress from Home Screen widgets. Private and on-device.
+Your walks, jogs and runs from Apple Health. Pick your tabs, celebrate goals, see how today compares with usual, and check Home Screen widgets. Private and on-device.
 
 ### Description
 
 RunCheck turns the steps and workouts already in Apple Health into clear walk, jog and run stats. No account, no ads: your data stays on your iPhone. Works offline.
 
 SUMMARY, DAY TO MONTH
-• Today, Week and Month totals with rings against your goals
+• Daily, Week and Month totals with rings against your goals
 • Walk, jog and run tiles for time, pace, energy, steps and sessions
 • Sessions list with speed, pace, tempo and a speed graph
 
@@ -42,6 +44,8 @@ FOCUS TABS YOU CONTROL
 • Optional Running, Jogging, Walk, Steps and Energy tabs
 • Choose them on first launch; change any time in You → Tabs
 • New installs default to Steps; each tab has its own goals
+• A "by this point" chart compares today with your usual day, and this week with your usual week
+• Swipe left or right to move between days or weeks
 
 HOME SCREEN WIDGETS
 • Small and medium widgets show daily progress for your preferred tabs
@@ -67,11 +71,11 @@ pedometer,steps,walking,jogging,running,pace,speed,distance,step counter,miles,c
 
 ### URLs and copyright
 
-**Set these three separate fields in App Store Connect for 1.2.0:**
+**Set in App Store Connect on 29 November 2026** (Support and Marketing on version 1.2.0; Privacy Policy on App Privacy, live with 1.2.0):
 
 | Field | Value |
 |---|---|
-| Marketing URL | https://mujassir.com/runcheck |
+| Marketing URL | https://mujassir.com/runcheck/ |
 | Privacy Policy URL | https://mujassir.com/runcheck/privacy |
 | Support URL | https://mujassir.com/runcheck/support |
 | Copyright | 2026 Mujassir Nasir |
@@ -80,7 +84,7 @@ In-app About links use the same Privacy and Support URLs.
 
 ### Build and release
 
-- Build **1.2.0 (4)** to attach.
+- Build **1.2.0 (21)** attached (includes the privacy manifest fix).
 - Release: automatically after approval.
 - Sign-in required: off.
 - Review notes: `review-notes.md`.
@@ -88,7 +92,7 @@ In-app About links use the same Privacy and Support URLs.
 
 ## App Privacy
 
-**Data Not Collected.** Accurate: the only network code is the App Store update check (app ID and country, no user data), no SDKs, Health data read on device only. App Group is on-device only for widget snapshots. `Stride/PrivacyInfo.xcprivacy` declares no tracking and no collected data, plus UserDefaults (CA92.1).
+**Data Not Collected.** Accurate: the only network code is the App Store update check (app ID and country, no user data), no SDKs, Health data read on device only. App Group is on-device only for widget snapshots. `Stride/PrivacyInfo.xcprivacy` declares no tracking and no collected data, plus UserDefaults (CA92.1 for the app's own settings, 1C8F.1 for the App Group shared with the widget). The widget has its own `RunCheckWidgets/PrivacyInfo.xcprivacy` (1C8F.1).
 
 ## Pricing and availability
 
