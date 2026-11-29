@@ -13,8 +13,6 @@ struct StatsView: View {
     @State private var restoredScroll = false
     /// How far the stats follow the finger during a sideways swipe.
     @State private var dragOffset: CGFloat = 0
-    /// Set once a drag is clearly sideways (true) or vertical (false).
-    @State private var dragIsHorizontal: Bool?
     /// Only swipes slide the content; period or strip changes don't.
     @State private var isSwiping = false
     @State private var slideForward = true
@@ -142,7 +140,7 @@ struct StatsView: View {
                     .transition(swipeTransition)
                     .offset(x: dragOffset)
                     .contentShape(Rectangle())
-                    .simultaneousGesture(periodSwipe)
+                    .gesture(periodSwipe)
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 20)
@@ -425,42 +423,30 @@ struct StatsView: View {
 
     /// Swiping the stats (ring to chart) sideways moves to the next or
     /// previous day in Daily, or week in Week. The stats follow the finger,
-    /// then slide out as the next day or week slides in. Mostly vertical
-    /// drags are left to the scroll view.
-    private var periodSwipe: some Gesture {
-        DragGesture(minimumDistance: 12)
-            .onChanged { value in
-                guard period != .month else { return }
-                let dx = value.translation.width
-                let dy = value.translation.height
-                if dragIsHorizontal == nil {
-                    guard abs(dx) > 10 || abs(dy) > 10 else { return }
-                    dragIsHorizontal = abs(dx) > abs(dy) * 1.2
-                }
-                guard dragIsHorizontal == true else { return }
-                // Resist when there's nothing further that way (today, or
-                // the oldest day or week shown).
-                let canMove = target(for: dx < 0 ? 1 : -1) != nil
-                dragOffset = dx * (canMove ? 0.6 : 0.15)
+    /// then slide out as the next day or week slides in.
+    private var periodSwipe: HorizontalPanGesture {
+        HorizontalPanGesture { translation in
+            guard period != .month else { return }
+            // Resist when there's nothing further that way (today, or the
+            // oldest day or week shown).
+            let canMove = target(for: translation < 0 ? 1 : -1) != nil
+            dragOffset = translation * (canMove ? 0.6 : 0.15)
+        } onEnded: { translation, velocity in
+            let projected = translation + velocity * 0.2
+            let delta = projected < 0 ? 1 : -1
+            guard period != .month, abs(projected) > 80, let apply = target(for: delta) else {
+                withAnimation(.snappy) { dragOffset = 0 }
+                return
             }
-            .onEnded { value in
-                defer { dragIsHorizontal = nil }
-                guard dragIsHorizontal == true else { return }
-                let dx = value.predictedEndTranslation.width
-                let delta = dx < 0 ? 1 : -1
-                guard abs(dx) > 80, let apply = target(for: delta) else {
-                    withAnimation(.snappy) { dragOffset = 0 }
-                    return
-                }
-                slideForward = delta > 0
-                isSwiping = true
-                withAnimation(.snappy(duration: 0.3)) {
-                    dragOffset = 0
-                    apply()
-                } completion: {
-                    isSwiping = false
-                }
+            slideForward = delta > 0
+            isSwiping = true
+            withAnimation(.snappy(duration: 0.3)) {
+                dragOffset = 0
+                apply()
+            } completion: {
+                isSwiping = false
             }
+        }
     }
 
     /// Changes with the day or week shown, so a swipe swaps the stats view.
@@ -1180,5 +1166,58 @@ private struct KindSessionsView: View {
         .navigationTitle(sessions.count == 1 ? "1 \(kind.title.lowercased()) session" : "\(sessions.count) \(kind.title.lowercased()) sessions")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
+    }
+}
+
+/// A sideways pan that leaves vertical drags to the scroll view around it.
+/// A SwiftUI `DragGesture` inside a `ScrollView` takes the touch from the
+/// scroll view on iOS 18, so this uses UIKit's pan recogniser, which only
+/// starts when the drag is mostly sideways and runs alongside scrolling.
+struct HorizontalPanGesture: UIGestureRecognizerRepresentable {
+    /// Horizontal distance moved so far.
+    var onChanged: (CGFloat) -> Void
+    /// Horizontal distance and speed (points per second) when let go.
+    var onEnded: (CGFloat, CGFloat) -> Void
+
+    func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
+        let recognizer = UIPanGestureRecognizer()
+        recognizer.delegate = context.coordinator
+        return recognizer
+    }
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator {
+        Coordinator()
+    }
+
+    func handleUIGestureRecognizerAction(_ recognizer: UIPanGestureRecognizer, context: Context) {
+        let translation = recognizer.translation(in: recognizer.view).x
+        switch recognizer.state {
+        case .began, .changed:
+            onChanged(translation)
+        case .ended:
+            onEnded(translation, recognizer.velocity(in: recognizer.view).x)
+        case .cancelled, .failed:
+            onEnded(0, 0)
+        default:
+            break
+        }
+    }
+
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+            guard let pan = gestureRecognizer as? UIPanGestureRecognizer else { return false }
+            // Judge by how far the finger has moved; speed can still be
+            // near zero at this point.
+            var movement = pan.translation(in: pan.view)
+            if movement == .zero { movement = pan.velocity(in: pan.view) }
+            return abs(movement.x) > abs(movement.y) * 1.2
+        }
+
+        func gestureRecognizer(
+            _ gestureRecognizer: UIGestureRecognizer,
+            shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer
+        ) -> Bool {
+            true
+        }
     }
 }
