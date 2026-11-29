@@ -18,7 +18,7 @@ struct GoalCelebrationModifier: ViewModifier {
 
     @State private var pendingTitles: [String] = []
     @State private var showOverlay = false
-    @State private var burstActive = false
+    @State private var burstProgress: CGFloat = 0
     @State private var particles: [CelebrationParticle] = []
     @State private var overlayCenter: CGPoint = .zero
     @State private var pendingTask: Task<Void, Never>?
@@ -27,7 +27,7 @@ struct GoalCelebrationModifier: ViewModifier {
     private static let appearDelay: Duration = .milliseconds(500)
     /// Short celebratory burst with quick fade-out.
     private static let autoDismissAfter: Duration = .milliseconds(1850)
-    private static let burstDuration: TimeInterval = 1.35
+    private static let burstDuration: TimeInterval = 1.15
 
     /// Production path requires current period; Debug may override via `debugCelebratePastPeriods`.
     private var allowsCelebration: Bool {
@@ -43,31 +43,14 @@ struct GoalCelebrationModifier: ViewModifier {
                         let screenCenter = CGPoint(x: UIScreen.main.bounds.midX, y: UIScreen.main.bounds.midY)
                         let center = CGPoint(x: screenCenter.x - frame.minX, y: screenCenter.y - frame.minY)
                         ZStack {
-                            ForEach(particles) { particle in
-                                Text(particle.emoji)
-                                    .font(.system(size: particle.size))
-                                    .rotationEffect(.degrees(burstActive ? particle.spin : 0))
-                                    .scaleEffect(burstActive ? particle.endScale : 0.35)
-                                    .position(
-                                        x: burstActive ? particle.end.x : particle.start.x,
-                                        y: burstActive ? particle.end.y : particle.start.y
-                                    )
-                                    .opacity(burstActive ? particle.endOpacity : 1)
-                                    .animation(
-                                        .easeOut(duration: Self.burstDuration)
-                                            .delay(particle.delay),
-                                        value: burstActive
-                                    )
-                            }
-
                             VStack(spacing: 10) {
                                 Text("🎉")
                                     .font(.system(size: 44))
-                                    .scaleEffect(burstActive ? 1 : 0.4)
-                                    .opacity(burstActive ? 1 : 0.2)
+                                    .scaleEffect(0.8 + 0.2 * burstProgress)
+                                    .opacity(0.5 + 0.5 * burstProgress)
                                     .animation(
                                         .spring(response: 0.42, dampingFraction: 0.62),
-                                        value: burstActive
+                                        value: burstProgress
                                     )
                                 Text("Goal reached!")
                                     .font(.title2.bold())
@@ -83,6 +66,20 @@ struct GoalCelebrationModifier: ViewModifier {
                             .position(center)
                             .transition(.scale.combined(with: .opacity))
                             .onTapGesture { dismiss() }
+
+                            // Keep particles above the card so the burst is always visible.
+                            ForEach(particles) { particle in
+                                let p = particleProgress(for: particle)
+                                Text(particle.emoji)
+                                    .font(.system(size: particle.size))
+                                    .rotationEffect(.degrees(particle.spin * p))
+                                    .scaleEffect(0.35 + (particle.endScale - 0.35) * p)
+                                    .position(
+                                        x: particle.start.x + (particle.end.x - particle.start.x) * p,
+                                        y: particle.start.y + (particle.end.y - particle.start.y) * p
+                                    )
+                                    .opacity(max(0, 1 - p))
+                            }
                         }
                         .contentShape(Rectangle())
                         .onTapGesture { dismiss() }
@@ -159,7 +156,7 @@ struct GoalCelebrationModifier: ViewModifier {
         }
         pendingTitles = newly
         particles = []
-        burstActive = false
+        burstProgress = 0
         withAnimation(.spring(response: 0.4, dampingFraction: 0.84)) {
             showOverlay = true
         }
@@ -167,7 +164,9 @@ struct GoalCelebrationModifier: ViewModifier {
         Task { @MainActor in
             await Task.yield()
             spawnParticles()
-            burstActive = true
+            withAnimation(.easeOut(duration: Self.burstDuration)) {
+                burstProgress = 1
+            }
         }
         scheduleAutoDismiss()
     }
@@ -185,7 +184,7 @@ struct GoalCelebrationModifier: ViewModifier {
         cancelAutoDismiss()
         withAnimation(.easeOut(duration: 0.22)) {
             showOverlay = false
-            burstActive = false
+            burstProgress = 0
             particles = []
             pendingTitles = []
         }
@@ -212,10 +211,15 @@ struct GoalCelebrationModifier: ViewModifier {
                 size: CGFloat.random(in: 20...34),
                 spin: Double.random(in: -160...160),
                 endScale: CGFloat.random(in: 0.9...1.2),
-                endOpacity: 0,
                 delay: Double(index) * 0.014
             )
         }
+    }
+
+    private func particleProgress(for particle: CelebrationParticle) -> CGFloat {
+        guard particle.delay > 0 else { return burstProgress }
+        let adjusted = (burstProgress - CGFloat(particle.delay)) / max(0.001, 1 - CGFloat(particle.delay))
+        return min(max(adjusted, 0), 1)
     }
 }
 
@@ -227,7 +231,6 @@ private struct CelebrationParticle: Identifiable {
     let size: CGFloat
     let spin: Double
     let endScale: CGFloat
-    let endOpacity: Double
     let delay: Double
 }
 
