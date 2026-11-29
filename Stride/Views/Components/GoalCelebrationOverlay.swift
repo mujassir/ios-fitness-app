@@ -13,7 +13,7 @@ struct GoalCelebrationModifier: ViewModifier {
     let periodAnchor: Date
     /// False when the user is browsing an earlier day, week, or month.
     let isCurrentPeriod: Bool
-    /// Ring center in local overlay coordinates when available.
+    /// Reserved for future tuning; current behavior always uses fixed screen center.
     let burstOrigin: CGPoint?
 
     @State private var pendingTitles: [String] = []
@@ -186,8 +186,7 @@ struct GoalCelebrationModifier: ViewModifier {
 
     private func spawnParticles() {
         let bounds = UIScreen.main.bounds
-        let fallback = CGPoint(x: bounds.width / 2, y: bounds.height * 0.38)
-        let origin = burstOrigin ?? fallback
+        let origin = CGPoint(x: bounds.width / 2, y: bounds.height / 2)
         // Party-popper language: poppers + a few sparks (no confetti-ball soup).
         let emojis = ["🎉", "🎉", "🎉", "✨", "✨"]
         particles = (0..<22).map { index in
