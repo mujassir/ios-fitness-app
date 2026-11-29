@@ -282,6 +282,7 @@ struct StatsView: View {
                 caption: caption,
                 goalPeriod: GoalPeriod(period),
                 days: days,
+                selectedDay: selectedDay,
                 isCurrentPeriod: current,
                 celebrationPeriodAnchor: anchor
             )
@@ -291,6 +292,7 @@ struct StatsView: View {
                 caption: caption,
                 days: days,
                 goalPeriod: GoalPeriod(period),
+                selectedDay: selectedDay,
                 isCurrentPeriod: current,
                 celebrationPeriodAnchor: anchor
             )
@@ -300,6 +302,7 @@ struct StatsView: View {
                 caption: caption,
                 days: days,
                 goalPeriod: GoalPeriod(period),
+                selectedDay: selectedDay,
                 isCurrentPeriod: current,
                 celebrationPeriodAnchor: anchor
             )
