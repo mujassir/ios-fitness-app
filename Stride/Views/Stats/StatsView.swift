@@ -235,14 +235,13 @@ struct StatsView: View {
 
     /// True when Daily / Week / Month is showing the live current period (not history).
     private var isViewingCurrentPeriod: Bool {
-        switch period {
-        case .daily:
-            calendar.isDateInToday(selectedDay)
-        case .week:
-            selectedWeekStart == StatsPeriod.startOfWeek(containing: .now)
-        case .month:
-            monthOffset == 0
-        }
+        StatsPeriod.isViewingCurrentPeriod(
+            period,
+            selectedDay: selectedDay,
+            selectedWeekStart: selectedWeekStart,
+            monthOffset: monthOffset,
+            calendar: calendar
+        )
     }
 
     /// The screen body for this tab's focus. `days` are the days in the
