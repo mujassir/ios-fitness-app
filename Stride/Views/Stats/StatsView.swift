@@ -11,6 +11,13 @@ struct StatsView: View {
     /// False until this page has scrolled to the shared position, so its
     /// starting offset of 0 doesn't overwrite the saved one.
     @State private var restoredScroll = false
+    /// How far the stats follow the finger during a sideways swipe.
+    @State private var dragOffset: CGFloat = 0
+    /// Set once a drag is clearly sideways (true) or vertical (false).
+    @State private var dragIsHorizontal: Bool?
+    /// Only swipes slide the content; period or strip changes don't.
+    @State private var isSwiping = false
+    @State private var slideForward = true
 
     private var period: StatsPeriod {
         get { selection.period }
@@ -99,6 +106,7 @@ struct StatsView: View {
                         EmptyView()
                     }
 
+                    Group {
                     if !isReady {
                         PeriodLoadingCard(period: period)
                     } else {
@@ -129,6 +137,12 @@ struct StatsView: View {
                         }
                     }
                     }
+                    }
+                    .id(swipeKey)
+                    .transition(swipeTransition)
+                    .offset(x: dragOffset)
+                    .contentShape(Rectangle())
+                    .simultaneousGesture(periodSwipe)
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 20)
@@ -405,6 +419,99 @@ struct StatsView: View {
         selectedWeekStart = start
         period = .week
         ensureCoverage(of: start)
+    }
+
+    // MARK: - Swipe the stats to change day or week
+
+    /// Swiping the stats (ring to chart) sideways moves to the next or
+    /// previous day in Daily, or week in Week. The stats follow the finger,
+    /// then slide out as the next day or week slides in. Mostly vertical
+    /// drags are left to the scroll view.
+    private var periodSwipe: some Gesture {
+        DragGesture(minimumDistance: 12)
+            .onChanged { value in
+                guard period != .month else { return }
+                let dx = value.translation.width
+                let dy = value.translation.height
+                if dragIsHorizontal == nil {
+                    guard abs(dx) > 10 || abs(dy) > 10 else { return }
+                    dragIsHorizontal = abs(dx) > abs(dy) * 1.2
+                }
+                guard dragIsHorizontal == true else { return }
+                // Resist when there's nothing further that way (today, or
+                // the oldest day or week shown).
+                let canMove = target(for: dx < 0 ? 1 : -1) != nil
+                dragOffset = dx * (canMove ? 0.6 : 0.15)
+            }
+            .onEnded { value in
+                defer { dragIsHorizontal = nil }
+                guard dragIsHorizontal == true else { return }
+                let dx = value.predictedEndTranslation.width
+                let delta = dx < 0 ? 1 : -1
+                guard abs(dx) > 80, let apply = target(for: delta) else {
+                    withAnimation(.snappy) { dragOffset = 0 }
+                    return
+                }
+                slideForward = delta > 0
+                isSwiping = true
+                withAnimation(.snappy(duration: 0.3)) {
+                    dragOffset = 0
+                    apply()
+                } completion: {
+                    isSwiping = false
+                }
+            }
+    }
+
+    /// Changes with the day or week shown, so a swipe swaps the stats view.
+    private var swipeKey: String {
+        switch period {
+        case .daily: "day-\(selectedDay.timeIntervalSinceReferenceDate)"
+        case .week: "week-\(selectedWeekStart.timeIntervalSinceReferenceDate)"
+        case .month: "month"
+        }
+    }
+
+    private var swipeTransition: AnyTransition {
+        guard isSwiping else { return .identity }
+        return .push(from: slideForward ? .trailing : .leading)
+    }
+
+    /// What moving one day or week does; +1 is later, -1 earlier. Nil at
+    /// today and at the oldest week or month the strips show.
+    private func target(for delta: Int) -> (() -> Void)? {
+        switch period {
+        case .daily:
+            guard let day = calendar.date(byAdding: .day, value: delta, to: selectedDay),
+                  !StatsPeriod.isFutureDay(day) else { return nil }
+            let weeks = calendar.dateComponents(
+                [.weekOfYear],
+                from: StatsPeriod.startOfWeek(containing: .now),
+                to: StatsPeriod.startOfWeek(containing: day)
+            ).weekOfYear ?? 0
+            guard weeks >= -pastWeekLimit else { return nil }
+            return {
+                selectedDay = day
+                // The strip follows; keeping the weekday leaves `day` selected.
+                if weeks != weekOffset { weekOffset = weeks }
+            }
+        case .week:
+            guard let start = calendar.date(byAdding: .weekOfYear, value: delta, to: selectedWeekStart),
+                  start <= StatsPeriod.startOfWeek(containing: .now) else { return nil }
+            // A week that spans two months shows in both; stay on this month
+            // while it does, then move with the week.
+            let contains: (Int) -> Bool = {
+                StatsPeriod.weekStarts(inMonthOf: monthStart(for: $0)).contains(start)
+            }
+            let offset = contains(monthOffset) ? monthOffset : monthOffset + delta
+            guard offset >= -pastMonthLimit, offset <= 0, contains(offset) else { return nil }
+            return {
+                selectedWeekStart = start
+                if offset != monthOffset { monthOffset = offset }
+            }
+        case .month:
+            return nil
+        }
     }
 
     // MARK: - Daily: day strip, swipe for weeks
