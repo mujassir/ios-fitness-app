@@ -20,6 +20,7 @@ struct GoalCelebrationModifier: ViewModifier {
     @State private var showOverlay = false
     @State private var burstActive = false
     @State private var particles: [CelebrationParticle] = []
+    @State private var overlaySize: CGSize = .zero
     @State private var pendingTask: Task<Void, Never>?
     @State private var dismissTask: Task<Void, Never>?
 
@@ -38,6 +39,7 @@ struct GoalCelebrationModifier: ViewModifier {
             .overlay {
                 if showOverlay {
                     GeometryReader { geo in
+                        let center = CGPoint(x: geo.size.width / 2, y: geo.size.height / 2)
                         ZStack {
                             Color.black.opacity(0.14)
                                 .ignoresSafeArea()
@@ -80,11 +82,15 @@ struct GoalCelebrationModifier: ViewModifier {
                             .padding(.vertical, 22)
                             .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
                             .padding(.horizontal, 40)
-                            .position(x: geo.size.width / 2, y: geo.size.height * 0.42)
+                            .position(center)
                             .transition(.scale.combined(with: .opacity))
                             .onTapGesture { dismiss() }
                         }
                         .frame(width: geo.size.width, height: geo.size.height)
+                        .onAppear { overlaySize = geo.size }
+                        .onChange(of: geo.size) { _, newSize in
+                            overlaySize = newSize
+                        }
                     }
                     .allowsHitTesting(true)
                 }
@@ -152,14 +158,15 @@ struct GoalCelebrationModifier: ViewModifier {
             }
         }
         pendingTitles = newly
-        spawnParticles()
+        particles = []
         burstActive = false
         withAnimation(.spring(response: 0.4, dampingFraction: 0.84)) {
             showOverlay = true
         }
-        // Next run-loop so particles start collapsed, then burst outward.
+        // Wait for overlay layout so particle origin uses real on-screen center.
         Task { @MainActor in
             await Task.yield()
+            spawnParticles()
             burstActive = true
         }
         scheduleAutoDismiss()
@@ -185,8 +192,8 @@ struct GoalCelebrationModifier: ViewModifier {
     }
 
     private func spawnParticles() {
-        let bounds = UIScreen.main.bounds
-        let origin = CGPoint(x: bounds.width / 2, y: bounds.height / 2)
+        let size = overlaySize == .zero ? UIScreen.main.bounds.size : overlaySize
+        let origin = CGPoint(x: size.width / 2, y: size.height / 2)
         // Party-popper language: poppers + a few sparks (no confetti-ball soup).
         let emojis = ["🎉", "🎉", "🎉", "✨", "✨"]
         particles = (0..<22).map { index in
