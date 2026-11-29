@@ -3,8 +3,7 @@ import UIKit
 
 /// Party-popper burst shown once per achieved goal (tab × period × calendar anchor).
 /// Production: only the **current** day / week / month, after a short delay, one-shot keys.
-/// TEMPORARY Debug: `debugCelebratePastPeriods` also allows past periods;
-/// `debugCelebrateEveryVisit` replays on every visit (skips one-shot keys).
+/// Celebration is production-gated: current period only, one-shot per key.
 struct GoalCelebrationModifier: ViewModifier {
     @Environment(AppModel.self) private var model
     let tabs: [ActivityTab]
@@ -29,9 +28,9 @@ struct GoalCelebrationModifier: ViewModifier {
     private static let autoDismissAfter: Duration = .milliseconds(1850)
     private static let burstDuration: TimeInterval = 1.15
 
-    /// Production path requires current period; Debug may override via `debugCelebratePastPeriods`.
+    /// Celebrations run only on the current day/week/month view.
     private var allowsCelebration: Bool {
-        isCurrentPeriod || DebugFlags.debugCelebratePastPeriods
+        isCurrentPeriod
     }
 
     func body(content: Content) -> some View {
@@ -104,7 +103,7 @@ struct GoalCelebrationModifier: ViewModifier {
     private var celebrationToken: String {
         tabs.map(\.rawValue).joined(separator: ",")
             + "|\(goalPeriod.rawValue)|\(periodAnchor.timeIntervalSince1970)"
-            + "|\(allowsCelebration)|\(DebugFlags.debugCelebrateEveryVisit)"
+            + "|\(allowsCelebration)"
             + "|\(Int(breakdown.totals.steps))"
     }
 
@@ -130,7 +129,6 @@ struct GoalCelebrationModifier: ViewModifier {
 
     private func evaluate() {
         guard allowsCelebration, !showOverlay else { return }
-        let replay = DebugFlags.debugCelebrateEveryVisit
         var newly: [String] = []
         var keys: [String] = []
         for tab in tabs {
@@ -142,17 +140,13 @@ struct GoalCelebrationModifier: ViewModifier {
             )
             guard ring.progress >= 1 else { continue }
             let key = AppSettings.celebrationKey(tab: tab, period: goalPeriod, anchor: periodAnchor)
-            if !replay {
-                guard !model.settings.hasCelebrated(key) else { continue }
-            }
+            guard !model.settings.hasCelebrated(key) else { continue }
             newly.append(tab.title)
             keys.append(key)
         }
         guard !newly.isEmpty else { return }
-        if !replay {
-            for key in keys {
-                model.settings.markCelebrated(key)
-            }
+        for key in keys {
+            model.settings.markCelebrated(key)
         }
         pendingTitles = newly
         particles = []
