@@ -84,11 +84,17 @@ struct KindFocusStack: View {
                 sessionList
             }
 
-            PeriodComparisonChartCard(
-                title: "\(kind.title): day vs averages",
-                points: periodComparisonPoints(),
-                tint: kind.color
-            )
+            if let comparison = ComparisonSource.comparison(
+                .distance(kind),
+                goalPeriod: goalPeriod,
+                selectedDay: selectedDay,
+                days: days,
+                model: model
+            ) {
+                PeriodComparisonCard(comparison: comparison, tint: kind.color) { meters in
+                    (Formatters.distanceValue(meters, metric: metric), Formatters.distanceUnit(meters, metric: metric))
+                }
+            }
         }
         .coordinateSpace(name: "celebration-ring-space")
         .onPreferenceChange(CelebrationRingCenterPreferenceKey.self) { celebrationRingCenter = $0 }
@@ -248,11 +254,17 @@ struct StepsFocusStack: View {
                 dayList
             }
 
-            PeriodComparisonChartCard(
-                title: "Steps: day vs averages",
-                points: periodComparisonPoints(),
-                tint: Palette.steps
-            )
+            if let comparison = ComparisonSource.comparison(
+                .steps,
+                goalPeriod: goalPeriod,
+                selectedDay: selectedDay,
+                days: days,
+                model: model
+            ) {
+                PeriodComparisonCard(comparison: comparison, tint: Palette.steps) { steps in
+                    (Formatters.steps(Int(steps.rounded())), "steps")
+                }
+            }
         }
         .coordinateSpace(name: "celebration-ring-space")
         .onPreferenceChange(CelebrationRingCenterPreferenceKey.self) { celebrationRingCenter = $0 }
@@ -586,11 +598,17 @@ struct EnergyFocusStack: View {
                 dayList
             }
 
-            PeriodComparisonChartCard(
-                title: "Energy: day vs averages",
-                points: periodComparisonPoints(),
-                tint: SummaryRings.energyColor
-            )
+            if let comparison = ComparisonSource.comparison(
+                .energy,
+                goalPeriod: goalPeriod,
+                selectedDay: selectedDay,
+                days: days,
+                model: model
+            ) {
+                PeriodComparisonCard(comparison: comparison, tint: SummaryRings.energyColor) { kcal in
+                    (Formatters.calories(kcal), "kcal")
+                }
+            }
         }
         .coordinateSpace(name: "celebration-ring-space")
         .onPreferenceChange(CelebrationRingCenterPreferenceKey.self) { celebrationRingCenter = $0 }
@@ -636,131 +654,239 @@ struct EnergyFocusStack: View {
     }
 }
 
-private struct PeriodComparisonPoint: Identifiable {
-    let id: String
-    let label: String
-    let value: Double
-    let formatted: String
-}
-
+/// Picks the day or week the comparison card shows, from the period in view.
 @MainActor
-private enum ComparisonMath {
-    static func stats(on day: Date, model: AppModel) -> ActivityStatsBreakdown {
-        model.health.stats(
-            on: day,
+private enum ComparisonSource {
+    static func comparison(
+        _ metric: ComparisonMetric,
+        goalPeriod: GoalPeriod,
+        selectedDay: Date,
+        days: [Date],
+        model: AppModel
+    ) -> PeriodComparison? {
+        let scope: PeriodComparison.Scope
+        let date: Date
+        switch goalPeriod {
+        case .daily:
+            scope = .day
+            date = selectedDay
+        case .weekly:
+            scope = .week
+            date = days.first ?? selectedDay
+        case .monthly:
+            return nil
+        }
+        return model.health.comparison(
+            metric,
+            scope: scope,
+            containing: date,
             detection: model.settings.detection,
             weightKilograms: model.settings.weightKilograms
         )
     }
-
-    static func daysInMonth(containing day: Date) -> [Date] {
-        let calendar = StatsPeriod.sundayCalendar
-        guard let month = calendar.dateInterval(of: .month, for: day) else { return [day] }
-        let today = calendar.startOfDay(for: .now)
-        var cursor = month.start
-        var days: [Date] = []
-        while cursor < month.end {
-            if cursor <= today { days.append(cursor) }
-            cursor = calendar.date(byAdding: .day, value: 1, to: cursor) ?? month.end
-        }
-        return days
-    }
-
-    static func average(
-        dates: [Date],
-        model: AppModel,
-        metric: (ActivityStatsBreakdown) -> Double
-    ) -> Double {
-        guard !dates.isEmpty else { return 0 }
-        let total = dates.reduce(0.0) { partial, day in
-            partial + metric(stats(on: day, model: model))
-        }
-        return total / Double(dates.count)
-    }
-
-    static func points(
-        selectedDay: Date,
-        model: AppModel,
-        metric: (ActivityStatsBreakdown) -> Double,
-        format: (Double) -> String
-    ) -> [PeriodComparisonPoint] {
-        let daily = metric(stats(on: selectedDay, model: model))
-        let weekDays = StatsPeriod.daysInWeek(containing: selectedDay).filter { !StatsPeriod.isFutureDay($0) }
-        let monthDays = daysInMonth(containing: selectedDay)
-        let weekAvg = average(dates: weekDays, model: model, metric: metric)
-        let monthAvg = average(dates: monthDays, model: model, metric: metric)
-        return [
-            .init(id: "daily", label: "Day", value: daily, formatted: format(daily)),
-            .init(id: "weekly", label: "Week avg", value: weekAvg, formatted: format(weekAvg)),
-            .init(id: "monthly", label: "Month avg", value: monthAvg, formatted: format(monthAvg))
-        ]
-    }
 }
 
-private extension KindFocusStack {
-    func periodComparisonPoints() -> [PeriodComparisonPoint] {
-        ComparisonMath.points(
-            selectedDay: selectedDay,
-            model: model,
-            metric: { breakdown in (breakdown.byKind[kind] ?? ActivityKindStats()).distanceMeters },
-            format: { meters in Formatters.distance(meters, metric: metric) }
-        )
-    }
-}
-
-private extension StepsFocusStack {
-    func periodComparisonPoints() -> [PeriodComparisonPoint] {
-        ComparisonMath.points(
-            selectedDay: selectedDay,
-            model: model,
-            metric: { Double($0.totals.steps) },
-            format: { value in Formatters.steps(Int(value)) }
-        )
-    }
-}
-
-private extension EnergyFocusStack {
-    func periodComparisonPoints() -> [PeriodComparisonPoint] {
-        ComparisonMath.points(
-            selectedDay: selectedDay,
-            model: model,
-            metric: { $0.totals.calories },
-            format: { value in "\(Formatters.calories(value)) kcal" }
-        )
-    }
-}
-
-private struct PeriodComparisonChartCard: View {
-    let title: String
-    let points: [PeriodComparisonPoint]
+/// "By this point" card: the day or week's running total as a line, against
+/// the usual running total in grey, with a message saying how it compares.
+struct PeriodComparisonCard: View {
+    let comparison: PeriodComparison
     let tint: Color
+    /// Number and unit for a total, e.g. ("9.85", "km").
+    let format: (Double) -> (value: String, unit: String)
+
+    private struct Point: Identifiable {
+        let id: String
+        let series: String
+        let x: Double
+        let y: Double
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(title)
-                .font(.headline)
+        VStack(alignment: .leading, spacing: 14) {
+            Text(comparison.verdict.message)
+                .font(.title3.bold())
+                .fixedSize(horizontal: false, vertical: true)
 
-            Chart(points) { point in
-                BarMark(
-                    x: .value("Period", point.label),
-                    y: .value("Value", point.value)
-                )
-                .foregroundStyle(tint.gradient)
-                .cornerRadius(8)
-                .annotation(position: .top) {
-                    Text(point.formatted)
-                        .font(.caption2.monospacedDigit())
-                        .foregroundStyle(.secondary)
-                }
+            Divider()
+
+            HStack(alignment: .top, spacing: 16) {
+                legend(currentLabel, comparison.currentValue, color: tint)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                legend("Average", comparison.averageValue, color: .secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(height: 180)
 
-            Text("Comparison uses selected day vs week/month daily averages.")
+            chart
+                .frame(height: 170)
+
+            Text(comparison.scope.averageCaption)
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
         .padding(16)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(accessibilityText)
+    }
+
+    private func legend(_ title: String, _ value: Double, color: Color) -> some View {
+        let parts = format(value)
+        return VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 6) {
+                Circle().fill(color).frame(width: 9, height: 9)
+                Text(title)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(color)
+            }
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(parts.value)
+                    .font(.title.bold().monospacedDigit())
+                Text(parts.unit)
+                    .font(.subheadline.weight(.semibold))
+            }
+            .foregroundStyle(color)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+        }
+    }
+
+    // MARK: Chart
+
+    /// Hours for a day, days for a week.
+    private var unitsPerSlot: Double {
+        comparison.slotLength / (comparison.scope == .day ? 3600 : 86_400)
+    }
+
+    private var axisEnd: Double { Double(comparison.slotCount) * unitsPerSlot }
+
+    /// Where the comparison is read: now, or the end of a finished period.
+    private var markerX: Double {
+        (comparison.nowPosition ?? Double(comparison.slotCount)) * unitsPerSlot
+    }
+
+    private var points: [Point] {
+        var result: [Point] = []
+        let marker = comparison.nowPosition ?? Double(comparison.slotCount)
+
+        // Average, split at the marker so the part still to come is fainter.
+        let averageAtMarker = comparison.averageValue
+        result.append(Point(id: "a0", series: "averageBefore", x: 0, y: 0))
+        for (index, value) in comparison.average.enumerated() {
+            let position = Double(index + 1)
+            if position < marker {
+                result.append(Point(id: "a\(index + 1)", series: "averageBefore", x: position * unitsPerSlot, y: value))
+            }
+        }
+        result.append(Point(id: "aMark", series: "averageBefore", x: markerX, y: averageAtMarker))
+        if comparison.nowPosition != nil {
+            result.append(Point(id: "aAfter", series: "averageAfter", x: markerX, y: averageAtMarker))
+            for (index, value) in comparison.average.enumerated() where Double(index + 1) > marker {
+                result.append(Point(id: "f\(index + 1)", series: "averageAfter", x: Double(index + 1) * unitsPerSlot, y: value))
+            }
+        }
+
+        // This day or week, up to the marker.
+        result.append(Point(id: "c0", series: "current", x: 0, y: 0))
+        for (index, value) in comparison.current.enumerated() {
+            let position = min(Double(index + 1), marker)
+            result.append(Point(id: "c\(index + 1)", series: "current", x: position * unitsPerSlot, y: value))
+        }
+        return result
+    }
+
+    private var yMax: Double {
+        max(comparison.average.last ?? 0, comparison.currentValue, 1) * 1.08
+    }
+
+    private var chart: some View {
+        Chart {
+            ForEach(points) { point in
+                LineMark(
+                    x: .value("Time", point.x),
+                    y: .value("Total", point.y),
+                    series: .value("Series", point.series)
+                )
+                .interpolationMethod(.monotone)
+                .lineStyle(StrokeStyle(lineWidth: point.series == "current" ? 3.5 : 3, lineCap: .round, lineJoin: .round))
+                .foregroundStyle(color(for: point.series))
+            }
+
+            RuleMark(x: .value("Now", markerX))
+                .foregroundStyle(Color.secondary.opacity(0.35))
+                .lineStyle(StrokeStyle(lineWidth: 2))
+
+            PointMark(x: .value("Now", markerX), y: .value("Average", comparison.averageValue))
+                .symbolSize(110)
+                .foregroundStyle(Color(.systemGray3))
+            PointMark(x: .value("Now", markerX), y: .value("Current", comparison.currentValue))
+                .symbolSize(110)
+                .foregroundStyle(tint)
+        }
+        .chartLegend(.hidden)
+        .chartYAxis(.hidden)
+        .chartYScale(domain: 0...yMax)
+        .chartXScale(domain: 0...axisEnd)
+        .chartXAxis { xAxis }
+    }
+
+    private func color(for series: String) -> Color {
+        switch series {
+        case "current": tint
+        case "averageBefore": Color(.systemGray3)
+        default: Color(.systemGray5)
+        }
+    }
+
+    @AxisContentBuilder
+    private var xAxis: some AxisContent {
+        switch comparison.scope {
+        case .day:
+            AxisMarks(values: [0.0, 6, 12, 18, 24]) { value in
+                let hours = value.as(Double.self) ?? 0
+                AxisTick(length: 6, stroke: StrokeStyle(lineWidth: 1.5))
+                // Edge labels sit inside the chart so the last one isn't cut off.
+                AxisValueLabel(anchor: hours == 0 ? .topLeading : hours == 24 ? .topTrailing : .top) {
+                    Text(hourLabel(hours))
+                }
+            }
+        case .week:
+            AxisMarks(values: Array(stride(from: 0.5, through: 6.5, by: 1.0))) { value in
+                AxisValueLabel(centered: true) {
+                    if let day = value.as(Double.self) {
+                        Text(weekdayLabel(day))
+                    }
+                }
+            }
+        }
+    }
+
+    private func hourLabel(_ hours: Double) -> String {
+        let date = comparison.start.addingTimeInterval(hours * 3600)
+        return date.formatted(.dateTime.hour())
+    }
+
+    private func weekdayLabel(_ day: Double) -> String {
+        let date = StatsPeriod.sundayCalendar.date(byAdding: .day, value: Int(day), to: comparison.start) ?? comparison.start
+        return date.formatted(.dateTime.weekday(.narrow))
+    }
+
+    // MARK: Labels
+
+    private var currentLabel: String {
+        switch comparison.scope {
+        case .day:
+            if Calendar.current.isDateInToday(comparison.start) { return "Today" }
+            return comparison.start.formatted(.dateTime.weekday(.abbreviated).day())
+        case .week:
+            if comparison.nowPosition != nil { return "This week" }
+            return "Week of \(comparison.start.formatted(.dateTime.day().month(.abbreviated)))"
+        }
+    }
+
+    private var accessibilityText: String {
+        let current = format(comparison.currentValue)
+        let average = format(comparison.averageValue)
+        return "\(comparison.verdict.message) \(currentLabel): \(current.value) \(current.unit). Average: \(average.value) \(average.unit)."
     }
 }
 

@@ -25,6 +25,7 @@ final class HealthKitService {
     }
 
     @ObservationIgnored private var detectionCache: [RangeKey: ActivityDetectionResult] = [:]
+    @ObservationIgnored private var comparisonCache: [ComparisonKey: (value: PeriodComparison?, madeAt: Date)] = [:]
     @ObservationIgnored private var dataGeneration = 0
     /// Changes when new data loads or a background preparation finishes, so
     /// views waiting on a range check again.
@@ -165,6 +166,7 @@ final class HealthKitService {
         dailyMetrics = await days
         rawBins = await bins
         detectionCache = [:]
+        comparisonCache = [:]
         dataGeneration += 1
         preparedVersion += 1
         loadedFrom = origin
@@ -284,6 +286,132 @@ final class HealthKitService {
     /// Every range the Month view reads: the month and each of its weeks.
     static func monthRanges() -> [DateRange] {
         [monthRange()] + StatsPeriod.weekStarts(inMonthOf: .now).map(weekRange)
+    }
+
+    // MARK: Period comparison
+
+    private struct ComparisonKey: Hashable {
+        let metric: ComparisonMetric
+        let scope: PeriodComparison.Scope
+        let start: Date
+        let detection: ActivityDetectionSettings
+        let weightKilograms: Double
+    }
+
+    /// Start of the day or week that holds `date`.
+    static func comparisonStart(_ scope: PeriodComparison.Scope, containing date: Date) -> Date {
+        switch scope {
+        case .day: Calendar.current.startOfDay(for: date)
+        case .week: StatsPeriod.startOfWeek(containing: date)
+        }
+    }
+
+    private static func shift(_ start: Date, _ scope: PeriodComparison.Scope, by count: Int) -> Date {
+        let calendar = StatsPeriod.sundayCalendar
+        let component: Calendar.Component = scope == .day ? .day : .weekOfYear
+        return calendar.date(byAdding: component, value: count, to: start)
+            ?? start.addingTimeInterval(Double(count) * (scope == .day ? 86_400 : 7 * 86_400))
+    }
+
+    /// The day or week plus the earlier ones it's compared with. Sessions for
+    /// this range are worked out together, so the stats screen prepares it in
+    /// the background.
+    static func comparisonRange(_ scope: PeriodComparison.Scope, containing date: Date) -> DateRange {
+        let start = comparisonStart(scope, containing: date)
+        return (shift(start, scope, by: -scope.previousCount), shift(start, scope, by: 1))
+    }
+
+    /// The day or week holding `date` against the average of the days or
+    /// weeks before it. Nil when none of the earlier ones are loaded.
+    func comparison(
+        _ metric: ComparisonMetric,
+        scope: PeriodComparison.Scope,
+        containing date: Date,
+        detection: ActivityDetectionSettings,
+        weightKilograms: Double,
+        now: Date = .now
+    ) -> PeriodComparison? {
+        let start = Self.comparisonStart(scope, containing: date)
+        let end = Self.shift(start, scope, by: 1)
+        let key = ComparisonKey(
+            metric: metric,
+            scope: scope,
+            start: start,
+            detection: detection,
+            weightKilograms: weightKilograms
+        )
+        // A finished period never changes; the current one moves with the
+        // clock, so it's redone every minute.
+        if let cached = comparisonCache[key], end <= now || now.timeIntervalSince(cached.madeAt) < 60 {
+            return cached.value
+        }
+
+        let previousStarts = (1...scope.previousCount)
+            .map { Self.shift(start, scope, by: -$0) }
+            .filter { $0 >= loadedFrom }
+        var value: PeriodComparison?
+        if let earliest = previousStarts.min() {
+            let spans = comparisonSpans(metric, from: earliest, to: end, detection: detection, weightKilograms: weightKilograms)
+            let count = max(1, Int((end.timeIntervalSince(start) / scope.slotLength).rounded()))
+            let slots: (Date) -> [Double] = {
+                PeriodComparison.slotTotals(start: $0, slotLength: scope.slotLength, count: count, spans: spans)
+            }
+            value = PeriodComparison.make(
+                scope: scope,
+                start: start,
+                end: end,
+                currentSlots: slots(start),
+                previousSlots: previousStarts.map(slots),
+                now: now
+            )
+        }
+        comparisonCache[key] = (value, now)
+        return value
+    }
+
+    /// When each amount happened. Steps and energy come from the minute data,
+    /// scaled so each day adds up to that day's Health total (quiet minutes
+    /// aren't kept). Distance comes from that kind's sessions.
+    private func comparisonSpans(
+        _ metric: ComparisonMetric,
+        from start: Date,
+        to end: Date,
+        detection: ActivityDetectionSettings,
+        weightKilograms: Double
+    ) -> [(start: Date, end: Date, amount: Double)] {
+        switch metric {
+        case .distance(let kind):
+            return detectRange((start, end), detection: detection, weightKilograms: weightKilograms)
+                .allSessions
+                .filter { $0.kind == kind }
+                .map { ($0.start, $0.start.addingTimeInterval($0.duration), $0.distanceMeters) }
+        case .steps, .energy:
+            let calendar = Calendar.current
+            let amount: (ActivityBin) -> Double = metric == .steps ? { $0.steps } : { $0.calories }
+            let byDay = Dictionary(
+                grouping: rawBins.filter { $0.start >= start && $0.start < end },
+                by: { calendar.startOfDay(for: $0.start) }
+            )
+            var spans: [(start: Date, end: Date, amount: Double)] = []
+            var day = calendar.startOfDay(for: start)
+            let now = Date.now
+            while day < end {
+                let next = calendar.date(byAdding: .day, value: 1, to: day) ?? end
+                let summary = metrics(on: day)
+                let dayTotal = metric == .steps ? Double(summary.steps) : summary.calories
+                let bins = byDay[day] ?? []
+                let binTotal = bins.reduce(0) { $0 + amount($1) }
+                if binTotal > 0 {
+                    let scale = dayTotal > 0 ? dayTotal / binTotal : 1
+                    spans += bins.map { ($0.start, $0.end, amount($0) * scale) }
+                } else if dayTotal > 0 {
+                    // No minute data: spread the total evenly over the day.
+                    spans.append((day, min(next, max(now, day.addingTimeInterval(60))), dayTotal))
+                }
+                day = next
+            }
+            return spans
+        }
     }
 
     private func key(_ range: DateRange, _ detection: ActivityDetectionSettings, _ weight: Double) -> RangeKey {

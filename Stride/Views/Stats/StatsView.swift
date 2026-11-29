@@ -193,8 +193,26 @@ struct StatsView: View {
         case .summary: listsDays = period == .week
         default: listsDays = false
         }
-        guard listsDays else { return base }
-        return base + periodDays.map(HealthKitService.dayRange)
+        var ranges = base
+        // Running, Jogging and Walk compare the day or week with the ones
+        // before it, which needs those sessions too.
+        if case .kind = focus, let scope = comparisonScope {
+            ranges.append(HealthKitService.comparisonRange(scope, containing: comparisonDate))
+        }
+        guard listsDays else { return ranges }
+        return ranges + periodDays.map(HealthKitService.dayRange)
+    }
+
+    private var comparisonScope: PeriodComparison.Scope? {
+        switch period {
+        case .daily: .day
+        case .week: .week
+        case .month: nil
+        }
+    }
+
+    private var comparisonDate: Date {
+        period == .week ? selectedWeekStart : selectedDay
     }
 
     private var periodDays: [Date] {

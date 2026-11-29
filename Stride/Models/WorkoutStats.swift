@@ -437,6 +437,9 @@ struct ActivityStatsBreakdown {
 struct ActivityDetectionResult {
     var listedSessions: [HealthActivitySession]
     var byKind: [ActivityKind: ActivityKindStats]
+    /// Every session, including short ones that aren't listed but still
+    /// count toward the per-kind totals.
+    var allSessions: [HealthActivitySession] = []
 }
 
 enum ActivitySessionBuilder {
@@ -482,7 +485,7 @@ enum ActivitySessionBuilder {
             byKind[kind] = stats
         }
 
-        return ActivityDetectionResult(listedSessions: listed, byKind: byKind)
+        return ActivityDetectionResult(listedSessions: listed, byKind: byKind, allSessions: allSessions)
     }
 
     private static func overlaps(_ lhs: HealthActivitySession, _ rhs: HealthActivitySession) -> Bool {
