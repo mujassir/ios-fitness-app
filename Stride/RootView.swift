@@ -10,7 +10,11 @@ struct RootView: View {
     var body: some View {
         @Bindable var updates = model.updates
         Group {
-            if model.settings.hasCompletedOnboarding {
+            if !model.settings.hasCompletedOnboarding {
+                OnboardingView()
+            } else if !model.settings.hasChosenPreferredTabs {
+                ModePickerView()
+            } else {
                 MainTabView()
                     .alert("No Health data", isPresented: $showsAccessPrompt) {
                         Button("Open Health") { model.health.openHealthApp() }
@@ -21,13 +25,12 @@ struct RootView: View {
                     } message: {
                         Text("RunCheck can't read any steps or workouts. In Health, tap your profile, then Apps → RunCheck, and turn on all categories.")
                     }
-            } else {
-                OnboardingView()
             }
         }
         .tint(Color.accentColor)
         .task {
-            guard model.settings.hasCompletedOnboarding else { return }
+            guard model.settings.hasCompletedOnboarding,
+                  model.settings.hasChosenPreferredTabs else { return }
             await checkHealthAccess(requestIfNeeded: true)
             await model.updates.check()
             await model.health.startObserving()
@@ -37,11 +40,13 @@ struct RootView: View {
             // access turned on there shows up straight away.
             if phase == .background { wasInBackground = true }
             guard phase == .active, wasInBackground,
-                  model.settings.hasCompletedOnboarding else { return }
+                  model.settings.hasCompletedOnboarding,
+                  model.settings.hasChosenPreferredTabs else { return }
             wasInBackground = false
             Task {
                 await checkHealthAccess(requestIfNeeded: false)
                 await model.updates.check()
+                model.publishWidgetSnapshot()
             }
         }
         .alert("Update available", isPresented: $updates.showsPrompt) {

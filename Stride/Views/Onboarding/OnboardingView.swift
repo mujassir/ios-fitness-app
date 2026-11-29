@@ -50,7 +50,7 @@ struct OnboardingView: View {
             Button {
                 Task {
                     isWorking = true
-                    await model.completeOnboarding()
+                    await model.completeHealthOnboarding()
                     isWorking = false
                 }
             } label: {

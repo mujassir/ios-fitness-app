@@ -35,6 +35,7 @@ enum AppAppearance: String, CaseIterable, Identifiable {
 final class AppSettings {
     private enum Keys {
         static let onboarding = "hasCompletedOnboarding"
+        static let chosenTabs = "hasChosenPreferredTabs"
         static let stepGoal = "dailyStepGoal"
         static let units = "unitSystem"
         static let appearance = "appearance"
@@ -53,17 +54,52 @@ final class AppSettings {
         static let jogGoalKm = "jogDailyGoalKm"
         static let walkGoalKm = "walkDailyGoalKm"
         static let periodGoals = "periodGoals"
+        static let celebratedGoals = "celebratedGoalKeys"
+    }
+
+    /// App Group shared with the Home Screen widget extension.
+    static let appGroupID = RunCheckAppGroup.id
+
+    static func widgetColorName(for tab: ActivityTab) -> String {
+        switch tab {
+        case .run: "run"
+        case .jog: "jog"
+        case .walk: "walk"
+        case .stepper: "steps"
+        case .energy: "energy"
+        }
     }
 
     var appearance: AppAppearance {
         didSet { UserDefaults.standard.set(appearance.rawValue, forKey: Keys.appearance) }
     }
 
-    /// Optional bottom tabs the person turned on. Running only by default.
+    /// Optional bottom tabs the person turned on. Steps by default for new installs.
     var enabledTabs: Set<ActivityTab> {
         didSet {
-            UserDefaults.standard.set(enabledTabs.map(\.rawValue).sorted(), forKey: Keys.enabledTabs)
+            let values = enabledTabs.map(\.rawValue).sorted()
+            UserDefaults.standard.set(values, forKey: Keys.enabledTabs)
+            Self.sharedDefaults?.set(values, forKey: Keys.enabledTabs)
         }
+    }
+
+    /// True after the first-launch mode picker (or migration for existing users).
+    var hasChosenPreferredTabs: Bool {
+        didSet {
+            UserDefaults.standard.set(hasChosenPreferredTabs, forKey: Keys.chosenTabs)
+            Self.sharedDefaults?.set(hasChosenPreferredTabs, forKey: Keys.chosenTabs)
+        }
+    }
+
+    /// One-shot celebration keys: `celebrated.<tab>.<period>.<anchor>`.
+    var celebratedGoalKeys: Set<String> {
+        didSet {
+            UserDefaults.standard.set(Array(celebratedGoalKeys).sorted(), forKey: Keys.celebratedGoals)
+        }
+    }
+
+    private static var sharedDefaults: UserDefaults? {
+        UserDefaults(suiteName: RunCheckAppGroup.id)
     }
 
     func isTabEnabled(_ tab: ActivityTab) -> Bool {
@@ -145,7 +181,34 @@ final class AppSettings {
     }
 
     var hasCompletedOnboarding: Bool {
-        didSet { UserDefaults.standard.set(hasCompletedOnboarding, forKey: Keys.onboarding) }
+        didSet {
+            UserDefaults.standard.set(hasCompletedOnboarding, forKey: Keys.onboarding)
+            Self.sharedDefaults?.set(hasCompletedOnboarding, forKey: Keys.onboarding)
+        }
+    }
+
+    func hasCelebrated(_ key: String) -> Bool {
+        celebratedGoalKeys.contains(key)
+    }
+
+    func markCelebrated(_ key: String) {
+        celebratedGoalKeys.insert(key)
+    }
+
+    static func celebrationKey(tab: ActivityTab, period: GoalPeriod, anchor: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = .current
+        switch period {
+        case .daily:
+            formatter.dateFormat = "yyyy-MM-dd"
+        case .weekly:
+            formatter.dateFormat = "yyyy-MM-dd"
+        case .monthly:
+            formatter.dateFormat = "yyyy-MM"
+        }
+        return "celebrated.\(tab.rawValue).\(period.rawValue).\(formatter.string(from: anchor))"
     }
 
     var dailyStepGoal: Int {
@@ -223,7 +286,8 @@ final class AppSettings {
 
     init() {
         let defaults = UserDefaults.standard
-        hasCompletedOnboarding = defaults.bool(forKey: Keys.onboarding)
+        let completedOnboarding = defaults.bool(forKey: Keys.onboarding)
+        hasCompletedOnboarding = completedOnboarding
         dailyStepGoal = (defaults.object(forKey: Keys.stepGoal) as? Int) ?? 10_000
         unitSystem = UnitSystem(rawValue: defaults.string(forKey: Keys.units) ?? "") ?? .metric
         appearance = AppAppearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
@@ -243,9 +307,23 @@ final class AppSettings {
         runMergeGapSeconds = (defaults.object(forKey: Keys.runMergeGapSeconds) as? Double) ?? 10
         if let saved = defaults.stringArray(forKey: Keys.enabledTabs) {
             enabledTabs = Set(saved.compactMap(ActivityTab.init(rawValue:)))
+        } else if completedOnboarding {
+            // Existing install that never wrote tabs — keep the old Running default.
+            enabledTabs = ActivityTab.legacyDefaultEnabled
+            defaults.set(ActivityTab.legacyDefaultEnabled.map(\.rawValue).sorted(), forKey: Keys.enabledTabs)
         } else {
             enabledTabs = ActivityTab.defaultEnabled
         }
+        if defaults.object(forKey: Keys.chosenTabs) != nil {
+            hasChosenPreferredTabs = defaults.bool(forKey: Keys.chosenTabs)
+        } else if completedOnboarding {
+            // Already onboarding-complete before the picker existed — don't re-prompt.
+            hasChosenPreferredTabs = true
+            defaults.set(true, forKey: Keys.chosenTabs)
+        } else {
+            hasChosenPreferredTabs = false
+        }
+        celebratedGoalKeys = Set(defaults.stringArray(forKey: Keys.celebratedGoals) ?? [])
         runGoalKm = (defaults.object(forKey: Keys.runGoalKm) as? Double) ?? 3
         jogGoalKm = (defaults.object(forKey: Keys.jogGoalKm) as? Double) ?? 2
         walkGoalKm = (defaults.object(forKey: Keys.walkGoalKm) as? Double) ?? 3

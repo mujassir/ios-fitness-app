@@ -1,4 +1,4 @@
-# App Store metadata: RunCheck 1.1.0
+# App Store metadata: RunCheck 1.2.0
 
 What's entered in App Store Connect (app ID 6838771772), so it can be reused for later versions.
 
@@ -15,21 +15,19 @@ What's entered in App Store Connect (app ID 6838771772), so it can be reused for
 | Content rights | Does not contain, show or access third-party content |
 | Age rating | 4+ (every question None / No) |
 
-## Version 1.1.0
+## Version 1.2.0
 
 ### What's New
 
-Optional focus tabs for Running, Jogging, Walk, Steps and Energy, each with daily, weekly and monthly views and their own goals. Turn them on in You → Tabs (only Running is on by default).
+Steps is now the default tab for new installs, with a first-launch picker for Running, Jogging, Walk, Steps and Energy. Existing preferences are unchanged.
 
-Summary now shows a ring for every tab you enable. Sessions stay on their own tab.
+Home Screen widgets show daily progress for the tabs you enabled. Hitting a goal plays a one-time celebration on Summary or that mode’s screen.
 
-Checks the App Store about once a day for updates and can re-prompt for any Apple Health types you have not answered yet. If Health access is on but no data shows, a banner points you to Health → Apps → RunCheck.
-
-Works offline. Your Health data still never leaves your iPhone.
+Jogging or running under 500 m counts as Walk. App Store / marketing screenshots for this version use the latest captures (1206 × 2622).
 
 ### Promotional text
 
-Your walks, jogs and runs from Apple Health, with Summary plus optional focus tabs, daily goals, and private on-device stats. No account, no ads.
+Your walks, jogs and runs from Apple Health — pick your tabs on first launch, hit goals with a celebration, and check progress from Home Screen widgets. Private and on-device.
 
 ### Description
 
@@ -42,13 +40,18 @@ SUMMARY, DAY TO MONTH
 
 FOCUS TABS YOU CONTROL
 • Optional Running, Jogging, Walk, Steps and Energy tabs
-• Each tab has Daily, Week and Month views and its own goals
-• Only Running is on by default; turn others on in You → Tabs
+• Choose them on first launch; change any time in You → Tabs
+• New installs default to Steps; each tab has its own goals
+
+HOME SCREEN WIDGETS
+• Small and medium widgets show daily progress for your preferred tabs
+• Data stays on your iPhone via an App Group snapshot (no HealthKit in the widget)
 
 MAKE IT YOURS
 • Daily, weekly and monthly goals for the tabs you use
 • Kilometres or miles, and your own jog and run speed thresholds
 • Minimum session length and how short breaks are joined
+• Jogging or running under 500 m is counted as Walk
 
 WORKS WITH WHAT YOU ALREADY HAVE
 RunCheck uses the steps your iPhone counts, workouts from Apple Watch, and walks and runs that other apps save to Apple Health.
@@ -64,24 +67,28 @@ pedometer,steps,walking,jogging,running,pace,speed,distance,step counter,miles,c
 
 ### URLs and copyright
 
+**Set these three separate fields in App Store Connect for 1.2.0:**
+
 | Field | Value |
 |---|---|
-| Support URL | https://mujassir.github.io/ios-fitness-app/support |
-| Privacy Policy URL | https://mujassir.com/runcheck/privacy/ (update in App Store Connect) |
-| Marketing URL | Not used |
+| Marketing URL | https://mujassir.com/runcheck |
+| Privacy Policy URL | https://mujassir.com/runcheck/privacy |
+| Support URL | https://mujassir.com/runcheck/support |
 | Copyright | 2026 Mujassir Nasir |
+
+In-app About links use the same Privacy and Support URLs.
 
 ### Build and release
 
-- Build **1.1.0 (3)** attached.
+- Build **1.2.0 (4)** to attach.
 - Release: automatically after approval.
 - Sign-in required: off.
 - Review notes: `review-notes.md`.
-- Screen recording attachment: required again for this version (does not inherit from 1.0.0).
+- Screen recording attachment: required again for this version (does not inherit).
 
 ## App Privacy
 
-**Data Not Collected.** Accurate: the only network code is the App Store update check (app ID and country, no user data), no SDKs, Health data read on device only. `Stride/PrivacyInfo.xcprivacy` declares no tracking and no collected data, plus UserDefaults (CA92.1).
+**Data Not Collected.** Accurate: the only network code is the App Store update check (app ID and country, no user data), no SDKs, Health data read on device only. App Group is on-device only for widget snapshots. `Stride/PrivacyInfo.xcprivacy` declares no tracking and no collected data, plus UserDefaults (CA92.1).
 
 ## Pricing and availability
 
@@ -91,4 +98,6 @@ pedometer,steps,walking,jogging,running,pace,speed,distance,step counter,miles,c
 
 ## Screenshots
 
-iPhone only. Existing 1.0.0 screenshots were copied to 1.1.0. Prefer updating them to show Summary rings and a focus tab before submit if time allows (slot: 1206 × 2622 or 1179 × 2556).
+iPhone only. **For 1.2.0, upload the latest device screenshots** from `/Users/mujassir/Downloads/Runcheck_Screenshots` (PNG, **1206 × 2622**), aligned with https://mujassir.com/runcheck. Do **not** reuse the 1.0.0 ASC set or only the downscaled `docs/screenshots` JPGs.
+
+Suggested order: Summary Daily, Summary Week, Summary Month, Running Daily, Steps Week, Jogging Week, You Tabs/Goals, plus Walk/Energy/session as remaining slots.

@@ -233,10 +233,23 @@ struct StatsView: View {
         )
     }
 
+    /// True when Daily / Week / Month is showing the live current period (not history).
+    private var isViewingCurrentPeriod: Bool {
+        switch period {
+        case .daily:
+            calendar.isDateInToday(selectedDay)
+        case .week:
+            selectedWeekStart == StatsPeriod.startOfWeek(containing: .now)
+        case .month:
+            monthOffset == 0
+        }
+    }
+
     /// The screen body for this tab's focus. `days` are the days in the
     /// period (up to today). Goals come from the period's own goal.
     @ViewBuilder
     private func content(caption: String, totalsTitle: String, days: [Date]) -> some View {
+        let current = isViewingCurrentPeriod
         switch focus {
         case .summary:
             StatsBreakdownStack(
@@ -246,7 +259,8 @@ struct StatsView: View {
                 isMonth: period != .daily,
                 goalPeriod: GoalPeriod(period),
                 totalsTitle: totalsTitle,
-                days: days
+                days: days,
+                isCurrentPeriod: current
             )
         case .kind(let kind):
             KindFocusStack(
@@ -254,21 +268,24 @@ struct StatsView: View {
                 breakdown: breakdown,
                 caption: caption,
                 goalPeriod: GoalPeriod(period),
-                days: days
+                days: days,
+                isCurrentPeriod: current
             )
         case .energy:
             EnergyFocusStack(
                 breakdown: breakdown,
                 caption: caption,
                 days: days,
-                goalPeriod: GoalPeriod(period)
+                goalPeriod: GoalPeriod(period),
+                isCurrentPeriod: current
             )
         case .steps:
             StepsFocusStack(
                 breakdown: breakdown,
                 caption: caption,
                 days: days,
-                goalPeriod: GoalPeriod(period)
+                goalPeriod: GoalPeriod(period),
+                isCurrentPeriod: current
             )
         }
     }
@@ -680,6 +697,7 @@ private struct StatsBreakdownStack: View {
     var totalsTitle: String = "Activity"
     /// Days of the week so far, for the Week view's By each day list.
     var days: [Date] = []
+    var isCurrentPeriod: Bool = true
 
     private var kindsWithData: [ActivityKind] {
         ActivityKind.allCases.filter { kind in
@@ -740,6 +758,13 @@ private struct StatsBreakdownStack: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
+        .celebrateGoals(
+            tabs: SummaryRings.shownTabs(model.settings),
+            breakdown: breakdown,
+            goalPeriod: goalPeriod,
+            periodAnchor: GoalPeriod.celebrationAnchor(goalPeriod),
+            isCurrentPeriod: isCurrentPeriod
+        )
     }
 
     private var paceFootnote: String {

@@ -10,6 +10,7 @@ struct KindFocusStack: View {
     let goalPeriod: GoalPeriod
     /// Days in the period up to today; the by-day list shows when more than one.
     var days: [Date] = []
+    var isCurrentPeriod: Bool = true
 
     private var stats: ActivityKindStats {
         breakdown.byKind[kind] ?? ActivityKindStats()
@@ -77,6 +78,21 @@ struct KindFocusStack: View {
             if !sessions.isEmpty {
                 sessionList
             }
+        }
+        .celebrateGoals(
+            tabs: [activityTab],
+            breakdown: breakdown,
+            goalPeriod: goalPeriod,
+            periodAnchor: GoalPeriod.celebrationAnchor(goalPeriod),
+            isCurrentPeriod: isCurrentPeriod
+        )
+    }
+
+    private var activityTab: ActivityTab {
+        switch kind {
+        case .run: .run
+        case .jog: .jog
+        case .walk: .walk
         }
     }
 
@@ -170,6 +186,7 @@ struct StepsFocusStack: View {
     let caption: String
     let days: [Date]
     let goalPeriod: GoalPeriod
+    var isCurrentPeriod: Bool = true
 
     private var metric: Bool { model.settings.usesMetric }
 
@@ -213,6 +230,13 @@ struct StepsFocusStack: View {
                 dayList
             }
         }
+        .celebrateGoals(
+            tabs: [.stepper],
+            breakdown: breakdown,
+            goalPeriod: goalPeriod,
+            periodAnchor: GoalPeriod.celebrationAnchor(goalPeriod),
+            isCurrentPeriod: isCurrentPeriod
+        )
     }
 
     private var dayList: some View {
@@ -472,6 +496,7 @@ struct EnergyFocusStack: View {
     let caption: String
     let days: [Date]
     let goalPeriod: GoalPeriod
+    var isCurrentPeriod: Bool = true
 
     private var metric: Bool { model.settings.usesMetric }
 
@@ -530,6 +555,13 @@ struct EnergyFocusStack: View {
                 dayList
             }
         }
+        .celebrateGoals(
+            tabs: [.energy],
+            breakdown: breakdown,
+            goalPeriod: goalPeriod,
+            periodAnchor: GoalPeriod.celebrationAnchor(goalPeriod),
+            isCurrentPeriod: isCurrentPeriod
+        )
     }
 
     private var dayList: some View {
