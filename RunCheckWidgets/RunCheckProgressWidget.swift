@@ -14,6 +14,8 @@ struct WidgetDisplayMode: Identifiable {
     var progress: Double
     var goalMet: Bool
     var week: [WidgetDayProgress]
+    /// Current-vs-average series for weekly/monthly medium graphs.
+    var compare: WidgetCompareSeries?
 
     init(mode: WidgetModeProgress, period: RunCheckWidgetPeriod) {
         let stats = mode.stats(forPeriodRaw: period.rawValue)
@@ -26,6 +28,11 @@ struct WidgetDisplayMode: Identifiable {
         progress = stats.progress
         goalMet = stats.goalMet
         week = mode.week
+        switch period {
+        case .weekly: compare = mode.weeklyCompare
+        case .monthly: compare = mode.monthlyCompare
+        case .daily: compare = nil
+        }
     }
 
     /// True when this period’s count is above zero (for list ordering).
@@ -237,6 +244,12 @@ private extension WidgetModeProgress {
                 goalMet: pair.1 >= 1
             )
         }
+        let compare = WidgetCompareSeries(
+            current: [0, 0.2, 0.35, 0.5, 0.55, 0.7, weekly.progress],
+            average: [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9],
+            currentValue: weekly.progress,
+            averageValue: 0.9
+        )
         return WidgetModeProgress(
             tabRaw: tabRaw,
             title: title,
@@ -245,7 +258,9 @@ private extension WidgetModeProgress {
             daily: daily,
             weekly: weekly,
             monthly: monthly,
-            week: week
+            week: week,
+            weeklyCompare: compare,
+            monthlyCompare: compare
         )
     }
 }

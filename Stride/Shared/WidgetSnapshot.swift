@@ -57,6 +57,40 @@ struct WidgetDayProgress: Codable, Equatable, Identifiable, Sendable {
     var id: String { dayKey }
 }
 
+/// Downsampled “by this point” series for medium weekly/monthly graphs.
+struct WidgetCompareSeries: Codable, Equatable, Sendable {
+    /// Running totals for the current period (oldest → newest).
+    var current: [Double]
+    /// Running totals for the usual / average period.
+    var average: [Double]
+    var currentValue: Double
+    var averageValue: Double
+
+    var isEmpty: Bool { current.isEmpty && average.isEmpty }
+
+    /// Evenly picks up to `maxPoints` samples from a longer series.
+    static func downsample(_ values: [Double], to maxPoints: Int) -> [Double] {
+        guard maxPoints > 1, values.count > maxPoints else { return values }
+        return (0..<maxPoints).map { index in
+            let position = Double(index) / Double(maxPoints - 1) * Double(values.count - 1)
+            return values[Int(position.rounded())]
+        }
+    }
+
+    /// Cumulative current amounts vs a flat daily average ramp.
+    static func cumulative(currentAmounts: [Double], averageDaily: Double) -> WidgetCompareSeries {
+        var total = 0.0
+        let current = currentAmounts.map { total += $0; return total }
+        let average = currentAmounts.indices.map { Double($0 + 1) * averageDaily }
+        return WidgetCompareSeries(
+            current: downsample(current, to: 24),
+            average: downsample(average, to: 24),
+            currentValue: current.last ?? 0,
+            averageValue: average.last ?? 0
+        )
+    }
+}
+
 /// Daily progress snapshot written by the app and read by the widget extension.
 struct WidgetSnapshot: Codable, Equatable, Sendable {
     var updatedAt: Date
@@ -96,11 +130,16 @@ struct WidgetModeProgress: Codable, Equatable, Identifiable, Sendable {
     var monthly: WidgetPeriodStats
     /// Rolling last 7 days of *daily* goal progress, oldest → newest.
     var week: [WidgetDayProgress]
+    /// Current week vs average of prior weeks (for medium weekly graph).
+    var weeklyCompare: WidgetCompareSeries?
+    /// Month-to-date vs typical daily pace (for medium monthly graph).
+    var monthlyCompare: WidgetCompareSeries?
 
     var id: String { tabRaw }
 
     enum CodingKeys: String, CodingKey {
         case tabRaw, title, symbol, colorName, daily, weekly, monthly, week
+        case weeklyCompare, monthlyCompare
         // Legacy single-period fields from earlier widget builds.
         case valueText, shortValue, progress, goalMet
     }
@@ -113,7 +152,9 @@ struct WidgetModeProgress: Codable, Equatable, Identifiable, Sendable {
         daily: WidgetPeriodStats,
         weekly: WidgetPeriodStats,
         monthly: WidgetPeriodStats,
-        week: [WidgetDayProgress]
+        week: [WidgetDayProgress],
+        weeklyCompare: WidgetCompareSeries? = nil,
+        monthlyCompare: WidgetCompareSeries? = nil
     ) {
         self.tabRaw = tabRaw
         self.title = title
@@ -123,6 +164,8 @@ struct WidgetModeProgress: Codable, Equatable, Identifiable, Sendable {
         self.weekly = weekly
         self.monthly = monthly
         self.week = week
+        self.weeklyCompare = weeklyCompare
+        self.monthlyCompare = monthlyCompare
     }
 
     init(from decoder: Decoder) throws {
@@ -132,6 +175,8 @@ struct WidgetModeProgress: Codable, Equatable, Identifiable, Sendable {
         symbol = try c.decode(String.self, forKey: .symbol)
         colorName = try c.decode(String.self, forKey: .colorName)
         week = try c.decodeIfPresent([WidgetDayProgress].self, forKey: .week) ?? []
+        weeklyCompare = try c.decodeIfPresent(WidgetCompareSeries.self, forKey: .weeklyCompare)
+        monthlyCompare = try c.decodeIfPresent(WidgetCompareSeries.self, forKey: .monthlyCompare)
 
         if let daily = try c.decodeIfPresent(WidgetPeriodStats.self, forKey: .daily) {
             self.daily = daily
@@ -167,6 +212,8 @@ struct WidgetModeProgress: Codable, Equatable, Identifiable, Sendable {
         try c.encode(weekly, forKey: .weekly)
         try c.encode(monthly, forKey: .monthly)
         try c.encode(week, forKey: .week)
+        try c.encodeIfPresent(weeklyCompare, forKey: .weeklyCompare)
+        try c.encodeIfPresent(monthlyCompare, forKey: .monthlyCompare)
     }
 
     func stats(forPeriodRaw raw: String) -> WidgetPeriodStats {
