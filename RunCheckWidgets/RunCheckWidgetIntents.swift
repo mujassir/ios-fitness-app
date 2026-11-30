@@ -30,8 +30,9 @@ enum RunCheckWidgetPeriod: String, AppEnum {
 
 struct RunCheckWidgetIntent: WidgetConfigurationIntent {
     nonisolated static var title: LocalizedStringResource { "RunCheck" }
+    /// Empty so Edit Widget doesn't show a subtitle under the title.
     nonisolated static var description: IntentDescription {
-        IntentDescription("Progress for the modes you pick, by day, week, or month.")
+        IntentDescription("")
     }
 
     @Parameter(title: "Period", default: .daily)

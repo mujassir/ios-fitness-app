@@ -93,7 +93,7 @@ struct RunCheckProgressWidget: Widget {
                 .containerBackground(.fill.tertiary, for: .widget)
         }
         .configurationDisplayName("RunCheck")
-        .description("Pick modes and a Daily, Weekly, or Monthly goal period.")
+        .description("")
         .supportedFamilies([
             .systemSmall,
             .systemMedium,
