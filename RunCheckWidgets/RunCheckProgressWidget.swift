@@ -27,6 +27,18 @@ struct WidgetDisplayMode: Identifiable {
         goalMet = stats.goalMet
         week = mode.week
     }
+
+    /// True when this period’s count is above zero (for list ordering).
+    var hasPositiveCount: Bool {
+        if progress > 0 { return true }
+        let digits = shortValue
+            .replacingOccurrences(of: ",", with: "")
+            .trimmingCharacters(in: .whitespaces)
+        if let value = Double(digits.split(separator: " ").first.map(String.init) ?? digits) {
+            return value > 0
+        }
+        return false
+    }
 }
 
 struct RunCheckEntry: TimelineEntry {
@@ -36,8 +48,15 @@ struct RunCheckEntry: TimelineEntry {
     let selectedTabRaws: [String]
 
     var modes: [WidgetDisplayMode] {
+        // Non-zero counts first, zeros after — keep relative tab order inside each group.
         snapshot.modes(selectedTabRaws: selectedTabRaws).map {
             WidgetDisplayMode(mode: $0, period: period)
+        }
+        .sorted { lhs, rhs in
+            let leftPositive = lhs.hasPositiveCount
+            let rightPositive = rhs.hasPositiveCount
+            if leftPositive != rightPositive { return leftPositive && !rightPositive }
+            return false
         }
     }
 }
