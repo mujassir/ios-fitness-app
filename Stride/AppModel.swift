@@ -9,12 +9,19 @@ final class AppModel {
     let updates = UpdateChecker()
     let reviews = AppReviewPrompt()
     let selection = StatsSelection()
+    /// Deep-link tab raw (`summary` or an `ActivityTab.rawValue`) waiting for MainTabView.
+    var pendingOpenTabRaw: String?
 
     init() {
         let settings = AppSettings()
         let health = HealthKitService()
         self.settings = settings
         self.health = health
+    }
+
+    func handleOpenURL(_ url: URL) {
+        guard let raw = RunCheckURL.parseTabRaw(url) else { return }
+        pendingOpenTabRaw = raw
     }
 
     func refresh() async {
@@ -77,39 +84,180 @@ final class AppModel {
         Task { await refresh() }
     }
 
-    /// Writes daily progress for enabled tabs into the App Group for widgets.
+    /// Writes daily / weekly / monthly progress into the App Group for widgets.
     func publishWidgetSnapshot() {
-        let day = Calendar.current.startOfDay(for: .now)
-        let breakdown = health.stats(
-            on: day,
-            detection: settings.detection,
-            weightKilograms: settings.weightKilograms
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: .now)
+        let weekDays: [Date] = (0..<7).compactMap { offset in
+            calendar.date(byAdding: .day, value: -(6 - offset), to: today)
+        }
+        let weekStart = StatsPeriod.startOfWeek(containing: today)
+        let weekRange = HealthKitService.weekRange(weekStart)
+        let detection = settings.detection
+        let weight = settings.weightKilograms
+
+        let todayBreakdown = health.stats(on: today, detection: detection, weightKilograms: weight)
+        let weekBreakdown = health.rangeStats(
+            from: weekRange.start,
+            to: weekRange.end,
+            detection: detection,
+            weightKilograms: weight
         )
-        let tabs = settings.orderedEnabledTabs
+        let monthBreakdown = health.monthStats(detection: detection, weightKilograms: weight)
+
+        let monthStart = calendar.date(from: calendar.dateComponents([.year, .month], from: today)) ?? today
+        let monthDays: [Date] = {
+            var days: [Date] = []
+            var day = monthStart
+            while day <= today {
+                days.append(day)
+                guard let next = calendar.date(byAdding: .day, value: 1, to: day) else { break }
+                day = next
+            }
+            return days
+        }()
+        // Previous ~30 days before this month — baseline for monthly avg pace.
+        let priorMonthDays: [Date] = (1...30).compactMap { offset in
+            calendar.date(byAdding: .day, value: -offset, to: monthStart)
+        }.reversed()
+
+        let weekday = DateFormatter()
+        weekday.locale = .current
+        weekday.setLocalizedDateFormatFromTemplate("EEEEE")
+        let dayKey = DateFormatter()
+        dayKey.calendar = calendar
+        dayKey.locale = Locale(identifier: "en_US_POSIX")
+        dayKey.timeZone = calendar.timeZone
+        dayKey.dateFormat = "yyyy-MM-dd"
+
+        let weekBreakdowns = Dictionary(uniqueKeysWithValues: weekDays.map { day in
+            (day, health.stats(on: day, detection: detection, weightKilograms: weight))
+        })
+        let monthBreakdowns = Dictionary(uniqueKeysWithValues: monthDays.map { day in
+            (day, health.stats(on: day, detection: detection, weightKilograms: weight))
+        })
+        let priorBreakdowns = Dictionary(uniqueKeysWithValues: priorMonthDays.map { day in
+            (day, health.stats(on: day, detection: detection, weightKilograms: weight))
+        })
+
+        // Publish every mode so Edit Widget checkboxes always have data.
+        let tabs = settings.tabOrder
         let modes: [WidgetModeProgress] = tabs.map { tab in
-            let ring = SummaryRings.ring(
-                for: tab,
-                settings: settings,
-                breakdown: breakdown,
-                goalPeriod: .daily
+            let dailyRing = SummaryRings.ring(
+                for: tab, settings: settings, breakdown: todayBreakdown, goalPeriod: .daily
             )
+            let weeklyRing = SummaryRings.ring(
+                for: tab, settings: settings, breakdown: weekBreakdown, goalPeriod: .weekly
+            )
+            let monthlyRing = SummaryRings.ring(
+                for: tab, settings: settings, breakdown: monthBreakdown, goalPeriod: .monthly
+            )
+            let week: [WidgetDayProgress] = weekDays.map { day in
+                let breakdown = weekBreakdowns[day] ?? Self.emptyDayBreakdown(on: day)
+                let dayRing = SummaryRings.ring(
+                    for: tab, settings: settings, breakdown: breakdown, goalPeriod: .daily
+                )
+                let dayProgress = min(max(dayRing.progress, 0), 1.5)
+                return WidgetDayProgress(
+                    dayKey: dayKey.string(from: day),
+                    weekday: weekday.string(from: day),
+                    progress: dayProgress,
+                    goalMet: dayProgress >= 1
+                )
+            }
+            let weeklyCompare = Self.compareSeries(
+                from: health.comparison(
+                    Self.comparisonMetric(for: tab),
+                    scope: .week,
+                    containing: today,
+                    detection: detection,
+                    weightKilograms: weight
+                )
+            )
+            let monthAmounts = monthDays.map { day in
+                Self.metricAmount(for: tab, breakdown: monthBreakdowns[day] ?? Self.emptyDayBreakdown(on: day))
+            }
+            let priorAmounts = priorMonthDays.map { day in
+                Self.metricAmount(for: tab, breakdown: priorBreakdowns[day] ?? Self.emptyDayBreakdown(on: day))
+            }
+            let averageDaily: Double = {
+                if !priorAmounts.isEmpty {
+                    return priorAmounts.reduce(0, +) / Double(priorAmounts.count)
+                }
+                guard !monthAmounts.isEmpty else { return 0 }
+                return monthAmounts.reduce(0, +) / Double(monthAmounts.count)
+            }()
+            let monthlyCompare = monthAmounts.isEmpty
+                ? nil
+                : WidgetCompareSeries.cumulative(currentAmounts: monthAmounts, averageDaily: averageDaily)
+
             return WidgetModeProgress(
                 tabRaw: tab.rawValue,
                 title: tab.title,
                 symbol: tab.symbol,
-                valueText: ring.detail,
-                progress: min(max(ring.progress, 0), 1.5),
-                colorName: AppSettings.widgetColorName(for: tab)
+                colorName: AppSettings.widgetColorName(for: tab),
+                daily: Self.periodStats(from: dailyRing),
+                weekly: Self.periodStats(from: weeklyRing),
+                monthly: Self.periodStats(from: monthlyRing),
+                week: week,
+                weeklyCompare: weeklyCompare,
+                monthlyCompare: monthlyCompare
             )
         }
         let snapshot = WidgetSnapshot(
             updatedAt: .now,
             usesMetric: settings.usesMetric,
-            enabledTabRaws: tabs.map(\.rawValue),
+            enabledTabRaws: settings.orderedEnabledTabs.map(\.rawValue),
             modes: modes
         )
         WidgetSnapshotStore.save(snapshot)
         WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    private static func periodStats(from ring: SummaryRings.Ring) -> WidgetPeriodStats {
+        let progress = min(max(ring.progress, 0), 1.5)
+        let short = ring.detail.split(separator: " of ").first.map(String.init) ?? ring.detail
+        return WidgetPeriodStats(
+            valueText: ring.detail,
+            shortValue: short,
+            progress: progress,
+            goalMet: progress >= 1
+        )
+    }
+
+    private static func comparisonMetric(for tab: ActivityTab) -> ComparisonMetric {
+        switch tab {
+        case .stepper: .steps
+        case .energy: .energy
+        case .run: .distance(.run)
+        case .jog: .distance(.jog)
+        case .walk: .distance(.walk)
+        }
+    }
+
+    private static func metricAmount(for tab: ActivityTab, breakdown: ActivityStatsBreakdown) -> Double {
+        switch tab.focus {
+        case .kind(let kind):
+            return (breakdown.byKind[kind] ?? ActivityKindStats()).distanceMeters
+        case .energy:
+            return breakdown.totals.calories
+        case .steps, .summary:
+            return Double(breakdown.totals.steps)
+        }
+    }
+
+    private static func compareSeries(from comparison: PeriodComparison?) -> WidgetCompareSeries? {
+        guard let comparison else { return nil }
+        return WidgetCompareSeries(
+            current: WidgetCompareSeries.downsample(comparison.current, to: 24),
+            average: WidgetCompareSeries.downsample(comparison.average, to: 24),
+            currentValue: comparison.currentValue,
+            averageValue: comparison.averageValue
+        )
+    }
+
+    private static func emptyDayBreakdown(on day: Date) -> ActivityStatsBreakdown {
+        .day(date: day, metrics: .empty(on: day), sessions: [], byKind: [:])
     }
 }
 

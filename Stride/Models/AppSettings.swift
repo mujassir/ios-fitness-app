@@ -358,6 +358,10 @@ final class AppSettings {
         jogGoalKm = (defaults.object(forKey: Keys.jogGoalKm) as? Double) ?? 2
         walkGoalKm = (defaults.object(forKey: Keys.walkGoalKm) as? Double) ?? 3
         periodGoals = (defaults.dictionary(forKey: Keys.periodGoals) as? [String: Double]) ?? [:]
+        // Init doesn't run didSet — mirror tabs into the App Group for widgets.
+        Self.sharedDefaults?.set(enabledTabs.map(\.rawValue).sorted(), forKey: Keys.enabledTabs)
+        Self.sharedDefaults?.set(tabOrder.map(\.rawValue), forKey: Keys.tabOrder)
+        Self.sharedDefaults?.set(hasChosenPreferredTabs, forKey: Keys.chosenTabs)
     }
 }
 
