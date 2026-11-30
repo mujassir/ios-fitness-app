@@ -3,29 +3,38 @@ import WidgetKit
 
 // MARK: - Home Screen
 
-/// Small (≈1/8) Home Screen widget — rings only for every period.
+/// Small (≈1/8) Home Screen widget — period title + rings.
 struct SmallWidgetView: View {
     let modes: [WidgetDisplayMode]
+    let period: RunCheckWidgetPeriod
 
     var body: some View {
-        ZStack {
-            if modes.count > 1 {
-                WidgetConcentricRings(modes: Array(modes.prefix(5)))
-                    .frame(width: 110, height: 110)
-            } else if let mode = modes.first {
-                GoalRing(
-                    progress: mode.progress,
-                    color: WidgetPalette.color(mode.colorName),
-                    goalMet: mode.goalMet,
-                    lineWidth: 11
-                )
-                .frame(width: 96, height: 96)
-                if mode.goalMet {
-                    Image(systemName: "checkmark")
-                        .font(.title3.weight(.bold))
-                        .foregroundStyle(WidgetPalette.color(mode.colorName))
+        VStack(spacing: 6) {
+            Text(period.title)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Spacer(minLength: 0)
+            ZStack {
+                if modes.count > 1 {
+                    WidgetConcentricRings(modes: Array(modes.prefix(5)))
+                        .frame(width: 96, height: 96)
+                } else if let mode = modes.first {
+                    GoalRing(
+                        progress: mode.progress,
+                        color: WidgetPalette.color(mode.colorName),
+                        goalMet: mode.goalMet,
+                        lineWidth: 11
+                    )
+                    .frame(width: 88, height: 88)
+                    if mode.goalMet {
+                        Image(systemName: "checkmark")
+                            .font(.title3.weight(.bold))
+                            .foregroundStyle(WidgetPalette.color(mode.colorName))
+                    }
                 }
             }
+            Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }

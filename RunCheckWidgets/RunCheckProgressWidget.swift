@@ -152,7 +152,7 @@ struct RunCheckWidgetView: View {
             } else {
                 switch family {
                 case .systemSmall:
-                    SmallWidgetView(modes: modes)
+                    SmallWidgetView(modes: modes, period: entry.period)
                 case .systemMedium:
                     MediumWidgetView(modes: modes, period: entry.period)
                 case .systemLarge:
@@ -168,7 +168,7 @@ struct RunCheckWidgetView: View {
                 case .accessoryInline:
                     InlineAccessoryView(mode: modes[0])
                 default:
-                    SmallWidgetView(modes: modes)
+                    SmallWidgetView(modes: modes, period: entry.period)
                 }
             }
         }

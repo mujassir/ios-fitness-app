@@ -22,8 +22,8 @@ enum RunCheckWidgetPeriod: String, AppEnum {
     var title: String {
         switch self {
         case .daily: "Today"
-        case .weekly: "This week"
-        case .monthly: "This month"
+        case .weekly: "This Week"
+        case .monthly: "This Month"
         }
     }
 }
