@@ -9,6 +9,7 @@ struct RootView: View {
 
     var body: some View {
         @Bindable var updates = model.updates
+        @Bindable var reviews = model.reviews
         Group {
             if !model.settings.hasCompletedOnboarding {
                 OnboardingView()
@@ -59,6 +60,12 @@ struct RootView: View {
             if let version = model.updates.availableVersion {
                 Text("RunCheck \(version) is on the App Store. You have \(model.updates.currentVersion).")
             }
+        }
+        .alert("Enjoying RunCheck?", isPresented: $reviews.showsPrompt) {
+            Button("Yes") { model.reviews.acceptPrompt() }
+            Button("Not Now", role: .cancel) { model.reviews.deferPrompt() }
+        } message: {
+            Text("A quick rating on the App Store helps other people find RunCheck.")
         }
     }
 

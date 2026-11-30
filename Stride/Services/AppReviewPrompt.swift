@@ -50,43 +50,67 @@ enum AppReviewEligibility {
             calendar.date(byAdding: .day, value: -(lookbackDays - 1 - offset), to: today)
         }
     }
+
+    /// Suppression after we have already asked, independent of engagement rules.
+    /// - Feedback given → never ask again.
+    /// - Asked on this version → wait for a newer version.
+    static func canAskAgain(
+        hasProvidedFeedback: Bool,
+        lastAskedVersion: String?,
+        currentVersion: String
+    ) -> Bool {
+        if hasProvidedFeedback { return false }
+        if lastAskedVersion == currentVersion { return false }
+        return true
+    }
 }
 
-/// Persists open days and share counts, then asks StoreKit when eligible.
+/// Persists open days and share counts, then offers a rating when eligible.
 @Observable
 @MainActor
 final class AppReviewPrompt {
     private enum Key {
         static let openDays = "appReview.openDays"
         static let shareCount = "appReview.shareCount"
-        static let lastRequest = "appReview.lastRequest"
-        static let lastRequestVersion = "appReview.lastRequestVersion"
+        static let lastAskedVersion = "appReview.lastRequestVersion"
+        static let hasProvidedFeedback = "appReview.hasProvidedFeedback"
     }
-
-    /// At most one system prompt per version from our side; Apple still rate-limits.
-    private let minimumDaysBetweenRequests: TimeInterval = 60 * 60 * 24 * 120
 
     private let defaults: UserDefaults
     private let calendar: Calendar
-    private let requestReview: (UIWindowScene) -> Void
+    private let currentVersion: String
+    private let requestReview: () -> Void
 
     private(set) var openDays: Set<String>
     private(set) var shareCount: Int
+    private(set) var lastAskedVersion: String?
+    private(set) var hasProvidedFeedback: Bool
+
+    /// Soft “Enjoying RunCheck?” alert before the system rating sheet.
+    var showsPrompt = false
 
     var openDayCount: Int { openDays.count }
 
     init(
         defaults: UserDefaults = .standard,
         calendar: Calendar = .current,
-        requestReview: @escaping (UIWindowScene) -> Void = { scene in
-            AppStore.requestReview(in: scene)
-        }
+        currentVersion: String = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0",
+        requestReview: (() -> Void)? = nil
     ) {
         self.defaults = defaults
         self.calendar = calendar
-        self.requestReview = requestReview
+        self.currentVersion = currentVersion
+        self.requestReview = requestReview ?? {
+            let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first else {
+                return
+            }
+            AppStore.requestReview(in: scene)
+        }
         openDays = Set(defaults.stringArray(forKey: Key.openDays) ?? [])
         shareCount = defaults.integer(forKey: Key.shareCount)
+        lastAskedVersion = defaults.string(forKey: Key.lastAskedVersion)
+        hasProvidedFeedback = defaults.bool(forKey: Key.hasProvidedFeedback)
     }
 
     /// Call when the app becomes active after onboarding.
@@ -103,13 +127,18 @@ final class AppReviewPrompt {
         defaults.set(shareCount, forKey: Key.shareCount)
     }
 
-    /// Evaluates health for the past 7 days and asks for a review when eligible.
+    /// Evaluates health for the past 7 days and offers a rating when eligible.
     func considerPrompt(
         settings: AppSettings,
         dayBreakdown: (Date) -> ActivityStatsBreakdown,
         now: Date = .now
     ) {
-        guard canRequestAgain(now: now) else { return }
+        guard !showsPrompt else { return }
+        guard AppReviewEligibility.canAskAgain(
+            hasProvidedFeedback: hasProvidedFeedback,
+            lastAskedVersion: lastAskedVersion,
+            currentVersion: currentVersion
+        ) else { return }
         let days = AppReviewEligibility.lookbackDays(endingAt: now, calendar: calendar)
         let goalFlags = days.map { day in
             Self.metAnyDailyTarget(
@@ -122,7 +151,21 @@ final class AppReviewPrompt {
             shareCount: shareCount,
             goalMetOnDay: goalFlags
         ) else { return }
-        presentReviewPrompt(now: now)
+        showsPrompt = true
+    }
+
+    /// “Yes” on the soft prompt: show StoreKit and never ask again.
+    func acceptPrompt() {
+        showsPrompt = false
+        markAskedThisVersion()
+        markFeedbackProvided()
+        presentStoreReview()
+    }
+
+    /// “Not now”: remember this version so we do not ask again until an update.
+    func deferPrompt() {
+        showsPrompt = false
+        markAskedThisVersion()
     }
 
     static func metAnyDailyTarget(
@@ -141,28 +184,18 @@ final class AppReviewPrompt {
         return false
     }
 
-    private func canRequestAgain(now: Date) -> Bool {
-        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
-        if defaults.string(forKey: Key.lastRequestVersion) == version {
-            return false
-        }
-        if let last = defaults.object(forKey: Key.lastRequest) as? Date,
-           now.timeIntervalSince(last) < minimumDaysBetweenRequests {
-            return false
-        }
-        return true
+    private func markAskedThisVersion() {
+        lastAskedVersion = currentVersion
+        defaults.set(currentVersion, forKey: Key.lastAskedVersion)
     }
 
-    private func presentReviewPrompt(now: Date) {
-        let scenes = UIApplication.shared.connectedScenes
-            .compactMap { $0 as? UIWindowScene }
-        guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first else {
-            return
-        }
-        requestReview(scene)
-        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
-        defaults.set(now, forKey: Key.lastRequest)
-        defaults.set(version, forKey: Key.lastRequestVersion)
+    private func markFeedbackProvided() {
+        hasProvidedFeedback = true
+        defaults.set(true, forKey: Key.hasProvidedFeedback)
+    }
+
+    private func presentStoreReview() {
+        requestReview()
     }
 
     nonisolated static func dayKey(_ date: Date, calendar: Calendar = .current) -> String {

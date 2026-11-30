@@ -50,6 +50,33 @@ final class AppReviewEligibilityTests: XCTestCase {
         )
     }
 
+    func testDoNotAskAgainOnSameVersion() {
+        XCTAssertFalse(
+            AppReviewEligibility.canAskAgain(
+                hasProvidedFeedback: false,
+                lastAskedVersion: "1.2.0",
+                currentVersion: "1.2.0"
+            )
+        )
+        XCTAssertTrue(
+            AppReviewEligibility.canAskAgain(
+                hasProvidedFeedback: false,
+                lastAskedVersion: "1.2.0",
+                currentVersion: "1.3.0"
+            )
+        )
+    }
+
+    func testFeedbackProvidedNeverAsksAgain() {
+        XCTAssertFalse(
+            AppReviewEligibility.canAskAgain(
+                hasProvidedFeedback: true,
+                lastAskedVersion: "1.2.0",
+                currentVersion: "9.9.9"
+            )
+        )
+    }
+
     func testLookbackDaysAreOldestFirstAndLengthSeven() {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "Asia/Riyadh")!
@@ -74,7 +101,7 @@ final class AppReviewEligibilityTests: XCTestCase {
         defer { defaults.removePersistentDomain(forName: suite) }
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "Asia/Riyadh")!
-        let prompt = AppReviewPrompt(defaults: defaults, calendar: calendar) { _ in }
+        let prompt = AppReviewPrompt(defaults: defaults, calendar: calendar, requestReview: {})
         let morning = calendar.date(from: DateComponents(year: 2026, month: 11, day: 30, hour: 8))!
         let evening = calendar.date(from: DateComponents(year: 2026, month: 11, day: 30, hour: 21))!
         let next = calendar.date(from: DateComponents(year: 2026, month: 12, day: 1, hour: 9))!
@@ -90,9 +117,47 @@ final class AppReviewEligibilityTests: XCTestCase {
         let suite = "AppReviewEligibilityTests.share.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
-        let prompt = AppReviewPrompt(defaults: defaults) { _ in }
+        let prompt = AppReviewPrompt(defaults: defaults, requestReview: {})
         prompt.recordShare()
         prompt.recordShare()
         XCTAssertEqual(prompt.shareCount, 2)
+    }
+
+    @MainActor
+    func testAcceptMarksFeedbackAndVersion() {
+        let suite = "AppReviewEligibilityTests.accept.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        var requested = false
+        let prompt = AppReviewPrompt(
+            defaults: defaults,
+            currentVersion: "1.2.0",
+            requestReview: { requested = true }
+        )
+        prompt.showsPrompt = true
+        prompt.acceptPrompt()
+        XCTAssertFalse(prompt.showsPrompt)
+        XCTAssertTrue(prompt.hasProvidedFeedback)
+        XCTAssertEqual(prompt.lastAskedVersion, "1.2.0")
+        XCTAssertTrue(requested)
+    }
+
+    @MainActor
+    func testDeferMarksVersionWithoutFeedback() {
+        let suite = "AppReviewEligibilityTests.defer.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        var requested = false
+        let prompt = AppReviewPrompt(
+            defaults: defaults,
+            currentVersion: "1.2.0",
+            requestReview: { requested = true }
+        )
+        prompt.showsPrompt = true
+        prompt.deferPrompt()
+        XCTAssertFalse(prompt.showsPrompt)
+        XCTAssertFalse(prompt.hasProvidedFeedback)
+        XCTAssertEqual(prompt.lastAskedVersion, "1.2.0")
+        XCTAssertFalse(requested)
     }
 }
