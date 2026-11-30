@@ -92,8 +92,9 @@ struct RunCheckProgressWidget: Widget {
             RunCheckWidgetView(entry: entry)
                 .containerBackground(.fill.tertiary, for: .widget)
         }
+        // Display name only — do not set `.description` (an empty string still
+        // leaves a blank line in Edit Widget).
         .configurationDisplayName("RunCheck")
-        .description("")
         .supportedFamilies([
             .systemSmall,
             .systemMedium,

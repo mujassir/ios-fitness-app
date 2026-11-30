@@ -29,8 +29,12 @@ enum RunCheckWidgetPeriod: String, AppEnum {
 }
 
 struct RunCheckWidgetIntent: WidgetConfigurationIntent {
-    nonisolated static var title: LocalizedStringResource { "RunCheck" }
-    /// Empty so Edit Widget doesn't show a subtitle under the title.
+    /// Keep the intent title empty so Edit Widget doesn’t show a second
+    /// “RunCheck” under the system header (app name already appears there).
+    nonisolated static var title: LocalizedStringResource { "" }
+    /// Required by AppIntent; empty text still drew a blank row before when
+    /// paired with Widget `.description("")`. Avoid setting a widget
+    /// description, and keep this empty.
     nonisolated static var description: IntentDescription {
         IntentDescription("")
     }
@@ -38,7 +42,7 @@ struct RunCheckWidgetIntent: WidgetConfigurationIntent {
     @Parameter(title: "Period", default: .daily)
     var period: RunCheckWidgetPeriod?
 
-    // Inline toggles under Modes (no secondary popup). Defaults match app-enabled tabs.
+    // Inline toggles (no secondary popup). Defaults match app-enabled tabs.
     @Parameter(title: "Running")
     var showRunning: Bool?
 
@@ -86,7 +90,9 @@ struct RunCheckWidgetIntent: WidgetConfigurationIntent {
     }
 
     static var parameterSummary: some ParameterSummary {
-        Summary("\(\.$period)") {
+        // Plain list — a Summary("…") sentence left odd header spacing.
+        Summary {
+            \.$period
             \.$showRunning
             \.$showJogging
             \.$showWalk
