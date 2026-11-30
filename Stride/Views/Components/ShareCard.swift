@@ -51,6 +51,7 @@ struct ShareCardImage: Transferable, Sendable {
 
 /// Share button that sends the card image only, with no text or link.
 struct ShareCardButton: View {
+    @Environment(AppModel.self) private var model
     let content: ShareCardContent
     var label: String = "Share"
 
@@ -62,6 +63,9 @@ struct ShareCardButton: View {
             Label(label, systemImage: "square.and.arrow.up")
         }
         .accessibilityLabel("Share \(content.title)")
+        .simultaneousGesture(TapGesture().onEnded {
+            model.noteStatsShared()
+        })
     }
 }
 

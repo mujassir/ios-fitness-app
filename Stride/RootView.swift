@@ -9,6 +9,7 @@ struct RootView: View {
 
     var body: some View {
         @Bindable var updates = model.updates
+        @Bindable var reviews = model.reviews
         Group {
             if !model.settings.hasCompletedOnboarding {
                 OnboardingView()
@@ -31,6 +32,7 @@ struct RootView: View {
         .task {
             guard model.settings.hasCompletedOnboarding,
                   model.settings.hasChosenPreferredTabs else { return }
+            model.noteAppBecameActive()
             await checkHealthAccess(requestIfNeeded: true)
             await model.updates.check()
             await model.health.startObserving()
@@ -39,9 +41,11 @@ struct RootView: View {
             // Coming back from the Health app (or the background): reload, so
             // access turned on there shows up straight away.
             if phase == .background { wasInBackground = true }
-            guard phase == .active, wasInBackground,
+            guard phase == .active,
                   model.settings.hasCompletedOnboarding,
                   model.settings.hasChosenPreferredTabs else { return }
+            model.noteAppBecameActive()
+            guard wasInBackground else { return }
             wasInBackground = false
             Task {
                 await checkHealthAccess(requestIfNeeded: false)
@@ -56,6 +60,12 @@ struct RootView: View {
             if let version = model.updates.availableVersion {
                 Text("RunCheck \(version) is on the App Store. You have \(model.updates.currentVersion).")
             }
+        }
+        .alert("Enjoying RunCheck?", isPresented: $reviews.showsPrompt) {
+            Button("Yes") { model.reviews.acceptPrompt() }
+            Button("Not Now", role: .cancel) { model.reviews.deferPrompt() }
+        } message: {
+            Text("A quick rating on the App Store helps other people find RunCheck.")
         }
     }
 
