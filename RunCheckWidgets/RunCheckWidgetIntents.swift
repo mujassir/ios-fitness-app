@@ -28,29 +28,6 @@ enum RunCheckWidgetPeriod: String, AppEnum {
     }
 }
 
-/// One activity mode the person can tick in Edit Widget.
-enum RunCheckWidgetMode: String, AppEnum, CaseIterable {
-    case run
-    case jog
-    case walk
-    case stepper
-    case energy
-
-    nonisolated static var typeDisplayRepresentation: TypeDisplayRepresentation {
-        TypeDisplayRepresentation(name: "Mode")
-    }
-
-    nonisolated static var caseDisplayRepresentations: [RunCheckWidgetMode: DisplayRepresentation] {
-        [
-            .run: "Running",
-            .jog: "Jogging",
-            .walk: "Walk",
-            .stepper: "Steps",
-            .energy: "Energy"
-        ]
-    }
-}
-
 struct RunCheckWidgetIntent: WidgetConfigurationIntent {
     nonisolated static var title: LocalizedStringResource { "RunCheck" }
     nonisolated static var description: IntentDescription {
@@ -60,30 +37,61 @@ struct RunCheckWidgetIntent: WidgetConfigurationIntent {
     @Parameter(title: "Period", default: .daily)
     var period: RunCheckWidgetPeriod?
 
-    /// Checkbox list in Edit Widget. Defaults match modes enabled in the app.
-    @Parameter(title: "Modes")
-    var modes: [RunCheckWidgetMode]?
+    // Inline toggles under Modes (no secondary popup). Defaults match app-enabled tabs.
+    @Parameter(title: "Running")
+    var showRunning: Bool?
+
+    @Parameter(title: "Jogging")
+    var showJogging: Bool?
+
+    @Parameter(title: "Walk")
+    var showWalk: Bool?
+
+    @Parameter(title: "Steps")
+    var showSteps: Bool?
+
+    @Parameter(title: "Energy")
+    var showEnergy: Bool?
 
     init() {
+        let enabled = Set(WidgetSnapshot.appEnabledTabRaws())
         period = .daily
-        modes = Self.defaultModesFromApp()
+        showRunning = enabled.contains("run")
+        showJogging = enabled.contains("jog")
+        showWalk = enabled.contains("walk")
+        showSteps = enabled.contains("stepper")
+        showEnergy = enabled.contains("energy")
+        // At least Steps if nothing is on in the app yet.
+        if !(showRunning == true || showJogging == true || showWalk == true
+                || showSteps == true || showEnergy == true) {
+            showSteps = true
+        }
     }
 
-    init(period: RunCheckWidgetPeriod?, modes: [RunCheckWidgetMode]?) {
+    init(
+        period: RunCheckWidgetPeriod?,
+        showRunning: Bool?,
+        showJogging: Bool?,
+        showWalk: Bool?,
+        showSteps: Bool?,
+        showEnergy: Bool?
+    ) {
         self.period = period
-        self.modes = modes
+        self.showRunning = showRunning
+        self.showJogging = showJogging
+        self.showWalk = showWalk
+        self.showSteps = showSteps
+        self.showEnergy = showEnergy
     }
 
     static var parameterSummary: some ParameterSummary {
-        Summary("\(\.$period) · \(\.$modes)")
-    }
-
-    /// Modes turned on in RunCheck (App Group), in the person's tab order.
-    static func defaultModesFromApp() -> [RunCheckWidgetMode] {
-        let enabled = Set(WidgetSnapshot.appEnabledTabRaws())
-        let ordered = WidgetSnapshot.appTabOrderRaws().compactMap(RunCheckWidgetMode.init(rawValue:))
-        let picked = ordered.filter { enabled.contains($0.rawValue) }
-        return picked.isEmpty ? [.stepper] : picked
+        Summary("\(\.$period)") {
+            \.$showRunning
+            \.$showJogging
+            \.$showWalk
+            \.$showSteps
+            \.$showEnergy
+        }
     }
 
     var resolvedPeriod: RunCheckWidgetPeriod {
@@ -91,11 +99,23 @@ struct RunCheckWidgetIntent: WidgetConfigurationIntent {
     }
 
     var selectedTabRaws: [String] {
-        let enabledDefaults = Set(WidgetSnapshot.appEnabledTabRaws())
-        let ordered = WidgetSnapshot.appTabOrderRaws()
-        let selected = Set((modes ?? []).map(\.rawValue))
-        // Prefer the person's ticks; if none yet, use app-enabled defaults.
-        let effective = selected.isEmpty ? enabledDefaults : selected
-        return ordered.filter(effective.contains)
+        let flags: [(String, Bool?)] = [
+            ("run", showRunning),
+            ("jog", showJogging),
+            ("walk", showWalk),
+            ("stepper", showSteps),
+            ("energy", showEnergy)
+        ]
+        let explicit = flags.compactMap { raw, flag -> String? in
+            flag == true ? raw : nil
+        }
+        if !explicit.isEmpty {
+            let order = WidgetSnapshot.appTabOrderRaws()
+            return order.filter(Set(explicit).contains)
+        }
+        // Nothing ticked yet — fall back to app-enabled modes.
+        let enabled = Set(WidgetSnapshot.appEnabledTabRaws())
+        let ordered = WidgetSnapshot.appTabOrderRaws().filter(enabled.contains)
+        return ordered.isEmpty ? ["stepper"] : ordered
     }
 }

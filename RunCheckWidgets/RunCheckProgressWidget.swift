@@ -125,19 +125,14 @@ struct RunCheckWidgetView: View {
             } else {
                 switch family {
                 case .systemSmall:
-                    SmallWidgetView(mode: modes[0], periodTitle: entry.period.title)
+                    SmallWidgetView(mode: modes[0], period: entry.period)
                 case .systemMedium:
-                    MediumWidgetView(
-                        modes: modes,
-                        periodTitle: entry.period.title,
-                        showsWeekStrip: entry.period == .daily
-                    )
+                    MediumWidgetView(modes: modes, period: entry.period)
                 case .systemLarge:
                     LargeWidgetView(
                         modes: modes,
-                        periodTitle: entry.period.title,
-                        updatedAt: entry.snapshot.updatedAt,
-                        showsWeekStrip: entry.period == .daily
+                        period: entry.period,
+                        updatedAt: entry.snapshot.updatedAt
                     )
                 case .accessoryCircular:
                     CircularAccessoryView(mode: modes[0])
@@ -146,7 +141,7 @@ struct RunCheckWidgetView: View {
                 case .accessoryInline:
                     InlineAccessoryView(mode: modes[0])
                 default:
-                    SmallWidgetView(mode: modes[0], periodTitle: entry.period.title)
+                    SmallWidgetView(mode: modes[0], period: entry.period)
                 }
             }
         }
