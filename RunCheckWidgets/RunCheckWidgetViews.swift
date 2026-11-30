@@ -31,6 +31,7 @@ struct SmallWidgetView: View {
     }
 }
 
+/// Medium (≈1/4) Home Screen widget — no bottom progress / compare graph.
 struct MediumWidgetView: View {
     let modes: [WidgetDisplayMode]
     let period: RunCheckWidgetPeriod
@@ -44,79 +45,58 @@ struct MediumWidgetView: View {
     }
 
     private var allModesLayout: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 14) {
-                WidgetConcentricRings(modes: Array(modes.prefix(5)))
-                    .frame(width: period == .daily ? 96 : 72, height: period == .daily ? 96 : 72)
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(period.title)
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                    ForEach(Array(modes.prefix(period == .daily ? 4 : 3))) { mode in
-                        modeListRow(mode)
-                    }
+        HStack(spacing: 14) {
+            WidgetConcentricRings(modes: Array(modes.prefix(5)))
+                .frame(width: 96, height: 96)
+            VStack(alignment: .leading, spacing: 8) {
+                Text(period.title)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                ForEach(Array(modes.prefix(4))) { mode in
+                    modeListRow(mode)
                 }
-            }
-            if period != .daily, let primary = modes.first {
-                compareSection(for: primary)
             }
         }
     }
 
     private func singleModeLayout(_ mode: WidgetDisplayMode) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 14) {
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack {
-                        Label(mode.title, systemImage: mode.symbol)
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(WidgetPalette.color(mode.colorName))
-                        if mode.goalMet {
-                            GoalBadge()
-                        }
-                    }
-                    Text(period.title)
-                        .font(.caption2)
-                        .foregroundStyle(.tertiary)
-                    Text(mode.goalMet ? "Goal reached" : mode.shortValue)
-                        .font(.title2.bold().monospacedDigit())
-                        .foregroundStyle(mode.goalMet ? WidgetPalette.color(mode.colorName) : .primary)
-                        .minimumScaleFactor(0.7)
-                        .lineLimit(1)
-                    if period == .daily, !mode.goalMet {
-                        Text(mode.valueText)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
+        HStack(spacing: 14) {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Label(mode.title, systemImage: mode.symbol)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(WidgetPalette.color(mode.colorName))
+                    if mode.goalMet {
+                        GoalBadge()
                     }
                 }
-                Spacer(minLength: 0)
-                GoalRing(
-                    progress: mode.progress,
-                    color: WidgetPalette.color(mode.colorName),
-                    goalMet: mode.goalMet,
-                    lineWidth: 10
-                )
-                .frame(width: 64, height: 64)
+                Text(period.title)
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+                Text(mode.goalMet ? "Goal reached" : mode.shortValue)
+                    .font(.title2.bold().monospacedDigit())
+                    .foregroundStyle(mode.goalMet ? WidgetPalette.color(mode.colorName) : .primary)
+                    .minimumScaleFactor(0.7)
+                    .lineLimit(1)
+                if !mode.goalMet {
+                    Text(mode.valueText)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
+                if period == .daily {
+                    WeekStrip(days: mode.week, color: WidgetPalette.color(mode.colorName))
+                }
             }
-            if period == .daily {
-                WeekStrip(days: mode.week, color: WidgetPalette.color(mode.colorName))
-            } else {
-                compareSection(for: mode)
-            }
-        }
-    }
-
-    @ViewBuilder
-    private func compareSection(for mode: WidgetDisplayMode) -> some View {
-        if let series = mode.compare, !series.isEmpty {
-            CompareSparkline(series: series, color: WidgetPalette.color(mode.colorName))
-                .frame(height: 44)
-        } else if !mode.week.isEmpty {
-            // Fallback when compare series isn't in the snapshot yet.
-            WeekBarsWithAverage(days: mode.week, color: WidgetPalette.color(mode.colorName))
-                .frame(height: 44)
+            Spacer(minLength: 0)
+            GoalRing(
+                progress: mode.progress,
+                color: WidgetPalette.color(mode.colorName),
+                goalMet: mode.goalMet,
+                lineWidth: 10
+            )
+            .frame(width: 72, height: 72)
         }
     }
 
@@ -193,8 +173,9 @@ struct LargeWidgetView: View {
                     WeekBars(days: primary.week, color: WidgetPalette.color(primary.colorName))
                         .frame(height: 56)
                 }
-            } else {
-                PeriodFillGrid(modes: modes)
+            } else if let primary = modes.first {
+                // Half-screen weekly/monthly: Now vs Avg graph (not progress fill).
+                compareSection(for: primary, height: 100)
             }
         }
     }
@@ -233,8 +214,19 @@ struct LargeWidgetView: View {
                         .frame(height: 72)
                 }
             } else {
-                PeriodFillExpanded(mode: mode, period: period)
+                compareSection(for: mode, height: 120)
             }
+        }
+    }
+
+    @ViewBuilder
+    private func compareSection(for mode: WidgetDisplayMode, height: CGFloat) -> some View {
+        if let series = mode.compare, !series.isEmpty {
+            CompareSparkline(series: series, color: WidgetPalette.color(mode.colorName))
+                .frame(height: height)
+        } else if !mode.week.isEmpty {
+            WeekBarsWithAverage(days: mode.week, color: WidgetPalette.color(mode.colorName))
+                .frame(height: height)
         }
     }
 
@@ -346,91 +338,6 @@ struct WeekBarsWithAverage: View {
                         .fill(Color.secondary.opacity(0.55))
                         .frame(width: geo.size.width, height: 1)
                         .offset(y: -geo.size.height * CGFloat(average / maxProgress))
-                }
-            }
-        }
-    }
-}
-
-struct PeriodFillExpanded: View {
-    let mode: WidgetDisplayMode
-    let period: RunCheckWidgetPeriod
-
-    private var percent: Int {
-        Int((min(max(mode.progress, 0), 1) * 100).rounded())
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .bottom, spacing: 16) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("\(percent)%")
-                        .font(.system(size: 44, weight: .bold, design: .rounded).monospacedDigit())
-                        .foregroundStyle(WidgetPalette.color(mode.colorName))
-                    Text(mode.goalMet ? "Goal reached" : "\(period.title) progress")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                }
-                Spacer(minLength: 0)
-                VStack(alignment: .trailing, spacing: 6) {
-                    statChip("Now", mode.shortValue)
-                    statChip("Goal", goalOnly)
-                }
-            }
-            ProgressView(value: min(max(mode.progress, 0), 1))
-                .tint(WidgetPalette.color(mode.colorName))
-            if !mode.week.isEmpty {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Recent days")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                    WeekBars(days: mode.week, color: WidgetPalette.color(mode.colorName))
-                        .frame(height: 52)
-                }
-            }
-        }
-    }
-
-    private var goalOnly: String {
-        if let of = mode.valueText.range(of: " of ") {
-            return String(mode.valueText[of.upperBound...])
-        }
-        return mode.valueText
-    }
-
-    private func statChip(_ label: String, _ value: String) -> some View {
-        VStack(alignment: .trailing, spacing: 2) {
-            Text(label)
-                .font(.caption2)
-                .foregroundStyle(.tertiary)
-            Text(value)
-                .font(.subheadline.weight(.semibold).monospacedDigit())
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-        }
-    }
-}
-
-struct PeriodFillGrid: View {
-    let modes: [WidgetDisplayMode]
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Progress")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
-            ForEach(modes) { mode in
-                HStack(spacing: 8) {
-                    Image(systemName: mode.symbol)
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(WidgetPalette.color(mode.colorName))
-                        .frame(width: 16)
-                    ProgressView(value: min(max(mode.progress, 0), 1))
-                        .tint(WidgetPalette.color(mode.colorName))
-                    Text("\(Int((min(max(mode.progress, 0), 1) * 100).rounded()))%")
-                        .font(.caption2.monospacedDigit())
-                        .foregroundStyle(.secondary)
-                        .frame(width: 36, alignment: .trailing)
                 }
             }
         }
