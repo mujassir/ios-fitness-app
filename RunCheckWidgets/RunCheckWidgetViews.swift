@@ -3,50 +3,31 @@ import WidgetKit
 
 // MARK: - Home Screen
 
+/// Small (≈1/8) Home Screen widget — rings only for every period.
 struct SmallWidgetView: View {
-    let mode: WidgetDisplayMode
-    let period: RunCheckWidgetPeriod
+    let modes: [WidgetDisplayMode]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Label(mode.title, systemImage: mode.symbol)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(WidgetPalette.color(mode.colorName))
-                    .lineLimit(1)
-                Spacer(minLength: 0)
-                if mode.goalMet {
-                    GoalBadge()
-                }
-            }
-            Text(period.title)
-                .font(.caption2)
-                .foregroundStyle(.tertiary)
-            Spacer(minLength: 0)
-            HStack {
-                Spacer(minLength: 0)
+        ZStack {
+            if modes.count > 1 {
+                WidgetConcentricRings(modes: Array(modes.prefix(5)))
+                    .frame(width: 110, height: 110)
+            } else if let mode = modes.first {
                 GoalRing(
                     progress: mode.progress,
                     color: WidgetPalette.color(mode.colorName),
                     goalMet: mode.goalMet,
-                    lineWidth: 9
+                    lineWidth: 11
                 )
-                .frame(width: 64, height: 64)
-                Spacer(minLength: 0)
-            }
-            Spacer(minLength: 0)
-            Text(mode.goalMet ? "Goal!" : mode.shortValue)
-                .font(.caption.weight(.semibold).monospacedDigit())
-                .foregroundStyle(mode.goalMet ? WidgetPalette.color(mode.colorName) : .secondary)
-                .lineLimit(1)
-            if !mode.goalMet {
-                Text(mode.valueText)
-                    .font(.caption2)
-                    .foregroundStyle(.tertiary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                .frame(width: 96, height: 96)
+                if mode.goalMet {
+                    Image(systemName: "checkmark")
+                        .font(.title3.weight(.bold))
+                        .foregroundStyle(WidgetPalette.color(mode.colorName))
+                }
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
