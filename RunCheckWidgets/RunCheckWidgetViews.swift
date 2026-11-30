@@ -73,9 +73,8 @@ struct MediumWidgetView: View {
                 ForEach(Array(modes.prefix(4))) { mode in
                     modeListRow(mode)
                 }
-                if period != .daily {
-                    PeriodPercentRow(modes: Array(modes.prefix(3)))
-                }
+                // No bottom progress chips on weekly/monthly — they clip in
+                // the medium (~¼ screen) layout.
             }
         }
     }
@@ -371,23 +370,6 @@ struct PeriodFillGrid: View {
                         .foregroundStyle(.secondary)
                         .frame(width: 36, alignment: .trailing)
                 }
-            }
-        }
-    }
-}
-
-struct PeriodPercentRow: View {
-    let modes: [WidgetDisplayMode]
-
-    var body: some View {
-        HStack(spacing: 6) {
-            ForEach(modes) { mode in
-                Text("\(Int((min(max(mode.progress, 0), 1) * 100).rounded()))%")
-                    .font(.caption2.weight(.bold).monospacedDigit())
-                    .foregroundStyle(WidgetPalette.color(mode.colorName))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 4)
-                    .background(WidgetPalette.color(mode.colorName).opacity(0.12), in: RoundedRectangle(cornerRadius: 6, style: .continuous))
             }
         }
     }
