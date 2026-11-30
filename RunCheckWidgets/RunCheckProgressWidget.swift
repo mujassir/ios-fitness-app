@@ -2,33 +2,65 @@ import WidgetKit
 import SwiftUI
 import AppIntents
 
+/// Mode stats already resolved for the configured period.
+struct WidgetDisplayMode: Identifiable {
+    var id: String { tabRaw }
+    var tabRaw: String
+    var title: String
+    var symbol: String
+    var colorName: String
+    var valueText: String
+    var shortValue: String
+    var progress: Double
+    var goalMet: Bool
+    var week: [WidgetDayProgress]
+
+    init(mode: WidgetModeProgress, period: RunCheckWidgetPeriod) {
+        let stats = mode.stats(forPeriodRaw: period.rawValue)
+        tabRaw = mode.tabRaw
+        title = mode.title
+        symbol = mode.symbol
+        colorName = mode.colorName
+        valueText = stats.valueText
+        shortValue = stats.shortValue
+        progress = stats.progress
+        goalMet = stats.goalMet
+        week = mode.week
+    }
+}
+
 struct RunCheckEntry: TimelineEntry {
     let date: Date
     let snapshot: WidgetSnapshot
-    let focus: RunCheckWidgetFocus
+    let period: RunCheckWidgetPeriod
+    let selectedTabRaws: [String]
+
+    var modes: [WidgetDisplayMode] {
+        snapshot.modes(selectedTabRaws: selectedTabRaws).map {
+            WidgetDisplayMode(mode: $0, period: period)
+        }
+    }
 }
 
 struct RunCheckProgressProvider: AppIntentTimelineProvider {
     func placeholder(in context: Context) -> RunCheckEntry {
-        RunCheckEntry(date: .now, snapshot: .placeholder, focus: .all)
-    }
-
-    func snapshot(for configuration: RunCheckWidgetIntent, in context: Context) async -> RunCheckEntry {
         RunCheckEntry(
             date: .now,
-            snapshot: WidgetSnapshotStore.load() ?? .placeholder,
-            focus: configuration.focus
+            snapshot: .placeholder,
+            period: .daily,
+            selectedTabRaws: ["stepper", "run", "energy"]
         )
     }
 
+    func snapshot(for configuration: RunCheckWidgetIntent, in context: Context) async -> RunCheckEntry {
+        entry(for: configuration)
+    }
+
     func timeline(for configuration: RunCheckWidgetIntent, in context: Context) async -> Timeline<RunCheckEntry> {
-        let snapshot = WidgetSnapshotStore.load() ?? .placeholder
+        let entry = entry(for: configuration)
         let now = Date.now
-        let entry = RunCheckEntry(date: now, snapshot: snapshot, focus: configuration.focus)
-        // Ask WidgetKit again soon so Lock Screen / Home stay closer to Health.
         let next = Calendar.current.date(byAdding: .minute, value: 15, to: now)
             ?? now.addingTimeInterval(15 * 60)
-        // Also refresh at local midnight so the day rolls over cleanly.
         let midnight = Calendar.current.nextDate(
             after: now,
             matching: DateComponents(hour: 0, minute: 0),
@@ -36,6 +68,15 @@ struct RunCheckProgressProvider: AppIntentTimelineProvider {
         )
         let reload = [next, midnight].compactMap { $0 }.min() ?? next
         return Timeline(entries: [entry], policy: .after(reload))
+    }
+
+    private func entry(for configuration: RunCheckWidgetIntent) -> RunCheckEntry {
+        RunCheckEntry(
+            date: .now,
+            snapshot: WidgetSnapshotStore.load() ?? .placeholder,
+            period: configuration.resolvedPeriod,
+            selectedTabRaws: configuration.selectedTabRaws
+        )
     }
 }
 
@@ -52,7 +93,7 @@ struct RunCheckProgressWidget: Widget {
                 .containerBackground(.fill.tertiary, for: .widget)
         }
         .configurationDisplayName("RunCheck")
-        .description("Daily progress for the tabs you enabled. Choose a mode or show all.")
+        .description("Pick modes and a Daily, Weekly, or Monthly goal period.")
         .supportedFamilies([
             .systemSmall,
             .systemMedium,
@@ -68,15 +109,13 @@ struct RunCheckWidgetView: View {
     @Environment(\.widgetFamily) private var family
     let entry: RunCheckEntry
 
-    private var modes: [WidgetModeProgress] {
-        entry.snapshot.modes(forFocus: entry.focus.tabRaw)
-    }
+    private var modes: [WidgetDisplayMode] { entry.modes }
 
     private var deepLink: URL {
-        if entry.focus == .all {
-            return RunCheckURL.widgetURL(tabRaw: "summary")
+        if modes.count == 1 {
+            return RunCheckURL.widgetURL(tabRaw: modes[0].tabRaw)
         }
-        return RunCheckURL.widgetURL(tabRaw: entry.focus.tabRaw)
+        return RunCheckURL.widgetURL(tabRaw: "summary")
     }
 
     var body: some View {
@@ -86,19 +125,28 @@ struct RunCheckWidgetView: View {
             } else {
                 switch family {
                 case .systemSmall:
-                    SmallWidgetView(mode: modes[0])
+                    SmallWidgetView(mode: modes[0], periodTitle: entry.period.title)
                 case .systemMedium:
-                    MediumWidgetView(modes: modes, focus: entry.focus)
+                    MediumWidgetView(
+                        modes: modes,
+                        periodTitle: entry.period.title,
+                        showsWeekStrip: entry.period == .daily
+                    )
                 case .systemLarge:
-                    LargeWidgetView(modes: modes, focus: entry.focus, updatedAt: entry.snapshot.updatedAt)
+                    LargeWidgetView(
+                        modes: modes,
+                        periodTitle: entry.period.title,
+                        updatedAt: entry.snapshot.updatedAt,
+                        showsWeekStrip: entry.period == .daily
+                    )
                 case .accessoryCircular:
                     CircularAccessoryView(mode: modes[0])
                 case .accessoryRectangular:
-                    RectangularAccessoryView(mode: modes[0])
+                    RectangularAccessoryView(mode: modes[0], periodTitle: entry.period.title)
                 case .accessoryInline:
                     InlineAccessoryView(mode: modes[0])
                 default:
-                    SmallWidgetView(mode: modes[0])
+                    SmallWidgetView(mode: modes[0], periodTitle: entry.period.title)
                 }
             }
         }
@@ -109,7 +157,7 @@ struct RunCheckWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("RunCheck")
                 .font(.headline)
-            Text("Open the app and choose your tabs.")
+            Text("Edit the widget and tick at least one mode.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -123,52 +171,66 @@ extension WidgetSnapshot {
         usesMetric: true,
         enabledTabRaws: ["stepper", "run", "energy"],
         modes: [
-            WidgetModeProgress(
+            .placeholder(
                 tabRaw: "stepper",
                 title: "Steps",
                 symbol: "shoeprints.fill",
-                valueText: "6,420 of 10,000",
-                shortValue: "6,420",
-                progress: 0.64,
                 colorName: "steps",
-                goalMet: false,
-                week: placeholderWeek(progresses: [0.4, 0.7, 1.0, 0.55, 0.9, 1.0, 0.64], met: [false, false, true, false, false, true, false])
+                daily: .init(valueText: "6,420 of 10,000", shortValue: "6,420", progress: 0.64, goalMet: false),
+                weekly: .init(valueText: "42,000 of 70,000", shortValue: "42,000", progress: 0.6, goalMet: false),
+                monthly: .init(valueText: "180,000 of 300,000", shortValue: "180,000", progress: 0.6, goalMet: false)
             ),
-            WidgetModeProgress(
+            .placeholder(
                 tabRaw: "run",
                 title: "Running",
                 symbol: "figure.run",
-                valueText: "2.1 of 3 km",
-                shortValue: "2.1",
-                progress: 0.7,
                 colorName: "run",
-                goalMet: false,
-                week: placeholderWeek(progresses: [0.2, 0.0, 1.1, 0.5, 0.8, 0.0, 0.7], met: [false, false, true, false, false, false, false])
+                daily: .init(valueText: "2.1 of 3 km", shortValue: "2.1", progress: 0.7, goalMet: false),
+                weekly: .init(valueText: "9 of 15 km", shortValue: "9", progress: 0.6, goalMet: false),
+                monthly: .init(valueText: "40 of 60 km", shortValue: "40", progress: 0.67, goalMet: false)
             ),
-            WidgetModeProgress(
+            .placeholder(
                 tabRaw: "energy",
                 title: "Energy",
                 symbol: "flame.fill",
-                valueText: "320 of 400",
-                shortValue: "320",
-                progress: 0.8,
                 colorName: "energy",
-                goalMet: false,
-                week: placeholderWeek(progresses: [0.5, 0.6, 0.9, 1.0, 0.7, 0.85, 0.8], met: [false, false, false, true, false, false, false])
+                daily: .init(valueText: "320 of 400", shortValue: "320", progress: 0.8, goalMet: false),
+                weekly: .init(valueText: "2,100 of 2,800", shortValue: "2,100", progress: 0.75, goalMet: false),
+                monthly: .init(valueText: "9,000 of 12,000", shortValue: "9,000", progress: 0.75, goalMet: false)
             )
         ]
     )
+}
 
-    private static func placeholderWeek(progresses: [Double], met: [Bool]) -> [WidgetDayProgress] {
+private extension WidgetModeProgress {
+    static func placeholder(
+        tabRaw: String,
+        title: String,
+        symbol: String,
+        colorName: String,
+        daily: WidgetPeriodStats,
+        weekly: WidgetPeriodStats,
+        monthly: WidgetPeriodStats
+    ) -> WidgetModeProgress {
         let labels = ["S", "M", "T", "W", "T", "F", "S"]
-        return zip(zip(labels, progresses), met).enumerated().map { index, pair in
-            let ((label, progress), goalMet) = pair
-            return WidgetDayProgress(
+        let progresses = [0.4, 0.7, 1.0, 0.55, 0.9, 1.0, daily.progress]
+        let week = zip(labels, progresses).enumerated().map { index, pair in
+            WidgetDayProgress(
                 dayKey: "p\(index)",
-                weekday: label,
-                progress: progress,
-                goalMet: goalMet
+                weekday: pair.0,
+                progress: pair.1,
+                goalMet: pair.1 >= 1
             )
         }
+        return WidgetModeProgress(
+            tabRaw: tabRaw,
+            title: title,
+            symbol: symbol,
+            colorName: colorName,
+            daily: daily,
+            weekly: weekly,
+            monthly: monthly,
+            week: week
+        )
     }
 }

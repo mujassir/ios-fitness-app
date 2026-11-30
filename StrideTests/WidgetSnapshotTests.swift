@@ -29,15 +29,13 @@ final class WidgetSnapshotTests: XCTestCase {
         )
     }
 
-    func testModesForFocus() {
-        let snapshot = WidgetSnapshot.placeholder
-        XCTAssertEqual(snapshot.modes(forFocus: "all").count, 3)
-        XCTAssertEqual(snapshot.modes(forFocus: nil).count, 3)
-        XCTAssertEqual(snapshot.primaryMode(forFocus: "run")?.tabRaw, "run")
-        XCTAssertEqual(snapshot.modes(forFocus: "missing").count, 3)
+    func testModesForSelectedTabsPreserveOrder() {
+        let snapshot = sampleSnapshot
+        let selected = snapshot.modes(selectedTabRaws: ["energy", "stepper"])
+        XCTAssertEqual(selected.map(\.tabRaw), ["stepper", "energy"])
     }
 
-    func testLegacyModeDecodingFillsDefaults() throws {
+    func testLegacyModeDecodingFillsPeriodStats() throws {
         let json = """
         {
           "tabRaw": "stepper",
@@ -49,15 +47,20 @@ final class WidgetSnapshotTests: XCTestCase {
         }
         """.data(using: .utf8)!
         let mode = try JSONDecoder().decode(WidgetModeProgress.self, from: json)
-        XCTAssertEqual(mode.shortValue, "1,000")
-        XCTAssertTrue(mode.goalMet)
+        XCTAssertEqual(mode.daily.shortValue, "1,000")
+        XCTAssertTrue(mode.daily.goalMet)
+        XCTAssertEqual(mode.weekly.progress, 0)
         XCTAssertTrue(mode.week.isEmpty)
     }
-}
 
-extension WidgetSnapshot {
-    /// Test helper mirroring the widget placeholder shape.
-    static var placeholder: WidgetSnapshot {
+    func testPeriodStatsSelection() {
+        let mode = sampleSnapshot.modes[0]
+        XCTAssertEqual(mode.stats(forPeriodRaw: "daily").shortValue, "6,420")
+        XCTAssertEqual(mode.stats(forPeriodRaw: "weekly").shortValue, "42,000")
+        XCTAssertEqual(mode.stats(forPeriodRaw: "monthly").shortValue, "180,000")
+    }
+
+    private var sampleSnapshot: WidgetSnapshot {
         WidgetSnapshot(
             updatedAt: .now,
             usesMetric: true,
@@ -67,33 +70,30 @@ extension WidgetSnapshot {
                     tabRaw: "stepper",
                     title: "Steps",
                     symbol: "shoeprints.fill",
-                    valueText: "6,420 of 10,000",
-                    shortValue: "6,420",
-                    progress: 0.64,
                     colorName: "steps",
-                    goalMet: false,
+                    daily: .init(valueText: "6,420 of 10,000", shortValue: "6,420", progress: 0.64, goalMet: false),
+                    weekly: .init(valueText: "42,000 of 70,000", shortValue: "42,000", progress: 0.6, goalMet: false),
+                    monthly: .init(valueText: "180,000 of 300,000", shortValue: "180,000", progress: 0.6, goalMet: false),
                     week: []
                 ),
                 WidgetModeProgress(
                     tabRaw: "run",
                     title: "Running",
                     symbol: "figure.run",
-                    valueText: "2.1 of 3 km",
-                    shortValue: "2.1",
-                    progress: 0.7,
                     colorName: "run",
-                    goalMet: false,
+                    daily: .init(valueText: "2.1 of 3 km", shortValue: "2.1", progress: 0.7, goalMet: false),
+                    weekly: .empty,
+                    monthly: .empty,
                     week: []
                 ),
                 WidgetModeProgress(
                     tabRaw: "energy",
                     title: "Energy",
                     symbol: "flame.fill",
-                    valueText: "320 of 400",
-                    shortValue: "320",
-                    progress: 0.8,
                     colorName: "energy",
-                    goalMet: false,
+                    daily: .init(valueText: "320 of 400", shortValue: "320", progress: 0.8, goalMet: false),
+                    weekly: .empty,
+                    monthly: .empty,
                     week: []
                 )
             ]

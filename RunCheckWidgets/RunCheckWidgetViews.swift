@@ -4,7 +4,8 @@ import WidgetKit
 // MARK: - Home Screen
 
 struct SmallWidgetView: View {
-    let mode: WidgetModeProgress
+    let mode: WidgetDisplayMode
+    var periodTitle: String = "Today"
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -18,6 +19,9 @@ struct SmallWidgetView: View {
                     GoalBadge()
                 }
             }
+            Text(periodTitle)
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
             Spacer(minLength: 0)
             HStack {
                 Spacer(minLength: 0)
@@ -47,11 +51,12 @@ struct SmallWidgetView: View {
 }
 
 struct MediumWidgetView: View {
-    let modes: [WidgetModeProgress]
-    let focus: RunCheckWidgetFocus
+    let modes: [WidgetDisplayMode]
+    let periodTitle: String
+    var showsWeekStrip: Bool = true
 
     var body: some View {
-        if focus == .all, modes.count > 1 {
+        if modes.count > 1 {
             allModesLayout
         } else if let mode = modes.first {
             singleModeLayout(mode)
@@ -63,7 +68,7 @@ struct MediumWidgetView: View {
             WidgetConcentricRings(modes: Array(modes.prefix(5)))
                 .frame(width: 96, height: 96)
             VStack(alignment: .leading, spacing: 8) {
-                Text("Today")
+                Text(periodTitle)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
                 ForEach(Array(modes.prefix(4))) { mode in
@@ -92,7 +97,7 @@ struct MediumWidgetView: View {
         }
     }
 
-    private func singleModeLayout(_ mode: WidgetModeProgress) -> some View {
+    private func singleModeLayout(_ mode: WidgetDisplayMode) -> some View {
         HStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
@@ -103,6 +108,9 @@ struct MediumWidgetView: View {
                         GoalBadge()
                     }
                 }
+                Text(periodTitle)
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
                 Text(mode.goalMet ? "Goal reached" : mode.shortValue)
                     .font(.title2.bold().monospacedDigit())
                     .foregroundStyle(mode.goalMet ? WidgetPalette.color(mode.colorName) : .primary)
@@ -115,7 +123,9 @@ struct MediumWidgetView: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                 }
-                WeekStrip(days: mode.week, color: WidgetPalette.color(mode.colorName))
+                if showsWeekStrip {
+                    WeekStrip(days: mode.week, color: WidgetPalette.color(mode.colorName))
+                }
             }
             Spacer(minLength: 0)
             GoalRing(
@@ -130,17 +140,20 @@ struct MediumWidgetView: View {
 }
 
 struct LargeWidgetView: View {
-    let modes: [WidgetModeProgress]
-    let focus: RunCheckWidgetFocus
+    let modes: [WidgetDisplayMode]
+    let periodTitle: String
     let updatedAt: Date
+    var showsWeekStrip: Bool = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text(focus == .all ? "Today" : (modes.first?.title ?? "Today"))
+                Text(modes.count > 1 ? periodTitle : (modes.first.map { "\($0.title) · \(periodTitle)" } ?? periodTitle))
                     .font(.headline)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                 Spacer()
-                if let mode = modes.first, mode.goalMet, focus != .all || modes.allSatisfy(\.goalMet) {
+                if modes.contains(where: \.goalMet) {
                     GoalBadge(label: "Goal")
                 }
                 Text(updatedAt, style: .time)
@@ -148,7 +161,7 @@ struct LargeWidgetView: View {
                     .foregroundStyle(.tertiary)
             }
 
-            if focus == .all, modes.count > 1 {
+            if modes.count > 1 {
                 HStack(alignment: .center, spacing: 16) {
                     WidgetConcentricRings(modes: Array(modes.prefix(5)))
                         .frame(width: 120, height: 120)
@@ -158,7 +171,7 @@ struct LargeWidgetView: View {
                         }
                     }
                 }
-                if let primary = modes.first, !primary.week.isEmpty {
+                if showsWeekStrip, let primary = modes.first, !primary.week.isEmpty {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Last 7 days · \(primary.title)")
                             .font(.caption.weight(.semibold))
@@ -191,19 +204,21 @@ struct LargeWidgetView: View {
                     }
                     Spacer(minLength: 0)
                 }
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Last 7 days")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                    WeekBars(days: mode.week, color: WidgetPalette.color(mode.colorName))
-                        .frame(height: 72)
+                if showsWeekStrip {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Last 7 days")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                        WeekBars(days: mode.week, color: WidgetPalette.color(mode.colorName))
+                            .frame(height: 72)
+                    }
                 }
             }
             Spacer(minLength: 0)
         }
     }
 
-    private func modeRow(_ mode: WidgetModeProgress) -> some View {
+    private func modeRow(_ mode: WidgetDisplayMode) -> some View {
         HStack(spacing: 8) {
             Image(systemName: mode.symbol)
                 .foregroundStyle(WidgetPalette.color(mode.colorName))
@@ -226,7 +241,7 @@ struct LargeWidgetView: View {
 // MARK: - Lock Screen
 
 struct CircularAccessoryView: View {
-    let mode: WidgetModeProgress
+    let mode: WidgetDisplayMode
 
     var body: some View {
         ZStack {
@@ -250,7 +265,8 @@ struct CircularAccessoryView: View {
 }
 
 struct RectangularAccessoryView: View {
-    let mode: WidgetModeProgress
+    let mode: WidgetDisplayMode
+    var periodTitle: String = "Today"
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -263,6 +279,9 @@ struct RectangularAccessoryView: View {
                 }
             }
             .font(.caption)
+            Text(periodTitle)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
             ProgressView(value: min(max(mode.progress, 0), 1))
             Text(mode.goalMet ? "Goal reached" : mode.shortValue)
                 .font(.caption2.monospacedDigit())
@@ -272,7 +291,7 @@ struct RectangularAccessoryView: View {
 }
 
 struct InlineAccessoryView: View {
-    let mode: WidgetModeProgress
+    let mode: WidgetDisplayMode
 
     var body: some View {
         if mode.goalMet {
@@ -323,7 +342,7 @@ struct GoalRing: View {
 }
 
 struct WidgetConcentricRings: View {
-    let modes: [WidgetModeProgress]
+    let modes: [WidgetDisplayMode]
 
     var body: some View {
         GeometryReader { proxy in

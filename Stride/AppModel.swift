@@ -84,14 +84,27 @@ final class AppModel {
         Task { await refresh() }
     }
 
-    /// Writes daily progress for enabled tabs into the App Group for widgets.
+    /// Writes daily / weekly / monthly progress into the App Group for widgets.
     func publishWidgetSnapshot() {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: .now)
         let weekDays: [Date] = (0..<7).compactMap { offset in
             calendar.date(byAdding: .day, value: -(6 - offset), to: today)
         }
-        let tabs = settings.orderedEnabledTabs
+        let weekStart = StatsPeriod.startOfWeek(containing: today)
+        let weekRange = HealthKitService.weekRange(weekStart)
+        let detection = settings.detection
+        let weight = settings.weightKilograms
+
+        let todayBreakdown = health.stats(on: today, detection: detection, weightKilograms: weight)
+        let weekBreakdown = health.rangeStats(
+            from: weekRange.start,
+            to: weekRange.end,
+            detection: detection,
+            weightKilograms: weight
+        )
+        let monthBreakdown = health.monthStats(detection: detection, weightKilograms: weight)
+
         let weekday = DateFormatter()
         weekday.locale = .current
         weekday.setLocalizedDateFormatFromTemplate("EEEEE")
@@ -101,30 +114,22 @@ final class AppModel {
         dayKey.timeZone = calendar.timeZone
         dayKey.dateFormat = "yyyy-MM-dd"
 
+        // Publish every mode so Edit Widget checkboxes always have data.
+        let tabs = settings.tabOrder
         let modes: [WidgetModeProgress] = tabs.map { tab in
-            let todayBreakdown = health.stats(
-                on: today,
-                detection: settings.detection,
-                weightKilograms: settings.weightKilograms
+            let dailyRing = SummaryRings.ring(
+                for: tab, settings: settings, breakdown: todayBreakdown, goalPeriod: .daily
             )
-            let ring = SummaryRings.ring(
-                for: tab,
-                settings: settings,
-                breakdown: todayBreakdown,
-                goalPeriod: .daily
+            let weeklyRing = SummaryRings.ring(
+                for: tab, settings: settings, breakdown: weekBreakdown, goalPeriod: .weekly
             )
-            let progress = min(max(ring.progress, 0), 1.5)
+            let monthlyRing = SummaryRings.ring(
+                for: tab, settings: settings, breakdown: monthBreakdown, goalPeriod: .monthly
+            )
             let week: [WidgetDayProgress] = weekDays.map { day in
-                let breakdown = health.stats(
-                    on: day,
-                    detection: settings.detection,
-                    weightKilograms: settings.weightKilograms
-                )
+                let breakdown = health.stats(on: day, detection: detection, weightKilograms: weight)
                 let dayRing = SummaryRings.ring(
-                    for: tab,
-                    settings: settings,
-                    breakdown: breakdown,
-                    goalPeriod: .daily
+                    for: tab, settings: settings, breakdown: breakdown, goalPeriod: .daily
                 )
                 let dayProgress = min(max(dayRing.progress, 0), 1.5)
                 return WidgetDayProgress(
@@ -134,27 +139,36 @@ final class AppModel {
                     goalMet: dayProgress >= 1
                 )
             }
-            let short = ring.detail.split(separator: " of ").first.map(String.init) ?? ring.detail
             return WidgetModeProgress(
                 tabRaw: tab.rawValue,
                 title: tab.title,
                 symbol: tab.symbol,
-                valueText: ring.detail,
-                shortValue: short,
-                progress: progress,
                 colorName: AppSettings.widgetColorName(for: tab),
-                goalMet: progress >= 1,
+                daily: Self.periodStats(from: dailyRing),
+                weekly: Self.periodStats(from: weeklyRing),
+                monthly: Self.periodStats(from: monthlyRing),
                 week: week
             )
         }
         let snapshot = WidgetSnapshot(
             updatedAt: .now,
             usesMetric: settings.usesMetric,
-            enabledTabRaws: tabs.map(\.rawValue),
+            enabledTabRaws: settings.orderedEnabledTabs.map(\.rawValue),
             modes: modes
         )
         WidgetSnapshotStore.save(snapshot)
         WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    private static func periodStats(from ring: SummaryRings.Ring) -> WidgetPeriodStats {
+        let progress = min(max(ring.progress, 0), 1.5)
+        let short = ring.detail.split(separator: " of ").first.map(String.init) ?? ring.detail
+        return WidgetPeriodStats(
+            valueText: ring.detail,
+            shortValue: short,
+            progress: progress,
+            goalMet: progress >= 1
+        )
     }
 }
 
