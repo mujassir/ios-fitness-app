@@ -29,6 +29,15 @@ struct RootView: View {
             }
         }
         .tint(Color.accentColor)
+        .onOpenURL { model.handleOpenURL($0) }
+        .onChange(of: model.health.todaySteps) { _, _ in
+            guard model.settings.hasChosenPreferredTabs else { return }
+            model.publishWidgetSnapshot()
+        }
+        .onChange(of: model.health.preparedVersion) { _, _ in
+            guard model.settings.hasChosenPreferredTabs else { return }
+            model.publishWidgetSnapshot()
+        }
         .task {
             guard model.settings.hasCompletedOnboarding,
                   model.settings.hasChosenPreferredTabs else { return }
@@ -131,6 +140,22 @@ struct MainTabView: View {
             if !newTabs.contains(selection) {
                 selection = .you
             }
+        }
+        .onAppear { applyPendingOpenTab() }
+        .onChange(of: model.pendingOpenTabRaw) { _, _ in
+            applyPendingOpenTab()
+        }
+    }
+
+    private func applyPendingOpenTab() {
+        guard let raw = model.pendingOpenTabRaw else { return }
+        model.pendingOpenTabRaw = nil
+        if raw == "summary" {
+            selection = .summary
+            return
+        }
+        if let tab = ActivityTab(rawValue: raw) {
+            selection = tabs.contains(.activity(tab)) ? .activity(tab) : .summary
         }
     }
 
