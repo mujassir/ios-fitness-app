@@ -31,6 +31,7 @@ struct RootView: View {
         .task {
             guard model.settings.hasCompletedOnboarding,
                   model.settings.hasChosenPreferredTabs else { return }
+            model.noteAppBecameActive()
             await checkHealthAccess(requestIfNeeded: true)
             await model.updates.check()
             await model.health.startObserving()
@@ -39,9 +40,11 @@ struct RootView: View {
             // Coming back from the Health app (or the background): reload, so
             // access turned on there shows up straight away.
             if phase == .background { wasInBackground = true }
-            guard phase == .active, wasInBackground,
+            guard phase == .active,
                   model.settings.hasCompletedOnboarding,
                   model.settings.hasChosenPreferredTabs else { return }
+            model.noteAppBecameActive()
+            guard wasInBackground else { return }
             wasInBackground = false
             Task {
                 await checkHealthAccess(requestIfNeeded: false)

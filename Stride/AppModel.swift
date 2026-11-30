@@ -7,6 +7,7 @@ final class AppModel {
     let health: HealthKitService
     let settings: AppSettings
     let updates = UpdateChecker()
+    let reviews = AppReviewPrompt()
     let selection = StatsSelection()
 
     init() {
@@ -22,6 +23,28 @@ final class AppModel {
         await health.refreshWorkouts(weightKilograms: settings.weightKilograms)
         await prewarm()
         publishWidgetSnapshot()
+        considerAppReview()
+    }
+
+    /// Records today's open (once) and asks for a rating when the rules say so.
+    func noteAppBecameActive() {
+        reviews.recordOpen()
+        considerAppReview()
+    }
+
+    func noteStatsShared() {
+        reviews.recordShare()
+        considerAppReview()
+    }
+
+    func considerAppReview() {
+        reviews.considerPrompt(settings: settings) { [health, settings] day in
+            health.stats(
+                on: day,
+                detection: settings.detection,
+                weightKilograms: settings.weightKilograms
+            )
+        }
     }
 
     /// Works out this week and month in the background so Week and Month open
