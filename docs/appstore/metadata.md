@@ -1,6 +1,24 @@
-# App Store metadata: RunCheck 1.2.0
+# App Store metadata: RunCheck
 
 What's entered in App Store Connect (app ID 6838771772), so it can be reused for later versions.
+
+## Version 1.3.0
+
+### What's New
+
+Home Screen widgets are smarter and clearer.
+
+• Pick Daily, Weekly or Monthly, and choose which modes to show
+• Small widget: Today / This Week / This Month title with progress rings
+• Medium widget: compact rings and counts (modes with activity first)
+• Large widget: weekly and monthly Now vs Avg comparison graph
+• Edit Widget uses simple on/off toggles for each mode
+
+### Build and release
+
+- Build **1.3.0 (1)** uploaded to App Store Connect / TestFlight.
+- Submit for review after the current version is approved (see GitHub issue #10).
+- Review notes: `review-notes.md` (1.3.0 section).
 
 ## App Information
 
