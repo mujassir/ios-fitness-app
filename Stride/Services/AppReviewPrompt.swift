@@ -65,7 +65,11 @@ enum AppReviewEligibility {
     }
 }
 
-/// Persists open days and share counts, then offers a rating when eligible.
+/// Persists open days and share counts, then asks for a rating when eligible.
+///
+/// Uses the system rating sheet directly (App Review Guideline 5.6.1: no
+/// custom prompt before it). Asked at most once per version; iOS also caps
+/// the sheet at three times a year.
 @Observable
 @MainActor
 final class AppReviewPrompt {
@@ -84,10 +88,8 @@ final class AppReviewPrompt {
     private(set) var openDays: Set<String>
     private(set) var shareCount: Int
     private(set) var lastAskedVersion: String?
+    /// Set by 1.3.0 (1) TestFlight builds after "Yes" on the old alert; still honoured.
     private(set) var hasProvidedFeedback: Bool
-
-    /// Soft “Enjoying RunCheck?” alert before the system rating sheet.
-    var showsPrompt = false
 
     var openDayCount: Int { openDays.count }
 
@@ -127,13 +129,12 @@ final class AppReviewPrompt {
         defaults.set(shareCount, forKey: Key.shareCount)
     }
 
-    /// Evaluates health for the past 7 days and offers a rating when eligible.
+    /// Evaluates health for the past 7 days and shows the system rating sheet when eligible.
     func considerPrompt(
         settings: AppSettings,
         dayBreakdown: (Date) -> ActivityStatsBreakdown,
         now: Date = .now
     ) {
-        guard !showsPrompt else { return }
         guard AppReviewEligibility.canAskAgain(
             hasProvidedFeedback: hasProvidedFeedback,
             lastAskedVersion: lastAskedVersion,
@@ -151,21 +152,8 @@ final class AppReviewPrompt {
             shareCount: shareCount,
             goalMetOnDay: goalFlags
         ) else { return }
-        showsPrompt = true
-    }
-
-    /// “Yes” on the soft prompt: show StoreKit and never ask again.
-    func acceptPrompt() {
-        showsPrompt = false
         markAskedThisVersion()
-        markFeedbackProvided()
-        presentStoreReview()
-    }
-
-    /// “Not now”: remember this version so we do not ask again until an update.
-    func deferPrompt() {
-        showsPrompt = false
-        markAskedThisVersion()
+        requestReview()
     }
 
     static func metAnyDailyTarget(
@@ -187,15 +175,6 @@ final class AppReviewPrompt {
     private func markAskedThisVersion() {
         lastAskedVersion = currentVersion
         defaults.set(currentVersion, forKey: Key.lastAskedVersion)
-    }
-
-    private func markFeedbackProvided() {
-        hasProvidedFeedback = true
-        defaults.set(true, forKey: Key.hasProvidedFeedback)
-    }
-
-    private func presentStoreReview() {
-        requestReview()
     }
 
     nonisolated static func dayKey(_ date: Date, calendar: Calendar = .current) -> String {

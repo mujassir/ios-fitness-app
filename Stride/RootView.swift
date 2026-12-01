@@ -6,10 +6,10 @@ struct RootView: View {
     @State private var showsAccessPrompt = false
     @State private var accessPromptDismissed = false
     @State private var wasInBackground = false
+    @State private var showsWhatsNew = false
 
     var body: some View {
         @Bindable var updates = model.updates
-        @Bindable var reviews = model.reviews
         Group {
             if !model.settings.hasCompletedOnboarding {
                 OnboardingView()
@@ -17,7 +17,7 @@ struct RootView: View {
                 ModePickerView()
             } else {
                 MainTabView()
-                    .alert("No Health data", isPresented: $showsAccessPrompt) {
+                    .alert("No Health data", isPresented: held($showsAccessPrompt)) {
                         Button("Open Health") { model.health.openHealthApp() }
                         Button("Try Again") {
                             Task { await checkHealthAccess(requestIfNeeded: true) }
@@ -39,18 +39,26 @@ struct RootView: View {
             model.publishWidgetSnapshot()
         }
         .task {
-            guard model.settings.hasCompletedOnboarding,
-                  model.settings.hasChosenPreferredTabs else { return }
-            model.noteAppBecameActive()
-            await checkHealthAccess(requestIfNeeded: true)
-            await model.updates.check()
-            await model.health.startObserving()
+            // What's New first, once per updated version. Onboarding already
+            // finished at launch means an earlier RunCheck was used here; a
+            // first launch never sees it on top of onboarding.
+            let onboarded = model.settings.hasCompletedOnboarding
+                && model.settings.hasChosenPreferredTabs
+            if !onboarded {
+                WhatsNew.markSeen()
+            } else if WhatsNew.shouldShow(existingUser: true) {
+                // The Health sheet would block it, so start up once it's closed.
+                showsWhatsNew = true
+                return
+            }
+            await startUp()
         }
         .onChange(of: scenePhase) { _, phase in
             // Coming back from the Health app (or the background): reload, so
             // access turned on there shows up straight away.
             if phase == .background { wasInBackground = true }
             guard phase == .active,
+                  !showsWhatsNew,
                   model.settings.hasCompletedOnboarding,
                   model.settings.hasChosenPreferredTabs else { return }
             model.noteAppBecameActive()
@@ -62,7 +70,19 @@ struct RootView: View {
                 model.publishWidgetSnapshot()
             }
         }
-        .alert("Update available", isPresented: $updates.showsPrompt) {
+        .sheet(isPresented: $showsWhatsNew, onDismiss: {
+            WhatsNew.markSeen()
+            Task { await startUp() }
+        }) {
+            WhatsNewView(
+                features: WhatsNew.currentFeatures,
+                footnote: WhatsNew.currentFootnote
+            ) {
+                showsWhatsNew = false
+            }
+        }
+        // The update alert waits until What's New is closed.
+        .alert("Update available", isPresented: held($updates.showsPrompt)) {
             Button("Update") { model.updates.openAppStore() }
             Button("Not Now", role: .cancel) { model.updates.skipAvailableVersion() }
         } message: {
@@ -70,12 +90,24 @@ struct RootView: View {
                 Text("RunCheck \(version) is on the App Store. You have \(model.updates.currentVersion).")
             }
         }
-        .alert("Enjoying RunCheck?", isPresented: $reviews.showsPrompt) {
-            Button("Yes") { model.reviews.acceptPrompt() }
-            Button("Not Now", role: .cancel) { model.reviews.deferPrompt() }
-        } message: {
-            Text("A quick rating on the App Store helps other people find RunCheck.")
-        }
+    }
+
+    /// Launch work once onboarding is done: Health access, update check, observers.
+    private func startUp() async {
+        guard model.settings.hasCompletedOnboarding,
+              model.settings.hasChosenPreferredTabs else { return }
+        model.noteAppBecameActive()
+        await checkHealthAccess(requestIfNeeded: true)
+        await model.updates.check()
+        await model.health.startObserving()
+    }
+
+    /// An alert binding that stays false while the What's New sheet is up.
+    private func held(_ binding: Binding<Bool>) -> Binding<Bool> {
+        Binding(
+            get: { binding.wrappedValue && !showsWhatsNew },
+            set: { binding.wrappedValue = $0 }
+        )
     }
 
     /// Re-shows the Health sheet for unanswered types, reloads stats, and
