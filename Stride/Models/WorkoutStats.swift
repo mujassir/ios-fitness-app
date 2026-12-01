@@ -8,6 +8,16 @@ enum StatsPeriod: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
+    /// Maps the widget's period (`daily` / `weekly` / `monthly`) to the app's.
+    init?(widgetPeriodRaw: String?) {
+        switch widgetPeriodRaw {
+        case "daily": self = .daily
+        case "weekly": self = .week
+        case "monthly": self = .month
+        default: return nil
+        }
+    }
+
     var title: String {
         switch self {
         case .daily: "Daily"
@@ -70,13 +80,20 @@ enum StatsPeriod: String, CaseIterable, Identifiable {
         }
     }
 
-    static func weekStarts(inMonthOf date: Date, now: Date = .now, calendar: Calendar = sundayCalendar) -> [Date] {
+    /// Starts of the weeks that touch the month holding `date`. Weeks that
+    /// haven't begun yet are left out unless `includingFuture` is true.
+    static func weekStarts(
+        inMonthOf date: Date,
+        includingFuture: Bool = false,
+        now: Date = .now,
+        calendar: Calendar = sundayCalendar
+    ) -> [Date] {
         guard let month = Calendar.current.dateInterval(of: .month, for: date) else { return [] }
         let today = calendar.startOfDay(for: now)
         var start = startOfWeek(containing: month.start, calendar: calendar)
         var result: [Date] = []
         while start < month.end {
-            if start <= today {
+            if includingFuture || start <= today {
                 result.append(start)
             }
             guard let next = calendar.date(byAdding: .weekOfYear, value: 1, to: start) else { break }

@@ -26,6 +26,17 @@
 	<string>public.app-category.healthcare-fitness</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.mujassir.runcheck</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>runcheck</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSHealthShareUsageDescription</key>
 	<string>RunCheck reads your steps, walking and running distance, speed, energy, and workouts from Apple Health to show your daily, weekly, and monthly walk, jog, and run stats.</string>
 	<key>NSHealthUpdateUsageDescription</key>

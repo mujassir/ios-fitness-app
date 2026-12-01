@@ -35,6 +35,12 @@ struct SessionDetailView: View {
         .background(Color(.systemGroupedBackground))
         .navigationTitle(session.kind.title)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                ShareCardButton(content: ShareCards.session(session, metric: metric))
+                    .labelStyle(.iconOnly)
+            }
+        }
     }
 
     private var header: some View {

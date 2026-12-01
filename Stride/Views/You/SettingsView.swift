@@ -3,6 +3,8 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @State private var goalPeriod: GoalPeriod = .daily
+    @State private var isReorderingTabs = false
+    @State private var showsWhatsNew = false
 
     var body: some View {
         NavigationStack {
@@ -14,7 +16,7 @@ struct SettingsView: View {
                         .padding(.leading, -20)
                 }
                 Section {
-                    ForEach(ActivityTab.allCases) { tab in
+                    ForEach(model.settings.tabOrder) { tab in
                         Toggle(isOn: Binding(
                             get: { model.settings.isTabEnabled(tab) },
                             set: { model.settings.setTab(tab, enabled: $0) }
@@ -27,11 +29,23 @@ struct SettingsView: View {
                             }
                         }
                     }
+                    .onMove { source, destination in
+                        withAnimation { model.settings.moveTabs(from: source, to: destination) }
+                    }
                 } header: {
-                    Text("Tabs")
+                    HStack {
+                        Text("Tabs")
+                        Spacer()
+                        Button(isReorderingTabs ? "Done" : "Reorder") {
+                            withAnimation { isReorderingTabs.toggle() }
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .textCase(nil)
+                    }
                 } footer: {
-                    Text("Summary and You are always shown. When the tabs don't all fit, swipe the tab bar to see the rest.")
+                    Text("Summary and You are always shown. Tap Reorder and drag to change the order of the tab bar, rings and goals. When the tabs don't all fit, swipe the tab bar to see the rest.")
                 }
+                .environment(\.editMode, .constant(isReorderingTabs ? .active : .inactive))
 
                 Section {
                     CapsuleSegmentedPicker(
@@ -42,40 +56,8 @@ struct SettingsView: View {
                     .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
                     .accessibilityLabel("Goal period")
 
-                    if showsStepGoal {
-                        Stepper(
-                            value: stepGoalBinding,
-                            in: goalPeriod.stepRange,
-                            step: goalPeriod.stepIncrement
-                        ) {
-                            goalLabel("Steps", Formatters.steps(model.settings.stepGoal(goalPeriod)), color: SummaryRings.stepsColor)
-                        }
-                    }
-                    ForEach(enabledGoalKinds) { kind in
-                        Stepper(
-                            value: distanceGoalBinding(kind),
-                            in: goalPeriod.distanceRangeKm,
-                            step: goalPeriod.distanceIncrementKm
-                        ) {
-                            goalLabel(
-                                goalTitle(kind),
-                                goalDistance(model.settings.distanceGoalKm(for: kind, goalPeriod)),
-                                color: kind.color
-                            )
-                        }
-                    }
-                    if model.settings.isTabEnabled(.energy) {
-                        Stepper(
-                            value: energyGoalBinding,
-                            in: goalPeriod.energyRange,
-                            step: goalPeriod.energyIncrement
-                        ) {
-                            goalLabel(
-                                "Energy",
-                                "\(Formatters.steps(model.settings.energyGoal(goalPeriod))) kcal",
-                                color: SummaryRings.energyColor
-                            )
-                        }
+                    ForEach(goalTabs) { tab in
+                        goalRow(tab)
                     }
                 } header: {
                     Text("Goals")
@@ -207,6 +189,9 @@ struct SettingsView: View {
                     LabeledContent("App", value: "RunCheck")
                     LabeledContent("Platform", value: "iPhone")
                     LabeledContent("Version", value: model.updates.currentVersion)
+                    if !WhatsNew.currentFeatures.isEmpty {
+                        Button("What\u{2019}s New") { showsWhatsNew = true }
+                    }
                     if let version = model.updates.availableVersion {
                         Button("Update to \(version)") { model.updates.openAppStore() }
                     } else {
@@ -222,6 +207,14 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("You")
+            .sheet(isPresented: $showsWhatsNew) {
+                WhatsNewView(
+                    features: WhatsNew.currentFeatures,
+                    footnote: WhatsNew.currentFootnote
+                ) {
+                    showsWhatsNew = false
+                }
+            }
             .toolbar(.hidden, for: .navigationBar)
             .contentMargins(.top, 8, for: .scrollContent)
             .clearsTabBar()
@@ -237,16 +230,48 @@ struct SettingsView: View {
         }
     }
 
-    /// Goals follow the tabs that are turned on. Steps also shows when no
-    /// tab is on, because Summary then falls back to a steps ring.
-    private var showsStepGoal: Bool {
-        model.settings.isTabEnabled(.stepper) || model.settings.enabledTabs.isEmpty
+    /// Goals follow the tabs that are turned on, in their order. Steps shows
+    /// when no tab is on, because Summary then falls back to a steps ring.
+    private var goalTabs: [ActivityTab] {
+        let tabs = model.settings.orderedEnabledTabs
+        return tabs.isEmpty ? [.stepper] : tabs
     }
 
-    private var enabledGoalKinds: [ActivityKind] {
-        ActivityTab.allCases.compactMap { tab in
-            guard model.settings.isTabEnabled(tab), case .kind(let kind) = tab.focus else { return nil }
-            return kind
+    @ViewBuilder
+    private func goalRow(_ tab: ActivityTab) -> some View {
+        switch tab.focus {
+        case .kind(let kind):
+            Stepper(
+                value: distanceGoalBinding(kind),
+                in: goalPeriod.distanceRangeKm,
+                step: goalPeriod.distanceIncrementKm
+            ) {
+                goalLabel(
+                    goalTitle(kind),
+                    goalDistance(model.settings.distanceGoalKm(for: kind, goalPeriod)),
+                    color: kind.color
+                )
+            }
+        case .energy:
+            Stepper(
+                value: energyGoalBinding,
+                in: goalPeriod.energyRange,
+                step: goalPeriod.energyIncrement
+            ) {
+                goalLabel(
+                    "Energy",
+                    "\(Formatters.steps(model.settings.energyGoal(goalPeriod))) kcal",
+                    color: SummaryRings.energyColor
+                )
+            }
+        case .steps, .summary:
+            Stepper(
+                value: stepGoalBinding,
+                in: goalPeriod.stepRange,
+                step: goalPeriod.stepIncrement
+            ) {
+                goalLabel("Steps", Formatters.steps(model.settings.stepGoal(goalPeriod)), color: SummaryRings.stepsColor)
+            }
         }
     }
 
