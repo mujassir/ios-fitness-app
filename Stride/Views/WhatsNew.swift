@@ -1,0 +1,145 @@
+import SwiftUI
+
+/// A one-time "What's New" sheet shown the first time an updated RunCheck opens.
+/// New installs never see it; it only appears for versions listed in `releases`.
+enum WhatsNew {
+    struct Feature: Identifiable {
+        var id: String { title }
+        var symbol: String
+        var title: String
+        var detail: String
+    }
+
+    /// Features to show per version. A version with no entry shows nothing.
+    static let releases: [String: [Feature]] = [
+        "1.3.0": [
+            Feature(
+                symbol: "apps.iphone",
+                title: "Smarter widgets",
+                detail: "Pick Daily, Weekly or Monthly, and turn each mode on or off when you edit the widget."
+            ),
+            Feature(
+                symbol: "circle.circle",
+                title: "Rings at a glance",
+                detail: "Small and medium widgets show a ring for each mode, with today\u{2019}s, this week\u{2019}s or this month\u{2019}s progress."
+            ),
+            Feature(
+                symbol: "chart.xyaxis.line",
+                title: "Now vs Avg",
+                detail: "The large widget compares this week or month with your average, so you can see if you\u{2019}re ahead."
+            )
+        ]
+    ]
+
+    /// Shown under the features, so people know where the new things live.
+    static let footnote: [String: String] = [
+        "1.3.0": "To add one, touch and hold the Home Screen, tap Edit, then Add Widget, and choose RunCheck."
+    ]
+
+    static let lastSeenKey = "whatsNew.lastSeenVersion"
+
+    static var currentVersion: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
+    }
+
+    static var currentFeatures: [Feature] { releases[currentVersion] ?? [] }
+    static var currentFootnote: String? { footnote[currentVersion] }
+
+    /// Decides once per launch whether to show the sheet.
+    /// - Parameters:
+    ///   - existingUser: true when an earlier RunCheck was used on this device
+    ///     (versions before 1.3 never saved a "last seen" version, so we pass
+    ///     whether onboarding was already finished when the app launched).
+    ///   - version: the running version; defaults to the bundle's.
+    static func shouldShow(
+        existingUser: Bool,
+        version: String = currentVersion,
+        defaults: UserDefaults = .standard
+    ) -> Bool {
+        let lastSeen = defaults.string(forKey: lastSeenKey)
+        guard lastSeen != version else { return false }
+
+        let isUpdate = lastSeen != nil || existingUser
+        guard isUpdate, !(releases[version] ?? []).isEmpty else {
+            // New install, or nothing to announce: remember this version quietly.
+            defaults.set(version, forKey: lastSeenKey)
+            return false
+        }
+        return true
+    }
+
+    static func markSeen(version: String = currentVersion, defaults: UserDefaults = .standard) {
+        defaults.set(version, forKey: lastSeenKey)
+    }
+}
+
+struct WhatsNewView: View {
+    var features: [WhatsNew.Feature]
+    var footnote: String?
+    var onContinue: () -> Void
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 32) {
+                    VStack(spacing: 8) {
+                        Text("What\u{2019}s New in RunCheck")
+                            .font(.largeTitle.bold())
+                            .multilineTextAlignment(.center)
+                        Text("Version \(WhatsNew.currentVersion)")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 48)
+
+                    ForEach(features) { feature in
+                        HStack(alignment: .top, spacing: 16) {
+                            Image(systemName: feature.symbol)
+                                .font(.title)
+                                .foregroundStyle(Color.accentColor)
+                                .frame(width: 44)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(feature.title)
+                                    .font(.headline)
+                                Text(feature.detail)
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+
+                    if let footnote {
+                        Text(footnote)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .padding(.horizontal, 32)
+            }
+
+            Button(action: onContinue) {
+                Text("Continue")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .padding(.horizontal, 32)
+            .padding(.bottom, 24)
+        }
+        .frame(maxWidth: 560)
+        .interactiveDismissDisabled()
+    }
+}
+
+#Preview {
+    WhatsNewView(
+        features: WhatsNew.releases["1.3.0"] ?? [],
+        footnote: WhatsNew.footnote["1.3.0"]
+    ) {}
+}

@@ -124,40 +124,67 @@ final class AppReviewEligibilityTests: XCTestCase {
     }
 
     @MainActor
-    func testAcceptMarksFeedbackAndVersion() {
-        let suite = "AppReviewEligibilityTests.accept.\(UUID().uuidString)"
+    func testEligibleRequestsSystemReviewOncePerVersion() {
+        let suite = "AppReviewEligibilityTests.request.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
-        var requested = false
+        var requests = 0
+        let calendar = Calendar(identifier: .gregorian)
+        let start = calendar.date(from: DateComponents(year: 2026, month: 11, day: 1))!
         let prompt = AppReviewPrompt(
             defaults: defaults,
-            currentVersion: "1.2.0",
-            requestReview: { requested = true }
+            calendar: calendar,
+            currentVersion: "1.3.0",
+            requestReview: { requests += 1 }
         )
-        prompt.showsPrompt = true
-        prompt.acceptPrompt()
-        XCTAssertFalse(prompt.showsPrompt)
-        XCTAssertTrue(prompt.hasProvidedFeedback)
-        XCTAssertEqual(prompt.lastAskedVersion, "1.2.0")
-        XCTAssertTrue(requested)
+        for offset in 0..<AppReviewEligibility.minimumOpenDays {
+            prompt.recordOpen(now: calendar.date(byAdding: .day, value: offset, to: start)!)
+        }
+        for _ in 0..<AppReviewEligibility.minimumShares { prompt.recordShare() }
+
+        let settings = AppSettings()
+        let empty: (Date) -> ActivityStatsBreakdown = { day in
+            ActivityStatsBreakdown(
+                titleDate: day,
+                day: HealthDaySummary(date: day, steps: 0, distanceMeters: 0, calories: 0, exerciseSeconds: 0),
+                sessions: [],
+                byKind: [:],
+                isMonth: false,
+                monthDays: []
+            )
+        }
+        prompt.considerPrompt(settings: settings, dayBreakdown: empty)
+        XCTAssertEqual(requests, 1)
+        XCTAssertEqual(prompt.lastAskedVersion, "1.3.0")
+        XCTAssertEqual(defaults.string(forKey: "appReview.lastRequestVersion"), "1.3.0")
+
+        // Same version again: no second request.
+        prompt.considerPrompt(settings: settings, dayBreakdown: empty)
+        XCTAssertEqual(requests, 1)
     }
 
     @MainActor
-    func testDeferMarksVersionWithoutFeedback() {
-        let suite = "AppReviewEligibilityTests.defer.\(UUID().uuidString)"
+    func testNotEligibleDoesNotRequest() {
+        let suite = "AppReviewEligibilityTests.noRequest.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
-        var requested = false
+        var requests = 0
         let prompt = AppReviewPrompt(
             defaults: defaults,
-            currentVersion: "1.2.0",
-            requestReview: { requested = true }
+            currentVersion: "1.3.0",
+            requestReview: { requests += 1 }
         )
-        prompt.showsPrompt = true
-        prompt.deferPrompt()
-        XCTAssertFalse(prompt.showsPrompt)
-        XCTAssertFalse(prompt.hasProvidedFeedback)
-        XCTAssertEqual(prompt.lastAskedVersion, "1.2.0")
-        XCTAssertFalse(requested)
+        prompt.considerPrompt(settings: AppSettings()) { day in
+            ActivityStatsBreakdown(
+                titleDate: day,
+                day: HealthDaySummary(date: day, steps: 0, distanceMeters: 0, calories: 0, exerciseSeconds: 0),
+                sessions: [],
+                byKind: [:],
+                isMonth: false,
+                monthDays: []
+            )
+        }
+        XCTAssertEqual(requests, 0)
+        XCTAssertNil(prompt.lastAskedVersion)
     }
 }
