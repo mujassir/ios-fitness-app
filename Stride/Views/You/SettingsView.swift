@@ -4,6 +4,7 @@ struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @State private var goalPeriod: GoalPeriod = .daily
     @State private var isReorderingTabs = false
+    @State private var showsWhatsNew = false
 
     var body: some View {
         NavigationStack {
@@ -188,6 +189,9 @@ struct SettingsView: View {
                     LabeledContent("App", value: "RunCheck")
                     LabeledContent("Platform", value: "iPhone")
                     LabeledContent("Version", value: model.updates.currentVersion)
+                    if !WhatsNew.currentFeatures.isEmpty {
+                        Button("What\u{2019}s New") { showsWhatsNew = true }
+                    }
                     if let version = model.updates.availableVersion {
                         Button("Update to \(version)") { model.updates.openAppStore() }
                     } else {
@@ -203,6 +207,14 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("You")
+            .sheet(isPresented: $showsWhatsNew) {
+                WhatsNewView(
+                    features: WhatsNew.currentFeatures,
+                    footnote: WhatsNew.currentFootnote
+                ) {
+                    showsWhatsNew = false
+                }
+            }
             .toolbar(.hidden, for: .navigationBar)
             .contentMargins(.top, 8, for: .scrollContent)
             .clearsTabBar()

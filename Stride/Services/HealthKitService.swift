@@ -25,6 +25,10 @@ final class HealthKitService {
     }
 
     @ObservationIgnored private var detectionCache: [RangeKey: ActivityDetectionResult] = [:]
+    /// Results from before the last reload. Shown until the fresh ones are
+    /// ready, so a reload doesn't swap the stats for a loader.
+    @ObservationIgnored private var staleDetectionCache: [RangeKey: ActivityDetectionResult] = [:]
+    @ObservationIgnored private var allowsStaleResults = true
     @ObservationIgnored private var comparisonCache: [ComparisonKey: (value: PeriodComparison?, madeAt: Date)] = [:]
     @ObservationIgnored private var dataGeneration = 0
     /// Changes when new data loads or a background preparation finishes, so
@@ -155,8 +159,11 @@ final class HealthKitService {
         guard isAvailable else { return }
         isLoadingStats = true
         defer { isLoadingStats = false }
+        // Keep anything already loaded further back (an earlier week or
+        // month someone opened), so a reload doesn't drop it.
         let origin = min(
             StatsPeriod.queryOrigin(),
+            loadedFrom,
             covering.map { StatsPeriod.startOfWeek(containing: $0) } ?? .distantFuture
         )
         async let samples = fetchWorkouts(from: origin)
@@ -165,6 +172,7 @@ final class HealthKitService {
         rawWorkouts = await samples
         dailyMetrics = await days
         rawBins = await bins
+        staleDetectionCache.merge(detectionCache) { _, fresh in fresh }
         detectionCache = [:]
         comparisonCache = [:]
         dataGeneration += 1
@@ -204,16 +212,17 @@ final class HealthKitService {
         )
     }
 
+    /// Totals and sessions for the month holding `date` (this month by default).
     func monthStats(
+        containing date: Date = .now,
         detection: ActivityDetectionSettings,
         weightKilograms: Double
     ) -> ActivityStatsBreakdown {
-        let range = Self.monthRange()
-        let monthStart = range.start
+        let range = Self.monthRange(containing: date)
         let result = detectRange(range, detection: detection, weightKilograms: weightKilograms)
         return .month(
             sessions: result.listedSessions,
-            days: dailyMetrics.filter { $0.date >= monthStart },
+            days: dailyMetrics.filter { $0.date >= range.start && $0.date < range.end },
             byKind: result.byKind
         )
     }
@@ -271,10 +280,15 @@ final class HealthKitService {
         return (start, calendar.date(byAdding: .day, value: 1, to: start) ?? start.addingTimeInterval(86_400))
     }
 
-    static func monthRange() -> DateRange {
+    /// The month holding `date`. This month stays open-ended so sessions
+    /// still in progress count.
+    static func monthRange(containing date: Date = .now) -> DateRange {
         let calendar = Calendar.current
-        let start = calendar.dateInterval(of: .month, for: .now)?.start ?? calendar.startOfDay(for: .now)
-        return (start, .distantFuture)
+        guard let month = calendar.dateInterval(of: .month, for: date) else {
+            return (calendar.startOfDay(for: date), .distantFuture)
+        }
+        let isThisMonth = calendar.isDate(month.start, equalTo: .now, toGranularity: .month)
+        return (month.start, isThisMonth ? .distantFuture : month.end)
     }
 
     static func weekRange(_ start: Date) -> DateRange {
@@ -284,8 +298,8 @@ final class HealthKitService {
     }
 
     /// Every range the Month view reads: the month and each of its weeks.
-    static func monthRanges() -> [DateRange] {
-        [monthRange()] + StatsPeriod.weekStarts(inMonthOf: .now).map(weekRange)
+    static func monthRanges(containing date: Date = .now) -> [DateRange] {
+        [monthRange(containing: date)] + StatsPeriod.weekStarts(inMonthOf: date).map(weekRange)
     }
 
     // MARK: Period comparison
@@ -425,6 +439,8 @@ final class HealthKitService {
     ) -> ActivityDetectionResult {
         let key = key(range, detection, weightKilograms)
         if let cached = detectionCache[key] { return cached }
+        // Last load's result while `prepare` works out the new one.
+        if allowsStaleResults, let stale = staleDetectionCache[key] { return stale }
         let result = ActivitySessionBuilder.detect(
             bins: rawBins.filter { $0.start >= range.start && $0.start < range.end },
             workouts: rawWorkouts.filter { $0.startDate >= range.start && $0.startDate < range.end },
@@ -432,12 +448,25 @@ final class HealthKitService {
             weightKilograms: weightKilograms
         )
         detectionCache[key] = result
+        staleDetectionCache[key] = nil
         return result
     }
 
-    /// True when every range is already worked out, so the view can draw at once.
+    /// Runs `body` with only results from the latest load, for things saved
+    /// outside the app (the widget snapshot) that must not show old numbers.
+    func withFreshResults<T>(_ body: () -> T) -> T {
+        allowsStaleResults = false
+        defer { allowsStaleResults = true }
+        return body()
+    }
+
+    /// True when every range has a result to draw at once (possibly from the
+    /// last load while `prepare` refreshes it).
     func isPrepared(_ ranges: [DateRange], detection: ActivityDetectionSettings, weightKilograms: Double) -> Bool {
-        ranges.allSatisfy { detectionCache[key($0, detection, weightKilograms)] != nil }
+        ranges.allSatisfy {
+            let key = key($0, detection, weightKilograms)
+            return detectionCache[key] != nil || staleDetectionCache[key] != nil
+        }
     }
 
     /// Works out the given ranges off the main thread so the screen stays
@@ -461,6 +490,7 @@ final class HealthKitService {
             // Data reloaded meanwhile: these results are stale.
             guard generation == dataGeneration else { return }
             detectionCache[key] = result
+            staleDetectionCache[key] = nil
             added = true
         }
         if added { preparedVersion += 1 }

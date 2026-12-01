@@ -16,7 +16,7 @@ enum WhatsNew {
             Feature(
                 symbol: "apps.iphone",
                 title: "Smarter widgets",
-                detail: "Pick Daily, Weekly or Monthly, and turn each mode on or off when you edit the widget."
+                detail: "Pick Daily, Weekly or Monthly and the modes to show. Tap a widget to open RunCheck on that period."
             ),
             Feature(
                 symbol: "circle.circle",
@@ -24,9 +24,9 @@ enum WhatsNew {
                 detail: "Small and medium widgets show a ring for each mode, with today\u{2019}s, this week\u{2019}s or this month\u{2019}s progress."
             ),
             Feature(
-                symbol: "chart.xyaxis.line",
-                title: "Now vs Avg",
-                detail: "The large widget compares this week or month with your average, so you can see if you\u{2019}re ahead."
+                symbol: "calendar",
+                title: "Look back by month",
+                detail: "Month shows buttons for this month and the three before it, and the rings list just your totals."
             )
         ]
     ]

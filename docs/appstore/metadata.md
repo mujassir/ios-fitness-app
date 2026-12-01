@@ -13,10 +13,13 @@ Home Screen widgets are smarter and clearer.
 • Medium widget: compact rings and counts (modes with activity first)
 • Large widget: weekly and monthly Now vs Avg comparison graph
 • Edit Widget uses simple on/off toggles for each mode
+• Tap a widget to open RunCheck on its Daily, Weekly or Monthly view
+
+In the app, Month now has buttons for this month and the three before it, Week always shows every week of the month, and Week and Month rings list just your totals.
 
 ### Build and release
 
-- Build **1.3.0 (1)** uploaded to App Store Connect / TestFlight.
+- Build **1.3.0 (3)** uploaded to App Store Connect / TestFlight.
 - Submit for review after the current version is approved (see GitHub issue #10).
 - Review notes: `review-notes.md` (1.3.0 section).
 

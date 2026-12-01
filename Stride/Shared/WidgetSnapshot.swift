@@ -12,10 +12,28 @@ enum RunCheckURL {
     static let scheme = "runcheck"
     static let tabHost = "tab"
 
-    /// Opens Summary when `tabRaw` is nil or `"summary"`.
-    static func widgetURL(tabRaw: String?) -> URL {
-        let path = tabRaw ?? "summary"
-        return URL(string: "\(scheme)://\(tabHost)/\(path)")!
+    static let periodQueryItem = "period"
+
+    /// Opens Summary when `tabRaw` is nil or `"summary"`. `periodRaw` (the
+    /// widget's `daily` / `weekly` / `monthly`) opens that period in the app.
+    static func widgetURL(tabRaw: String?, periodRaw: String? = nil) -> URL {
+        var components = URLComponents()
+        components.scheme = scheme
+        components.host = tabHost
+        components.path = "/" + (tabRaw ?? "summary")
+        if let periodRaw {
+            components.queryItems = [URLQueryItem(name: periodQueryItem, value: periodRaw)]
+        }
+        return components.url!
+    }
+
+    /// The widget period (`daily` / `weekly` / `monthly`) in the URL, if any.
+    static func parsePeriodRaw(_ url: URL) -> String? {
+        guard url.scheme == scheme else { return nil }
+        return URLComponents(url: url, resolvingAgainstBaseURL: false)?
+            .queryItems?
+            .first { $0.name == periodQueryItem }?
+            .value
     }
 
     /// Returns `"summary"` or an `ActivityTab.rawValue`, or nil if the URL is not ours.

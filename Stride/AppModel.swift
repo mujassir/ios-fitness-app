@@ -21,6 +21,9 @@ final class AppModel {
 
     func handleOpenURL(_ url: URL) {
         guard let raw = RunCheckURL.parseTabRaw(url) else { return }
+        if let period = StatsPeriod(widgetPeriodRaw: RunCheckURL.parsePeriodRaw(url)) {
+            selection.showCurrent(period)
+        }
         pendingOpenTabRaw = raw
     }
 
@@ -86,6 +89,10 @@ final class AppModel {
 
     /// Writes daily / weekly / monthly progress into the App Group for widgets.
     func publishWidgetSnapshot() {
+        health.withFreshResults { writeWidgetSnapshot() }
+    }
+
+    private func writeWidgetSnapshot() {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: .now)
         let weekDays: [Date] = (0..<7).compactMap { offset in
@@ -274,4 +281,15 @@ final class StatsSelection {
     /// How far the stats page is scrolled, so switching tabs keeps the place
     /// (for example from Energy by day to Steps by day).
     var scrollOffset: CGFloat = 0
+
+    /// Switches to `period` showing today, this week or this month — what a
+    /// widget for that period shows — and starts at the top of the page.
+    func showCurrent(_ period: StatsPeriod) {
+        self.period = period
+        selectedDay = Calendar.current.startOfDay(for: .now)
+        weekOffset = 0
+        monthOffset = 0
+        selectedWeekStart = StatsPeriod.startOfWeek(containing: .now)
+        scrollOffset = 0
+    }
 }

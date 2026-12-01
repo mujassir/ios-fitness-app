@@ -362,7 +362,10 @@ struct SummaryRings: View {
         let symbol: String
         let color: Color
         let progress: Double
+        /// Amount against the goal, e.g. "6,420 of 10,000".
         let detail: String
+        /// Amount alone, e.g. "6,420" (Week and Month list this).
+        let value: String
         /// False when there's nothing yet, so the ring is left out.
         let hasValue: Bool
     }
@@ -406,6 +409,7 @@ struct SummaryRings: View {
                 color: kind.color,
                 progress: goal > 0 ? meters / goal : 0,
                 detail: "\(Formatters.distance(meters, metric: metric)) of \(Formatters.distance(goal, metric: metric))",
+                value: Formatters.distance(meters, metric: metric),
                 hasValue: meters >= 1
             )
         case .energy:
@@ -418,6 +422,7 @@ struct SummaryRings: View {
                 color: Self.energyColor,
                 progress: goal > 0 ? kcal / Double(goal) : 0,
                 detail: "\(Formatters.calories(kcal)) of \(Formatters.steps(goal)) kcal",
+                value: "\(Formatters.calories(kcal)) kcal",
                 hasValue: kcal >= 0.5
             )
         case .steps, .summary:
@@ -430,6 +435,7 @@ struct SummaryRings: View {
                 color: Self.stepsColor,
                 progress: goal > 0 ? Double(steps) / Double(goal) : 0,
                 detail: "\(Formatters.steps(steps)) of \(Formatters.steps(goal))",
+                value: Formatters.steps(steps),
                 hasValue: steps > 0
             )
         }
@@ -477,7 +483,9 @@ struct SummaryRings: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(ring.title)
                                 .font(.subheadline.weight(.semibold))
-                            Text(ring.detail)
+                            // Daily shows progress to the goal; Week and Month
+                            // just the amount.
+                            Text(goalPeriod == .daily ? ring.detail : ring.value)
                                 .font(.caption.monospacedDigit())
                                 .foregroundStyle(.secondary)
                                 .lineLimit(1)

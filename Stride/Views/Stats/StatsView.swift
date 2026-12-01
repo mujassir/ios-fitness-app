@@ -16,6 +16,9 @@ struct StatsView: View {
     /// Only swipes slide the content; period or strip changes don't.
     @State private var isSwiping = false
     @State private var slideForward = true
+    /// Bumped after each `prepare`. Results can also be filled in elsewhere
+    /// without telling this view, so this makes it look again.
+    @State private var preparedPasses = 0
 
     private var period: StatsPeriod {
         get { selection.period }
@@ -44,6 +47,8 @@ struct StatsView: View {
 
     private let pastWeekLimit = 52
     private let pastMonthLimit = 12
+    /// Earlier months the Month strip offers, besides this one.
+    private let pastMonthTiles = 3
     private var calendar: Calendar { StatsPeriod.sundayCalendar }
 
     private var displayedWeekStart: Date {
@@ -76,6 +81,7 @@ struct StatsView: View {
             )
         case .month:
             model.health.monthStats(
+                containing: selectedMonthStart,
                 detection: model.settings.detection,
                 weightKilograms: model.settings.weightKilograms
             )
@@ -101,7 +107,7 @@ struct StatsView: View {
                     case .week:
                         monthWeekPager
                     case .month:
-                        EmptyView()
+                        monthPager
                     }
 
                     Group {
@@ -128,9 +134,9 @@ struct StatsView: View {
                             monthWeekList
                         } else {
                             content(
-                                caption: Date.now.formatted(.dateTime.month(.wide).year()),
-                                totalsTitle: "This month",
-                                days: daysThisMonth
+                                caption: selectedMonthStart.formatted(.dateTime.month(.wide).year()),
+                                totalsTitle: monthOffset == 0 ? "This month" : "Month",
+                                days: daysInSelectedMonth
                             )
                         }
                     }
@@ -175,6 +181,8 @@ struct StatsView: View {
                     detection: model.settings.detection,
                     weightKilograms: model.settings.weightKilograms
                 )
+                guard !Task.isCancelled else { return }
+                preparedPasses += 1
             }
             .overlay {
                 if model.health.isLoadingStats && model.health.dailyMetrics.isEmpty {
@@ -195,7 +203,9 @@ struct StatsView: View {
         case .week:
             base = [HealthKitService.weekRange(selectedWeekStart)]
         case .month:
-            base = focus == .summary ? HealthKitService.monthRanges() : [HealthKitService.monthRange()]
+            base = focus == .summary
+                ? HealthKitService.monthRanges(containing: selectedMonthStart)
+                : [HealthKitService.monthRange(containing: selectedMonthStart)]
         }
         // Running, Jogging and Walk list each day in Week and Month; Summary
         // does in Week.
@@ -231,12 +241,13 @@ struct StatsView: View {
         switch period {
         case .daily: [selectedDay]
         case .week: StatsPeriod.daysInWeek(containing: selectedWeekStart).filter { !StatsPeriod.isFutureDay($0) }
-        case .month: daysThisMonth
+        case .month: daysInSelectedMonth
         }
     }
 
     private var isReady: Bool {
-        model.health.isPrepared(
+        _ = preparedPasses
+        return model.health.isPrepared(
             neededRanges,
             detection: model.settings.detection,
             weightKilograms: model.settings.weightKilograms
@@ -247,6 +258,7 @@ struct StatsView: View {
         let period: StatsPeriod
         let day: Date
         let week: Date
+        let month: Int
         let detection: ActivityDetectionSettings
         let weight: Double
         let version: Int
@@ -257,6 +269,7 @@ struct StatsView: View {
             period: period,
             day: selectedDay,
             week: selectedWeekStart,
+            month: monthOffset,
             detection: model.settings.detection,
             weight: model.settings.weightKilograms,
             version: model.health.preparedVersion
@@ -339,9 +352,10 @@ struct StatsView: View {
         }
     }
 
-    private var daysThisMonth: [Date] {
+    /// Days of the month shown in Month, up to today.
+    private var daysInSelectedMonth: [Date] {
         let cal = Calendar.current
-        guard let month = cal.dateInterval(of: .month, for: .now) else { return [] }
+        guard let month = cal.dateInterval(of: .month, for: selectedMonthStart) else { return [] }
         var days: [Date] = []
         var day = month.start
         while day < month.end, !StatsPeriod.isFutureDay(day) {
@@ -360,11 +374,12 @@ struct StatsView: View {
     private var monthWeekList: some View {
         let totals = breakdown.totals
         let weeks = model.health.weekSummaries(
+            inMonthOf: selectedMonthStart,
             detection: model.settings.detection,
             weightKilograms: model.settings.weightKilograms
         ).sorted { $0.start > $1.start }
 
-        let caption = Date.now.formatted(.dateTime.month(.wide).year())
+        let caption = selectedMonthStart.formatted(.dateTime.month(.wide).year())
         return VStack(alignment: .leading, spacing: 16) {
             CaptionShareRow(
                 caption: caption,
@@ -418,9 +433,9 @@ struct StatsView: View {
         }
     }
 
-    /// From a Month tile: show that week in the Week tab.
+    /// From a Month tile: show that week in the Week tab (the week strip
+    /// stays on the same month).
     private func open(week start: Date) {
-        monthOffset = 0
         selectedWeekStart = start
         period = .week
         ensureCoverage(of: start)
@@ -433,7 +448,6 @@ struct StatsView: View {
     /// then slide out as the next day or week slides in.
     private var periodSwipe: HorizontalPanGesture {
         HorizontalPanGesture { translation in
-            guard period != .month else { return }
             // Resist when there's nothing further that way (today, or the
             // oldest day or week shown).
             let canMove = target(for: translation < 0 ? 1 : -1) != nil
@@ -441,7 +455,7 @@ struct StatsView: View {
         } onEnded: { translation, velocity in
             let projected = translation + velocity * 0.2
             let delta = projected < 0 ? 1 : -1
-            guard period != .month, abs(projected) > 80, let apply = target(for: delta) else {
+            guard abs(projected) > 80, let apply = target(for: delta) else {
                 withAnimation(.snappy) { dragOffset = 0 }
                 return
             }
@@ -461,7 +475,7 @@ struct StatsView: View {
         switch period {
         case .daily: "day-\(selectedDay.timeIntervalSinceReferenceDate)"
         case .week: "week-\(selectedWeekStart.timeIntervalSinceReferenceDate)"
-        case .month: "month"
+        case .month: "month-\(monthOffset)"
         }
     }
 
@@ -503,7 +517,9 @@ struct StatsView: View {
                 if offset != monthOffset { monthOffset = offset }
             }
         case .month:
-            return nil
+            let offset = monthOffset + delta
+            guard offset >= -pastMonthTiles, offset <= 0 else { return nil }
+            return { selectMonth(offset) }
         }
     }
 
@@ -576,6 +592,40 @@ struct StatsView: View {
             : monthStart(for: monthOffset).formatted(.dateTime.month(.wide).year())
     }
 
+    private var selectedMonthStart: Date { monthStart(for: monthOffset) }
+
+    // MARK: - Month: this month and the few before it
+
+    private var monthPager: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(monthCaption)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+
+            MonthStrip(
+                tint: focus.color,
+                monthStarts: (-pastMonthTiles...0).map(monthStart(for:)),
+                selectedMonthStart: selectedMonthStart
+            ) { start in
+                if let offset = (-pastMonthTiles...0).first(where: { monthStart(for: $0) == start }) {
+                    selectMonth(offset)
+                }
+            }
+            .frame(height: 64)
+        }
+        .onAppear {
+            // Week can reach further back than the Month strip.
+            if monthOffset < -pastMonthTiles { selectMonth(0) }
+        }
+    }
+
+    /// Shows that month in Month, and keeps Week on the same month.
+    private func selectMonth(_ offset: Int) {
+        monthOffset = offset
+        alignSelectedWeekToMonth()
+        ensureCoverage(of: monthStart(for: offset))
+    }
+
     private var monthWeekPager: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(monthCaption)
@@ -586,7 +636,12 @@ struct StatsView: View {
                 ForEach(-pastMonthLimit...0, id: \.self) { offset in
                     MonthWeekStrip(
                         tint: focus.color,
-                        weekStarts: StatsPeriod.weekStarts(inMonthOf: monthStart(for: offset)),
+                        // Every week of the month, so this month's tiles keep
+                        // their size; weeks still to come are greyed out.
+                        weekStarts: StatsPeriod.weekStarts(
+                            inMonthOf: monthStart(for: offset),
+                            includingFuture: true
+                        ),
                         selectedWeekStart: Bindable(selection).selectedWeekStart
                     )
                     .tag(offset)
@@ -627,6 +682,44 @@ struct StatsView: View {
     }
 }
 
+private struct MonthStrip: View {
+    let tint: Color
+    let monthStarts: [Date]
+    let selectedMonthStart: Date
+    let select: (Date) -> Void
+
+    var body: some View {
+        HStack(spacing: 8) {
+            ForEach(monthStarts, id: \.self) { start in
+                let isSelected = start == selectedMonthStart
+                Button {
+                    select(start)
+                } label: {
+                    VStack(spacing: 4) {
+                        Text(start.formatted(.dateTime.year()))
+                            .font(.caption.weight(.semibold))
+                            .lineLimit(1)
+                        Text(start.formatted(.dateTime.month(.abbreviated)))
+                            .font(.subheadline.weight(.bold))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 10)
+                    .foregroundStyle(isSelected ? Color.white : Color.primary)
+                    .background(
+                        isSelected ? tint : Color.primary.opacity(0.06),
+                        in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    )
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(start.formatted(.dateTime.month(.wide).year()))
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
+            }
+        }
+    }
+}
+
 private struct MonthWeekStrip: View {
     let tint: Color
     let weekStarts: [Date]
@@ -638,7 +731,8 @@ private struct MonthWeekStrip: View {
         HStack(spacing: 8) {
             ForEach(Array(weekStarts.enumerated()), id: \.element) { index, start in
                 let end = calendar.date(byAdding: .day, value: 6, to: start) ?? start
-                let isSelected = start == selectedWeekStart
+                let isFuture = StatsPeriod.isFutureDay(start)
+                let isSelected = !isFuture && start == selectedWeekStart
                 Button {
                     selectedWeekStart = start
                 } label: {
@@ -652,16 +746,24 @@ private struct MonthWeekStrip: View {
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
-                    .foregroundStyle(isSelected ? Color.white : Color.primary)
+                    .foregroundStyle(
+                        isFuture
+                            ? Color.primary.opacity(0.28)
+                            : isSelected ? Color.white : Color.primary
+                    )
                     .background(
-                        isSelected ? tint : Color.primary.opacity(0.06),
+                        isSelected
+                            ? tint
+                            : Color.primary.opacity(isFuture ? 0 : 0.06),
                         in: RoundedRectangle(cornerRadius: 14, style: .continuous)
                     )
                 }
                 .buttonStyle(.plain)
+                .disabled(isFuture)
                 .accessibilityLabel(
                     "Week of \(start.formatted(.dateTime.month(.wide).day()))"
                 )
+                .accessibilityHidden(isFuture)
             }
         }
     }

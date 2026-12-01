@@ -139,10 +139,8 @@ struct RunCheckWidgetView: View {
     private var modes: [WidgetDisplayMode] { entry.modes }
 
     private var deepLink: URL {
-        if modes.count == 1 {
-            return RunCheckURL.widgetURL(tabRaw: modes[0].tabRaw)
-        }
-        return RunCheckURL.widgetURL(tabRaw: "summary")
+        let tabRaw = modes.count == 1 ? modes[0].tabRaw : "summary"
+        return RunCheckURL.widgetURL(tabRaw: tabRaw, periodRaw: entry.period.rawValue)
     }
 
     var body: some View {

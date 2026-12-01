@@ -29,6 +29,36 @@ final class WidgetSnapshotTests: XCTestCase {
         )
     }
 
+    func testWidgetURLCarriesPeriod() {
+        let url = RunCheckURL.widgetURL(tabRaw: "stepper", periodRaw: "weekly")
+        XCTAssertEqual(url.absoluteString, "runcheck://tab/stepper?period=weekly")
+        XCTAssertEqual(RunCheckURL.parseTabRaw(url), "stepper")
+        XCTAssertEqual(RunCheckURL.parsePeriodRaw(url), "weekly")
+        XCTAssertNil(RunCheckURL.parsePeriodRaw(URL(string: "runcheck://tab/stepper")!))
+    }
+
+    func testWidgetPeriodMapsToStatsPeriod() {
+        XCTAssertEqual(StatsPeriod(widgetPeriodRaw: "daily"), .daily)
+        XCTAssertEqual(StatsPeriod(widgetPeriodRaw: "weekly"), .week)
+        XCTAssertEqual(StatsPeriod(widgetPeriodRaw: "monthly"), .month)
+        XCTAssertNil(StatsPeriod(widgetPeriodRaw: nil))
+        XCTAssertNil(StatsPeriod(widgetPeriodRaw: "yearly"))
+    }
+
+    @MainActor
+    func testOpenURLSelectsCurrentPeriod() {
+        let model = AppModel()
+        model.selection.period = .daily
+        model.selection.weekOffset = -2
+        model.handleOpenURL(URL(string: "runcheck://tab/summary?period=monthly")!)
+        XCTAssertEqual(model.selection.period, .month)
+        XCTAssertEqual(model.selection.weekOffset, 0)
+        XCTAssertEqual(model.pendingOpenTabRaw, "summary")
+
+        model.handleOpenURL(URL(string: "runcheck://tab/summary")!)
+        XCTAssertEqual(model.selection.period, .month, "old links keep the current period")
+    }
+
     func testModesForSelectedTabsPreserveOrder() {
         let snapshot = sampleSnapshot
         let selected = snapshot.modes(selectedTabRaws: ["energy", "stepper"])
