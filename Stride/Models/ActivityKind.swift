@@ -10,17 +10,17 @@ enum ActivityKind: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .walk: "Walk"
-        case .jog: "Jogging"
-        case .run: "Running"
+        case .walk: String(localized: "Walk")
+        case .jog: String(localized: "Jogging")
+        case .run: String(localized: "Running")
         }
     }
 
     var subtitle: String {
         switch self {
-        case .walk: "Easy outdoor pace"
-        case .jog: "Steady light run"
-        case .run: "Push for speed"
+        case .walk: String(localized: "Easy outdoor pace")
+        case .jog: String(localized: "Steady light run")
+        case .run: String(localized: "Push for speed")
         }
     }
 

@@ -1,0 +1,90 @@
+# App Store metadata: RunCheck — Arabic (Saudi)
+
+Arabic listing for App Store Connect (app ID 6838771772), added for issue #14. Add **Arabic** as a localization on the app in App Store Connect and paste these fields. Copy is written for Saudi users: everyday Saudi wording, kept clear for any Arabic reader. Review notes stay in English (`review-notes.md`).
+
+Lengths were checked: App Store Connect limits are counted in characters, except keywords, which are limited to 100 bytes (each Arabic letter is 2 bytes in UTF-8). Run the check at the bottom after any edit.
+
+## App Information (Arabic)
+
+| Field | Value | Length |
+|---|---|---|
+| Name | RunCheck: عداد الخطوات والمشي | 29 / 30 |
+| Subtitle | مشيك وهرولتك وجريك من الصحة | 27 / 30 |
+
+## What's New — 1.4.0
+
+صار RunCheck يتكلم عربي! التطبيق كله بالعربي، والشاشات تمشي من اليمين لليسار، والأرقام حسب إعدادات جوالك.
+
+• أهداف أسهل للبداية: ٤٬٠٠٠ خطوة باليوم، ومعها أهداف مشي وطاقة تناسبها
+• أهداف الجري والهرولة تبدأ من آخر ٣٠ يوم لما تحطها
+• «اقترح أهداف أعلى»: إذا حققت هدفك أغلب الأيام، نقترح عليك هدف أعلى بحوالي ١٠٪
+• إعدادات السرعة صارت في إعداداتي ← إعدادات متقدمة
+• «دوّر على تحديثات» يعلمك إذا عندك آخر إصدار
+• تقدر تغيّر اللغة من إعداداتي ← اللغة
+
+## Promotional text (≤ 170)
+
+خطواتك ومشيك وجريك من تطبيق الصحة، بأرقام واضحة وأهداف تناسبك. اختر تبويباتك، احتفل بأهدافك، وشوف يومك مقارنة بالعادة. كل شي يبقى في جوالك.
+
+## Description
+
+تطبيق RunCheck يحوّل الخطوات والتمارين اللي في تطبيق الصحة إلى إحصائيات واضحة للمشي والهرولة والجري. بدون حساب وبدون إعلانات، وبياناتك تبقى في جوالك. ويشتغل بدون إنترنت.
+
+الملخص باليوم والأسبوع والشهر
+• مجاميع يومية وأسبوعية وشهرية مع حلقات تقيس تقدّمك على أهدافك
+• مربعات للمشي والهرولة والجري: الوقت والإيقاع والطاقة والخطوات والجلسات
+• قائمة جلسات فيها السرعة والإيقاع والخطوات بالدقيقة ورسم للسرعة
+
+تبويبات تختارها بنفسك
+• تبويبات للجري والهرولة والمشي والخطوات والطاقة، شغّل اللي يهمك
+• تختارها أول مرة وتغيّرها متى ما بغيت من إعداداتي ← التبويبات
+• رسم «لين هاللحظة» يقارن يومك بيومك المعتاد، وأسبوعك بأسبوعك المعتاد
+• اسحب يمين أو يسار وتنتقل بين الأيام والأسابيع
+
+أهداف تناسبك
+• تبدأ من ٤٬٠٠٠ خطوة باليوم، ومعها أهداف مشي وطاقة محسوبة منها
+• أهداف يومية وأسبوعية وشهرية لكل تبويب
+• أهداف الجري والهرولة تبدأ من آخر ٣٠ يوم لما تحطها
+• إذا حققت هدفك أغلب الأيام، RunCheck يقترح عليك هدف أعلى (تقدر تطفي الخاصية)
+
+أدوات الشاشة الرئيسية
+• أدوات صغيرة ومتوسطة وكبيرة تعرض تقدّمك اليومي والأسبوعي والشهري
+• اضغط على الأداة ويفتح لك التطبيق على نفس الفترة
+
+بالعربي ومن اليمين لليسار
+• التطبيق كله بالعربي، والأرقام والوحدات حسب إعدادات جوالك
+• كيلومتر أو ميل، وسرعة الهرولة والجري تحددها أنت
+
+يشتغل مع اللي عندك
+تطبيق RunCheck يستخدم الخطوات اللي يحسبها جوالك، وتمارين ساعة Apple، والمشي والجري اللي تحفظها التطبيقات الثانية في تطبيق الصحة.
+
+خصوصيتك أولاً
+تطبيق RunCheck يقرأ من تطبيق الصحة بس وما يكتب فيه أبد. بياناتك الصحية ما تطلع من جوالك، وما تنحفظ في iCloud، وما تُستخدم للإعلانات. مرة باليوم تقريباً يسأل App Store عن رقم آخر إصدار (رقم التطبيق والدولة بس) عشان يعرض عليك التحديث.
+
+تطبيق RunCheck يعرض إحصائيات نشاط بس. مو جهاز طبي وما يقدّم نصائح طبية.
+
+## Keywords (≤ 100 bytes)
+
+Researched for Saudi searches rather than translated: "عداد خطوات" and "بيدوميتر" are the common ways people look for a pedometer; "مشي" and "جري" are high-volume and less crowded than in English. Words already in the name and subtitle (خطوات، المشي، هرولة، جري) are not repeated, because the App Store already indexes those.
+
+بيدوميتر,لياقة,سعرات,مسافة,رياضة,صحة,تمارين,سرعة,هدف
+
+## Screenshots
+
+Arabic screenshots matter here because the UI text is in the image. Take them on a device or simulator in Arabic (Settings → General → Language & Region → iPhone Language: العربية, Region: Saudi Arabia), same order as the English set. Until then, App Store Connect falls back to the English screenshots.
+
+## Length check
+
+```bash
+python3 - <<'EOF'
+fields = {
+    "Name": ("RunCheck: عداد الخطوات والمشي", 30),
+    "Subtitle": ("مشيك وهرولتك وجريك من الصحة", 30),
+    "Promotional text": ("خطواتك ومشيك وجريك من تطبيق الصحة، بأرقام واضحة وأهداف تناسبك. اختر تبويباتك، احتفل بأهدافك، وشوف يومك مقارنة بالعادة. كل شي يبقى في جوالك.", 170),
+}
+for name, (text, limit) in fields.items():
+    print(f"{name}: {len(text)} / {limit}")
+keywords = "بيدوميتر,لياقة,سعرات,مسافة,رياضة,صحة,تمارين,سرعة,هدف"
+print(f"Keywords: {len(keywords.encode())} / 100 bytes")
+EOF
+```

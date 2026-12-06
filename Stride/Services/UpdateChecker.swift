@@ -16,6 +16,16 @@ final class UpdateChecker {
     /// True when a newer version is out and the user hasn't skipped it.
     var showsPrompt = false
 
+    /// Result of the last check the person started from Settings.
+    enum Status: Equatable {
+        case idle
+        case checking
+        case upToDate
+        case failed
+    }
+
+    private(set) var status: Status = .idle
+
     let currentVersion: String
 
     private let defaults: UserDefaults
@@ -40,16 +50,22 @@ final class UpdateChecker {
             return
         }
 
-        guard let release = await fetchRelease() else { return }
+        if force { status = .checking }
+        guard let release = await fetchRelease() else {
+            if force { status = .failed }
+            return
+        }
         defaults.set(Date(), forKey: Key.lastCheck)
 
         guard Self.isVersion(release.version, newerThan: currentVersion),
               Self.canInstall(minimumOS: release.minimumOsVersion) else {
             availableVersion = nil
+            if force { status = .upToDate }
             return
         }
 
         availableVersion = release.version
+        status = .idle
         if force || defaults.string(forKey: Key.skippedVersion) != release.version {
             showsPrompt = true
         }

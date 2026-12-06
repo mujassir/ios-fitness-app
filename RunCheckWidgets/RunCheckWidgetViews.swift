@@ -82,7 +82,7 @@ struct MediumWidgetView: View {
                 Text(period.title)
                     .font(.caption2)
                     .foregroundStyle(.tertiary)
-                Text(mode.goalMet ? "Goal reached" : mode.shortValue)
+                Text(mode.goalMet ? String(localized: "Goal reached") : mode.shortValue)
                     .font(.title2.bold().monospacedDigit())
                     .foregroundStyle(mode.goalMet ? WidgetPalette.color(mode.colorName) : .primary)
                     .minimumScaleFactor(0.7)
@@ -147,7 +147,7 @@ struct LargeWidgetView: View {
                     .minimumScaleFactor(0.8)
                 Spacer()
                 if modes.contains(where: \.goalMet) {
-                    GoalBadge(label: "Goal")
+                    GoalBadge(label: String(localized: "Goal"))
                 }
                 Text(updatedAt, style: .time)
                     .font(.caption2)
@@ -203,7 +203,7 @@ struct LargeWidgetView: View {
                     Label(mode.title, systemImage: mode.symbol)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(WidgetPalette.color(mode.colorName))
-                    Text(mode.goalMet ? "Goal reached" : mode.shortValue)
+                    Text(mode.goalMet ? String(localized: "Goal reached") : mode.shortValue)
                         .font(.largeTitle.bold().monospacedDigit())
                         .minimumScaleFactor(0.6)
                         .lineLimit(1)
@@ -268,8 +268,8 @@ struct CompareSparkline: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 10) {
-                legendDot(color, "Now")
-                legendDot(Color.secondary.opacity(0.7), "Avg")
+                legendDot(color, String(localized: "Now"))
+                legendDot(Color.secondary.opacity(0.7), String(localized: "Avg"))
                 Spacer(minLength: 0)
             }
             GeometryReader { geo in
@@ -381,7 +381,7 @@ struct CircularAccessoryView: View {
 
 struct RectangularAccessoryView: View {
     let mode: WidgetDisplayMode
-    var periodTitle: String = "Today"
+    var periodTitle: String = String(localized: "Today")
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -398,7 +398,7 @@ struct RectangularAccessoryView: View {
                 .font(.caption2)
                 .foregroundStyle(.secondary)
             ProgressView(value: min(max(mode.progress, 0), 1))
-            Text(mode.goalMet ? "Goal reached" : mode.shortValue)
+            Text(mode.goalMet ? String(localized: "Goal reached") : mode.shortValue)
                 .font(.caption2.monospacedDigit())
                 .foregroundStyle(.secondary)
         }
@@ -420,7 +420,7 @@ struct InlineAccessoryView: View {
 // MARK: - Pieces
 
 struct GoalBadge: View {
-    var label: String = "Goal"
+    var label: String = String(localized: "Goal")
 
     var body: some View {
         Text(label)

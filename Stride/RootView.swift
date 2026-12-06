@@ -221,9 +221,9 @@ enum AppTab: Hashable, Identifiable {
 
     var title: String {
         switch self {
-        case .summary: "Summary"
+        case .summary: String(localized: "Summary")
         case .activity(let tab): tab.title
-        case .you: "You"
+        case .you: String(localized: "You")
         }
     }
 

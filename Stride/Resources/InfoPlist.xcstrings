@@ -1,0 +1,60 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "App name on the Home Screen",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RunCheck"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RunCheck"
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription": {
+      "comment": "Why RunCheck reads Apple Health",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيق RunCheck يقرأ خطواتك ومسافة المشي والجري والسرعة والطاقة والتمارين من تطبيق الصحة عشان يعرض لك إحصائيات المشي والهرولة والجري باليوم والأسبوع والشهر."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RunCheck reads your steps, walking and running distance, speed, energy, and workouts from Apple Health to show your daily, weekly, and monthly walk, jog, and run stats."
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "comment": "Shown if write access is ever requested",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيق RunCheck يقرأ من تطبيق الصحة بس عشان يعرض إحصائياتك، وما يحفظ أو يغيّر أي بيانات صحية."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RunCheck only reads Apple Health to show your stats. It does not save or change any Health data."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

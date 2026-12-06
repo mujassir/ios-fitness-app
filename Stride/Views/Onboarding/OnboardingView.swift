@@ -26,18 +26,18 @@ struct OnboardingView: View {
             VStack(alignment: .leading, spacing: 18) {
                 OnboardingRow(
                     symbol: "shoeprints.fill",
-                    title: "Daily steps",
-                    detail: "Read today’s steps and walking distance from Apple Health."
+                    title: String(localized: "Daily steps"),
+                    detail: String(localized: "Read today’s steps and walking distance from Apple Health.")
                 )
                 OnboardingRow(
                     symbol: "figure.run",
-                    title: "Walk, jog, and run sessions",
-                    detail: "Sorts your movement by speed and lists real sessions, not indoor wandering."
+                    title: String(localized: "Walk, jog, and run sessions"),
+                    detail: String(localized: "Sorts your movement by speed and lists real sessions, not indoor wandering.")
                 )
                 OnboardingRow(
                     symbol: "heart.fill",
-                    title: "Private by design",
-                    detail: "RunCheck only reads Apple Health. Nothing leaves your iPhone."
+                    title: String(localized: "Private by design"),
+                    detail: String(localized: "RunCheck only reads Apple Health. Nothing leaves your iPhone.")
                 )
             }
             .padding(24)

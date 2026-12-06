@@ -65,7 +65,7 @@ final class HealthKitService {
 
     func requestAuthorization() async {
         guard isAvailable else {
-            lastError = "Apple Health is not available on this device."
+            lastError = String(localized: "Apple Health is not available on this device.")
             isAuthorized = false
             return
         }
@@ -79,7 +79,7 @@ final class HealthKitService {
             if isAuthorized {
                 lastError = nil
             } else {
-                lastError = "Turn on Steps, Distance, Walking Speed, Running Speed, Energy, and Workouts in Health, then tap Allow."
+                lastError = String(localized: "Turn on Steps, Distance, Walking Speed, Running Speed, Energy, and Workouts in Health, then tap Allow.")
                 openHealthApp()
             }
         } catch {
@@ -528,7 +528,7 @@ final class HealthKitService {
     private func readableHealthError(_ error: Error) -> String {
         let text = error.localizedDescription
         if text.localizedCaseInsensitiveContains("entitlement") {
-            return "This install is missing the HealthKit capability. In Xcode choose Signing & Capabilities → + Capability → HealthKit, then run again."
+            return String(localized: "This install is missing the HealthKit capability. In Xcode choose Signing & Capabilities → + Capability → HealthKit, then run again.")
         }
         return text
     }
@@ -751,6 +751,6 @@ enum HealthKitServiceError: LocalizedError {
     case saveFailed
 
     var errorDescription: String? {
-        "Could not save this workout to Apple Health."
+        String(localized: "Could not save this workout to Apple Health.")
     }
 }

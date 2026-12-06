@@ -20,9 +20,9 @@ enum StatsPeriod: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .daily: "Daily"
-        case .week: "Week"
-        case .month: "Month"
+        case .daily: String(localized: "Daily")
+        case .week: String(localized: "Week")
+        case .month: String(localized: "Month")
         }
     }
 
