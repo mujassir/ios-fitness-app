@@ -2,7 +2,9 @@
 
 Checked on 6 December 2026 (Asia/Riyadh) against the App Review Guidelines, the App Store Connect record and the code on `develop`. App ID 6838771772. English copy: `metadata.md`. Arabic listing: `metadata-ar.md`. Notes: `review-notes.md`. GitHub: issue #27 / task MA-40.
 
-**Verdict: prepared for submission — ASC UI steps remain for Mujassir.** Live store version is **1.3.0** (released ~2 December 2026), so nothing is Waiting for Review / In Review. Creating version **1.4.0**, attaching build **1**, pasting English + Arabic metadata, and **Submit for Review** can proceed once the build finishes processing.
+**Submitted for review on 6 December 2026** (1.4.0, build 1): Waiting for Review. 1.3.0 (3) is live and nothing else was in review. Version 1.4.0 created with build 1; English What's New and the 1.4.0 review notes (3,048 characters) pasted; **Arabic (ar-SA)** added with name, subtitle, What's New, promotional text, description, keywords (96 / 100 bytes) and URLs from `metadata-ar.md`, plus 10 Arabic iPhone screenshots (`01-summary-daily` … `10-whats-new`, 1206 × 2622). Automatic release, all users at once, keep existing rating. Not done before submission: the TestFlight spot-check in English and Arabic, and the Saudi/Hijri date check.
+
+Note: `Views/Move/**` and `Views/Log/**` are excluded, but `Services/WorkoutSessionManager.swift` and `Services/LocationService.swift` are still compiled (CLLocationManager, no location purpose string). They are unreachable, as in the approved 1.3.0; exclude them too before any build that could reach them.
 
 ## Lessons from earlier reviews
 
