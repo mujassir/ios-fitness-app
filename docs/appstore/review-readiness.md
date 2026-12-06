@@ -18,7 +18,7 @@ Checked on 6 December 2026 (Asia/Riyadh) against the App Review Guidelines, the 
 | Area | Guideline | Status |
 |---|---|---|
 | Code on `develop` / `main` | — | **Done (agent).** Remaining 1.4.0 sources, string catalogs, docs committed and pushed; `develop` merged to `main`. |
-| Build | — | **Uploaded / uploading (agent).** `MARKETING_VERSION` 1.4.0, `CURRENT_PROJECT_VERSION` 1. Archive `build/RunCheck-1.4.0-1.xcarchive`. Confirm processing in ASC TestFlight. |
+| Build | — | **On App Store Connect.** Re-upload of 1.4.0 (1) rejected as duplicate (`bundle version must be higher than … ‘1’`), so build **1** is already present. Confirm it finished processing in TestFlight before attaching. Project stays at MARKETING_VERSION 1.4.0 / CURRENT_PROJECT_VERSION 1. |
 | Version in App Store Connect | — | **To do (you).** Create **1.4.0**, attach build **1**. 1.3.0 is live — queue is clear. |
 | English What's New | 2.3 | **Ready to paste** from `metadata.md` → Version 1.4.0. |
 | Arabic localization | 2.3 | **Ready to paste** from `metadata-ar.md` (name, subtitle, What's New, promo, description, keywords). Add **Arabic** localization in ASC. |
@@ -34,7 +34,7 @@ Checked on 6 December 2026 (Asia/Riyadh) against the App Review Guidelines, the 
 | App Privacy, Content Rights, age | 5.1 | OK / carry over. Published Data Not Collected; no third-party content; 4+. |
 | Sign-in required | 2.1 | OK. Off. |
 | Unit tests | — | **52 passed** (6 December 2026). |
-| TestFlight EN/AR spot-check | 2.1 | **Partial (agent) / confirm (you).** Device install possible from local/TestFlight; full Arabic + Hijri calendar check needs your iPhone language/region. |
+| TestFlight EN/AR spot-check | 2.1 | **Partial (agent) / confirm (you).** Debug build installed on Apple iPhone XVII; launch blocked (device locked). Full EN/AR TestFlight pass + Language / Goals / widgets still on you. |
 | Hijri / Saudi region dates | 2.1 | **Code note.** Stats week/month ranges use Gregorian Sunday-start (`StatsPeriod.sundayCalendar`) so Health ranges stay stable; display formatting follows locale. Spot-check on device with Region = Saudi Arabia / Hijri calendar. |
 | Screen recording | 2.1 | Not attached; notes say available on request. |
 | Submit for Review | — | **Ready once ASC version + build + paste are done.** Do not submit if any other version enters Waiting/In Review first. |
