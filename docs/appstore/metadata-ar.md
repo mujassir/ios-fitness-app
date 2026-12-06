@@ -71,7 +71,24 @@ Researched for Saudi searches rather than translated: "عداد خطوات" and 
 
 ## Screenshots
 
-Arabic screenshots matter here because the UI text is in the image. Take them on a device or simulator in Arabic (Settings → General → Language & Region → iPhone Language: العربية, Region: Saudi Arabia), same order as the English set. Until then, App Store Connect falls back to the English screenshots.
+Arabic screenshots matter here because the UI text is in the image. Device captures (1206 × 2622) are ready at:
+
+`/Users/mujassir/Downloads/runCheck_sc_asc/`
+
+Suggested App Store order (Arabic localization → iPhone 6.1"/6.3" slot):
+
+1. `01-summary-daily.png` — Summary Daily with rings
+2. `02-summary-week.png` — Summary Week picker
+3. `03-summary-month.png` — Summary Month
+4. `04-running-week-goal.png` — Running week goal ring
+5. `05-running-comparison.png` — Comparison chart
+6. `06-running-sessions.png` — Sessions list
+7. `07-summary-by-day.png` — By each day
+8. `08-summary-week-full.png` — Week with more activity
+9. `09-settings-language.png` — You → Language (العربية)
+10. `10-whats-new.png` — What's New 1.4.0 sheet
+
+Raw captures: `/Users/mujassir/Downloads/runCheck_sc/`. Dates show Gregorian month names in Arabic (e.g. ديسمبر); week/month ranges look correct.
 
 ## Length check
 
