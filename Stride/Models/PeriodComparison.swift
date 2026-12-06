@@ -18,9 +18,9 @@ enum ComparisonVerdict: Equatable {
 
     var message: String {
         switch self {
-        case .below: "You are doing less than usual."
-        case .near: "You are doing fine."
-        case .above: "Congrats, you are doing better than usual."
+        case .below: String(localized: "You are doing less than usual.")
+        case .near: String(localized: "You are doing fine.")
+        case .above: String(localized: "Congrats, you are doing better than usual.")
         }
     }
 
@@ -61,8 +61,8 @@ struct PeriodComparison: Equatable {
 
         var averageCaption: String {
             switch self {
-            case .day: "Average is the 7 days before."
-            case .week: "Average is the 4 weeks before."
+            case .day: String(localized: "Average is the 7 days before.")
+            case .week: String(localized: "Average is the 4 weeks before.")
             }
         }
     }

@@ -12,28 +12,50 @@ enum WhatsNew {
 
     /// Features to show per version. A version with no entry shows nothing.
     static let releases: [String: [Feature]] = [
+        "1.4.0": [
+            Feature(
+                symbol: "globe",
+                title: String(localized: "RunCheck in Arabic"),
+                detail: String(localized: "The whole app now reads in Arabic, right to left, with numbers in your iPhone\u{2019}s format. To switch, go to You \u{2192} Language.")
+            ),
+            Feature(
+                symbol: "target",
+                title: String(localized: "Easier goals to start"),
+                detail: String(localized: "New goals start at 4,000 steps a day, with walk and energy goals to match. Running and jogging goals start from your last 30 days when you set them.")
+            ),
+            Feature(
+                symbol: "arrow.up.forward.circle",
+                title: String(localized: "Suggest higher goals"),
+                detail: String(localized: "Turn it on in You \u{2192} Goals. Once you meet a daily goal on most days, RunCheck offers one about 10% higher.")
+            ),
+            Feature(
+                symbol: "gearshape",
+                title: String(localized: "Simpler settings"),
+                detail: String(localized: "Pace settings moved to You \u{2192} Advanced, and Check for Updates now tells you when you\u{2019}re up to date.")
+            )
+        ],
         "1.3.0": [
             Feature(
                 symbol: "apps.iphone",
-                title: "Smarter widgets",
-                detail: "Pick Daily, Weekly or Monthly and the modes to show. Tap a widget to open RunCheck on that period."
+                title: String(localized: "Smarter widgets"),
+                detail: String(localized: "Pick Daily, Weekly or Monthly and the modes to show. Tap a widget to open RunCheck on that period.")
             ),
             Feature(
                 symbol: "circle.circle",
-                title: "Rings at a glance",
-                detail: "Small and medium widgets show a ring for each mode, with today\u{2019}s, this week\u{2019}s or this month\u{2019}s progress."
+                title: String(localized: "Rings at a glance"),
+                detail: String(localized: "Small and medium widgets show a ring for each mode, with today\u{2019}s, this week\u{2019}s or this month\u{2019}s progress.")
             ),
             Feature(
                 symbol: "calendar",
-                title: "Look back by month",
-                detail: "Month shows buttons for this month and the three before it, and the rings list just your totals."
+                title: String(localized: "Look back by month"),
+                detail: String(localized: "Month shows buttons for this month and the three before it, and the rings list just your totals.")
             )
         ]
     ]
 
     /// Shown under the features, so people know where the new things live.
     static let footnote: [String: String] = [
-        "1.3.0": "To add one, touch and hold the Home Screen, tap Edit, then Add Widget, and choose RunCheck."
+        String(localized: "1.3.0"): String(localized: "To add one, touch and hold the Home Screen, tap Edit, then Add Widget, and choose RunCheck.")
     ]
 
     static let lastSeenKey = "whatsNew.lastSeenVersion"

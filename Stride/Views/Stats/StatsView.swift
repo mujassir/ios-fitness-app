@@ -2,6 +2,7 @@ import SwiftUI
 
 struct StatsView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.layoutDirection) private var layoutDirection
     var focus: StatsFocus = .summary
 
     // Period and date live in AppModel so every tab shows the same Daily /
@@ -110,6 +111,11 @@ struct StatsView: View {
                         monthPager
                     }
 
+                    if focus == .summary, period == .daily, isReady,
+                       Calendar.current.isDateInToday(selectedDay) {
+                        InsightCards()
+                    }
+
                     Group {
                     if !isReady {
                         PeriodLoadingCard(period: period)
@@ -118,14 +124,14 @@ struct StatsView: View {
                     case .daily:
                         content(
                             caption: selectedDay.formatted(.dateTime.weekday(.wide).month(.wide).day()),
-                            totalsTitle: "Activity",
+                            totalsTitle: String(localized: "Activity"),
                             days: [selectedDay]
                         )
                     case .week:
                         content(
                             caption: selectedWeekCaption,
                             totalsTitle: selectedWeekStart == StatsPeriod.startOfWeek(containing: .now)
-                                ? "This week" : "Week",
+                                ? String(localized: "This week") : String(localized: "Week"),
                             days: StatsPeriod.daysInWeek(containing: selectedWeekStart)
                                 .filter { !StatsPeriod.isFutureDay($0) }
                         )
@@ -135,7 +141,7 @@ struct StatsView: View {
                         } else {
                             content(
                                 caption: selectedMonthStart.formatted(.dateTime.month(.wide).year()),
-                                totalsTitle: monthOffset == 0 ? "This month" : "Month",
+                                totalsTitle: monthOffset == 0 ? String(localized: "This month") : String(localized: "Month"),
                                 days: daysInSelectedMonth
                             )
                         }
@@ -397,25 +403,25 @@ struct StatsView: View {
 
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                 MetricTile(
-                    title: "Distance",
+                    title: String(localized: "Distance"),
                     value: Formatters.distanceValue(totals.distanceMeters, metric: model.settings.usesMetric),
                     unit: Formatters.distanceUnit(totals.distanceMeters, metric: model.settings.usesMetric),
                     symbol: "point.bottomleft.forward.to.point.topright.scurvepath"
                 )
                 MetricTile(
-                    title: "Steps",
+                    title: String(localized: "Steps"),
                     value: Formatters.steps(totals.steps),
-                    unit: "steps",
+                    unit: String(localized: "steps"),
                     symbol: "shoeprints.fill"
                 )
                 MetricTile(
-                    title: "Energy",
+                    title: String(localized: "Energy"),
                     value: Formatters.calories(totals.calories),
-                    unit: "kcal",
+                    unit: Formatters.energyUnit,
                     symbol: "flame.fill"
                 )
                 MetricTile(
-                    title: "Time",
+                    title: String(localized: "Time"),
                     value: Formatters.duration(totals.duration),
                     unit: "",
                     symbol: "clock.fill"
@@ -447,14 +453,18 @@ struct StatsView: View {
     /// previous day in Daily, or week in Week. The stats follow the finger,
     /// then slide out as the next day or week slides in.
     private var periodSwipe: HorizontalPanGesture {
-        HorizontalPanGesture { translation in
+        // The finger's movement comes in screen points. In right-to-left
+        // languages the strips run the other way, so later days are to the
+        // left and a swipe to the right moves forward.
+        let forwardSign: CGFloat = layoutDirection == .rightToLeft ? 1 : -1
+        return HorizontalPanGesture { translation in
             // Resist when there's nothing further that way (today, or the
             // oldest day or week shown).
-            let canMove = target(for: translation < 0 ? 1 : -1) != nil
+            let canMove = target(for: translation * forwardSign > 0 ? 1 : -1) != nil
             dragOffset = translation * (canMove ? 0.6 : 0.15)
         } onEnded: { translation, velocity in
             let projected = translation + velocity * 0.2
-            let delta = projected < 0 ? 1 : -1
+            let delta = projected * forwardSign > 0 ? 1 : -1
             guard abs(projected) > 80, let apply = target(for: delta) else {
                 withAnimation(.snappy) { dragOffset = 0 }
                 return
@@ -526,9 +536,9 @@ struct StatsView: View {
     // MARK: - Daily: day strip, swipe for weeks
 
     private var weekRangeCaption: String {
-        guard let first = weekdayDates.first, let last = weekdayDates.last else { return "This week" }
+        guard let first = weekdayDates.first, let last = weekdayDates.last else { return String(localized: "This week") }
         if weekOffset == 0 {
-            return "This week"
+            return String(localized: "This week")
         }
         let format = Date.FormatStyle().month(.abbreviated).day()
         return "\(first.formatted(format)) – \(last.formatted(format))"
@@ -588,7 +598,7 @@ struct StatsView: View {
 
     private var monthCaption: String {
         monthOffset == 0
-            ? "This month"
+            ? String(localized: "This month")
             : monthStart(for: monthOffset).formatted(.dateTime.month(.wide).year())
     }
 
@@ -828,20 +838,20 @@ private struct MonthWeekTile: View {
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.tertiary)
             }
 
             HStack {
-                labeledValue("Steps", Formatters.steps(summary.steps))
+                labeledValue(String(localized: "Steps"), Formatters.steps(summary.steps))
                 Spacer()
                 labeledValue(
-                    "Distance",
+                    String(localized: "Distance"),
                     Formatters.distance(summary.distanceMeters, metric: metric)
                 )
                 Spacer()
-                labeledValue("Time", Formatters.duration(summary.duration))
+                labeledValue(String(localized: "Time"), Formatters.duration(summary.duration))
             }
 
             if summary.sessionCount > 0 {
@@ -864,9 +874,9 @@ private struct MonthWeekTile: View {
     }
 
     private var subtitle: String {
-        let sessions = summary.sessionCount == 1 ? "1 session" : "\(summary.sessionCount) sessions"
+        let sessions = String(localized: "\(summary.sessionCount) sessions")
         if summary.isCurrent {
-            return summary.sessionCount > 0 ? "This week · \(sessions)" : "This week"
+            return summary.sessionCount > 0 ? String(localized: "This week · \(sessions)") : String(localized: "This week")
         }
         return sessions
     }
@@ -874,7 +884,7 @@ private struct MonthWeekTile: View {
     private var kindLabel: String {
         ActivityKind.allCases.compactMap { kind in
             guard let count = summary.kindCounts[kind], count > 0 else { return nil }
-            return "\(count) \(kind.title.lowercased())"
+            return String(localized: "\(count) \(kind.title.lowercased())")
         }
         .joined(separator: " · ")
     }
@@ -922,22 +932,22 @@ struct HealthAccessBanner: View {
     var body: some View {
         if !model.health.isAvailable {
             PermissionBanner(
-                title: "Apple Health unavailable",
-                detail: "Walk, jog, and run stats are read from Health on this iPhone."
+                title: String(localized: "Apple Health unavailable"),
+                detail: String(localized: "Walk, jog, and run stats are read from Health on this iPhone.")
             )
         } else if model.health.accessLikelyMissing {
             PermissionBanner(
-                title: "No Health data",
-                detail: "RunCheck can't read any steps or workouts. In Health, tap your profile, then Apps → RunCheck, and turn on all categories.",
-                actionTitle: "Open Health"
+                title: String(localized: "No Health data"),
+                detail: String(localized: "RunCheck can't read any steps or workouts. In Health, tap your profile, then Apps → RunCheck, and turn on all categories."),
+                actionTitle: String(localized: "Open Health")
             ) {
                 model.health.openHealthApp()
             }
         } else if isEmpty && model.health.todaySteps == 0 && !model.health.isAuthorized {
             PermissionBanner(
-                title: "Connect Apple Health",
+                title: String(localized: "Connect Apple Health"),
                 detail: model.health.lastError
-                    ?? "Allow Steps, Distance, Energy, and Workouts so Stats can fill in.",
+                    ?? String(localized: "Allow Steps, Distance, Energy, and Workouts so Stats can fill in."),
                 isWorking: model.health.isRequesting
             ) {
                 Task {
@@ -956,7 +966,7 @@ private struct StatsBreakdownStack: View {
     let showHero: Bool
     let isMonth: Bool
     var goalPeriod: GoalPeriod = .daily
-    var totalsTitle: String = "Activity"
+    var totalsTitle: String = String(localized: "Activity")
     /// Days of the week so far, for the Week view's By each day list.
     var days: [Date] = []
     var isCurrentPeriod: Bool = true
@@ -1046,7 +1056,7 @@ private struct StatsBreakdownStack: View {
         let walkMin = String(format: "%.0f", model.settings.walkMinSessionMinutes)
         let jogMin = String(format: "%.0f", model.settings.jogMinSessionMinutes)
         let runMin = String(format: "%.0f", model.settings.runMinSessionMinutes)
-        return "Walk is under \(walk) km/h, jog is \(walk)–\(run) km/h, run is over \(run) km/h. Sessions list steady walks over \(walkMin) min — not indoor wandering — plus jogs over \(jogMin) min and runs over \(runMin) min. Casual movement still counts in the tiles when there is data."
+        return String(localized: "Walk is under \(walk) km/h, jog is \(walk)–\(run) km/h, run is over \(run) km/h. Sessions list steady walks over \(walkMin) min — not indoor wandering — plus jogs over \(jogMin) min and runs over \(runMin) min. Casual movement still counts in the tiles when there is data.")
     }
 
     private var dayHero: some View {
@@ -1056,15 +1066,15 @@ private struct StatsBreakdownStack: View {
 
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                 MetricTile(
-                    title: "Distance",
+                    title: String(localized: "Distance"),
                     value: Formatters.distanceValue(breakdown.day.distanceMeters, metric: model.settings.usesMetric),
                     unit: Formatters.distanceUnit(breakdown.day.distanceMeters, metric: model.settings.usesMetric),
                     symbol: "point.bottomleft.forward.to.point.topright.scurvepath"
                 )
                 MetricTile(
-                    title: "Energy",
+                    title: String(localized: "Energy"),
                     value: Formatters.calories(breakdown.day.calories),
-                    unit: "kcal",
+                    unit: Formatters.energyUnit,
                     symbol: "flame.fill"
                 )
             }
@@ -1079,28 +1089,28 @@ private struct StatsBreakdownStack: View {
 
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                 MetricTile(
-                    title: "Steps",
+                    title: String(localized: "Steps"),
                     value: Formatters.steps(totals.steps),
-                    unit: "steps",
+                    unit: String(localized: "steps"),
                     symbol: "shoeprints.fill"
                 )
                 MetricTile(
-                    title: "Time",
+                    title: String(localized: "Time"),
                     value: Formatters.duration(totals.duration),
                     unit: "",
                     symbol: "clock.fill"
                 )
                 if isMonth {
                     MetricTile(
-                        title: "Distance",
+                        title: String(localized: "Distance"),
                         value: Formatters.distanceValue(totals.distanceMeters, metric: model.settings.usesMetric),
                         unit: Formatters.distanceUnit(totals.distanceMeters, metric: model.settings.usesMetric),
                         symbol: "point.bottomleft.forward.to.point.topright.scurvepath"
                     )
                     MetricTile(
-                        title: "Energy",
+                        title: String(localized: "Energy"),
                         value: Formatters.calories(totals.calories),
-                        unit: "kcal",
+                        unit: Formatters.energyUnit,
                         symbol: "flame.fill"
                     )
                 }
@@ -1138,17 +1148,17 @@ private struct KindStatsCard: View {
                 Spacer()
                 Text(Formatters.distance(stats.distanceMeters, metric: metric))
                     .font(.title3.weight(.bold).monospacedDigit())
-                Image(systemName: "chevron.right")
+                Image(systemName: "chevron.forward")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.tertiary)
             }
 
             HStack {
-                labeledValue("Time", Formatters.duration(stats.duration))
+                labeledValue(String(localized: "Time"), Formatters.duration(stats.duration))
                 Spacer()
-                labeledValue("Speed", Formatters.speed(averageSpeedKmh, metric: metric))
+                labeledValue(String(localized: "Speed"), Formatters.speed(averageSpeedKmh, metric: metric))
                 Spacer()
-                labeledValue("Energy", "\(Formatters.calories(stats.calories)) kcal")
+                labeledValue(String(localized: "Energy"), String(localized: "\(Formatters.calories(stats.calories)) kcal"))
             }
             .font(.subheadline.monospacedDigit())
         }
@@ -1204,7 +1214,7 @@ struct HealthSessionRow: View {
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
             }
-            Image(systemName: "chevron.right")
+            Image(systemName: "chevron.forward")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.tertiary)
         }
@@ -1238,9 +1248,9 @@ private struct PeriodLoadingCard: View {
 
     private var message: String {
         switch period {
-        case .daily: "Loading this day…"
-        case .week: "Loading this week…"
-        case .month: "Loading this month…"
+        case .daily: String(localized: "Loading this day…")
+        case .week: String(localized: "Loading this week…")
+        case .month: String(localized: "Loading this month…")
         }
     }
 }
@@ -1277,7 +1287,7 @@ private struct KindSessionsView: View {
         }
         .clearsTabBar()
         .background(Color(.systemGroupedBackground))
-        .navigationTitle(sessions.count == 1 ? "1 \(kind.title.lowercased()) session" : "\(sessions.count) \(kind.title.lowercased()) sessions")
+        .navigationTitle(String(localized: "\(kind.title) sessions: \(sessions.count)"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
     }

@@ -11,7 +11,7 @@ struct SettingsView: View {
             Form {
                 Section {
                 } header: {
-                    ScreenTitle("You")
+                    ScreenTitle(String(localized: "You"))
                         .textCase(nil)
                         .padding(.leading, -20)
                 }
@@ -59,10 +59,12 @@ struct SettingsView: View {
                     ForEach(goalTabs) { tab in
                         goalRow(tab)
                     }
+
+                    Toggle("Suggest Higher Goals", isOn: Bindable(model.settings).suggestsGoalIncreases)
                 } header: {
                     Text("Goals")
                 } footer: {
-                    Text("Goals are shown for the tabs turned on above. Daily goals fill the rings in Daily view, weekly goals in Week view, and monthly goals in Month view.")
+                    Text("Goals are shown for the tabs turned on above. Daily goals fill the rings in Daily view, weekly goals in Week view, and monthly goals in Month view. With Suggest Higher Goals on, Summary offers a goal about 10% higher once you\u{2019}ve met a daily goal on \(GoalSuggestions.raiseDaysNeeded) of the last \(GoalSuggestions.raiseWindow) days. Running and jogging goals start from your last 30 days.")
                 }
 
                 Section("Appearance") {
@@ -73,6 +75,21 @@ struct SettingsView: View {
                     )
                     .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
                     .accessibilityLabel("Appearance")
+                }
+
+                Section {
+                    Button {
+                        if let url = URL(string: UIApplication.openSettingsURLString) {
+                            UIApplication.shared.open(url)
+                        }
+                    } label: {
+                        LabeledContent("Language", value: currentLanguageName)
+                    }
+                    .foregroundStyle(.primary)
+                } header: {
+                    Text("Language")
+                } footer: {
+                    Text("Opens RunCheck in iPhone Settings. Tap Language there to pick English or Arabic.")
                 }
 
                 Section("Units") {
@@ -93,63 +110,12 @@ struct SettingsView: View {
                     }
                 }
 
-                Section("Pace") {
-                    Stepper(value: Bindable(model.settings).jogMinSpeedKmh, in: 2...10, step: 0.5) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Jog starts at")
-                            Text(speedLabel(model.settings.jogMinSpeedKmh))
-                                .foregroundStyle(.secondary)
-                        }
+                Section {
+                    NavigationLink("Advanced") {
+                        AdvancedSettingsView()
                     }
-                    Stepper(value: Bindable(model.settings).runMinSpeedKmh, in: 5...16, step: 0.5) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Run starts at")
-                            Text(speedLabel(model.settings.runMinSpeedKmh))
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                    Text("Walk is under \(speedLabel(model.settings.jogMinSpeedKmh)). Jog is \(speedLabel(model.settings.jogMinSpeedKmh))–\(speedLabel(model.settings.runMinSpeedKmh)). Run is faster than \(speedLabel(model.settings.runMinSpeedKmh)).")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-
-                Section("Sessions") {
-                    DisclosureGroup {
-                        Stepper(value: Bindable(model.settings).walkMinSessionMinutes, in: 1...60, step: 1) {
-                            LabeledContent("Min duration", value: "\(Int(model.settings.walkMinSessionMinutes)) min")
-                        }
-                        Stepper(value: Bindable(model.settings).walkMergeGapSeconds, in: 30...300, step: 15) {
-                            LabeledContent("Join within", value: gapLabel(model.settings.walkMergeGapSeconds))
-                        }
-                    } label: {
-                        sessionKindLabel(.walk, summary: "\(Int(model.settings.walkMinSessionMinutes)) min")
-                    }
-
-                    DisclosureGroup {
-                        Stepper(value: Bindable(model.settings).jogMinSessionMinutes, in: 1...30, step: 1) {
-                            LabeledContent("Min duration", value: "\(Int(model.settings.jogMinSessionMinutes)) min")
-                        }
-                        Stepper(value: Bindable(model.settings).jogMergeGapSeconds, in: 5...120, step: 5) {
-                            LabeledContent("Join within", value: gapLabel(model.settings.jogMergeGapSeconds))
-                        }
-                    } label: {
-                        sessionKindLabel(.jog, summary: "\(Int(model.settings.jogMinSessionMinutes)) min")
-                    }
-
-                    DisclosureGroup {
-                        Stepper(value: Bindable(model.settings).runMinSessionMinutes, in: 1...30, step: 1) {
-                            LabeledContent("Min duration", value: "\(Int(model.settings.runMinSessionMinutes)) min")
-                        }
-                        Stepper(value: Bindable(model.settings).runMergeGapSeconds, in: 5...60, step: 5) {
-                            LabeledContent("Join within", value: gapLabel(model.settings.runMergeGapSeconds))
-                        }
-                    } label: {
-                        sessionKindLabel(.run, summary: "\(Int(model.settings.runMinSessionMinutes)) min")
-                    }
-
-                    Text("Walk sessions are steady walks, not indoor wandering. Shorter or casual movement stays in the Walk tile only. Brief stops, walks, or jogs inside the join window are merged into the same session. Jogging or running under 500 m is counted as Walk.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                } footer: {
+                    Text("How fast you move before RunCheck counts it as a jog or a run.")
                 }
 
                 Section("Apple Health") {
@@ -195,9 +161,27 @@ struct SettingsView: View {
                     if let version = model.updates.availableVersion {
                         Button("Update to \(version)") { model.updates.openAppStore() }
                     } else {
-                        Button("Check for Updates") {
+                        Button {
                             Task { await model.updates.check(force: true) }
+                        } label: {
+                            HStack {
+                                Text(model.updates.status == .checking ? "Checking\u{2026}" : "Check for Updates")
+                                Spacer()
+                                switch model.updates.status {
+                                case .checking:
+                                    ProgressView()
+                                case .upToDate:
+                                    Text("Up to date")
+                                        .foregroundStyle(.secondary)
+                                case .failed:
+                                    Text("Couldn\u{2019}t check")
+                                        .foregroundStyle(.secondary)
+                                case .idle:
+                                    EmptyView()
+                                }
+                            }
                         }
+                        .disabled(model.updates.status == .checking)
                     }
                     Link("Privacy Policy", destination: URL(string: "https://mujassir.com/runcheck/privacy")!)
                     Link("Support", destination: URL(string: "https://mujassir.com/runcheck/support")!)
@@ -241,16 +225,31 @@ struct SettingsView: View {
     private func goalRow(_ tab: ActivityTab) -> some View {
         switch tab.focus {
         case .kind(let kind):
-            Stepper(
-                value: distanceGoalBinding(kind),
-                in: goalPeriod.distanceRangeKm,
-                step: goalPeriod.distanceIncrementKm
-            ) {
-                goalLabel(
-                    goalTitle(kind),
-                    goalDistance(model.settings.distanceGoalKm(for: kind, goalPeriod)),
-                    color: kind.color
-                )
+            if let goal = model.settings.distanceGoalKm(for: kind, goalPeriod) {
+                Stepper(
+                    value: distanceGoalBinding(kind),
+                    in: goalPeriod.distanceRangeKm,
+                    step: goalPeriod.distanceIncrementKm
+                ) {
+                    goalLabel(goalTitle(kind), goalDistance(goal), color: kind.color)
+                }
+                .swipeActions {
+                    if kind != .walk {
+                        Button("Remove", role: .destructive) {
+                            model.settings.setDistanceGoalKm(nil, for: kind, goalPeriod)
+                        }
+                    }
+                }
+            } else {
+                HStack {
+                    goalLabel(goalTitle(kind), String(localized: "No goal"), color: .secondary)
+                    Spacer()
+                    Button("Set Goal") {
+                        model.settings.setDistanceGoalKm(startingGoalKm(kind), for: kind, goalPeriod)
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(kind.color)
+                }
             }
         case .energy:
             Stepper(
@@ -259,8 +258,8 @@ struct SettingsView: View {
                 step: goalPeriod.energyIncrement
             ) {
                 goalLabel(
-                    "Energy",
-                    "\(Formatters.steps(model.settings.energyGoal(goalPeriod))) kcal",
+                    String(localized: "Energy"),
+                    String(localized: "\(Formatters.steps(model.settings.energyGoal(goalPeriod))) kcal"),
                     color: SummaryRings.energyColor
                 )
             }
@@ -270,7 +269,7 @@ struct SettingsView: View {
                 in: goalPeriod.stepRange,
                 step: goalPeriod.stepIncrement
             ) {
-                goalLabel("Steps", Formatters.steps(model.settings.stepGoal(goalPeriod)), color: SummaryRings.stepsColor)
+                goalLabel(String(localized: "Steps"), Formatters.steps(model.settings.stepGoal(goalPeriod)), color: SummaryRings.stepsColor)
             }
         }
     }
@@ -291,16 +290,35 @@ struct SettingsView: View {
 
     private func distanceGoalBinding(_ kind: ActivityKind) -> Binding<Double> {
         Binding(
-            get: { model.settings.distanceGoalKm(for: kind, goalPeriod) },
+            get: { model.settings.distanceGoalKm(for: kind, goalPeriod) ?? GoalDefaults.suggestedDistanceKm(goalPeriod) },
             set: { model.settings.setDistanceGoalKm($0, for: kind, goalPeriod) }
         )
     }
 
+    /// A new running or jogging goal starts from the last 30 days of that
+    /// kind, or from the walk-sized default when there's no history.
+    private func startingGoalKm(_ kind: ActivityKind) -> Double {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: .now)
+        let days = (1...GoalSuggestions.historyDays).compactMap {
+            calendar.date(byAdding: .day, value: -$0, to: today)
+        }
+        let meters = days.map { day in
+            model.health.stats(
+                on: day,
+                detection: model.settings.detection,
+                weightKilograms: model.settings.weightKilograms
+            ).byKind[kind]?.distanceMeters ?? 0
+        }
+        return GoalSuggestions.startingDistanceKm(dailyMeters: meters, period: goalPeriod)
+            ?? GoalDefaults.suggestedDistanceKm(goalPeriod)
+    }
+
     private func goalTitle(_ kind: ActivityKind) -> String {
         switch kind {
-        case .run: "Running"
-        case .jog: "Jogging"
-        case .walk: "Walk"
+        case .run: String(localized: "Running")
+        case .jog: String(localized: "Jogging")
+        case .walk: String(localized: "Walk")
         }
     }
 
@@ -308,39 +326,58 @@ struct SettingsView: View {
         Formatters.distance(km * 1000, metric: model.settings.usesMetric)
     }
 
+    /// The language RunCheck is showing, in that language (e.g. "العربية").
+    private var currentLanguageName: String {
+        let code = Bundle.main.preferredLocalizations.first ?? "en"
+        let locale = Locale(identifier: code)
+        return locale.localizedString(forLanguageCode: code)?.localizedCapitalized ?? code
+    }
+
     private var healthButtonTitle: String {
-        if model.health.isRequesting { return "Waiting for Health…" }
-        return model.health.isAuthorized ? "Manage access in Health" : "Allow Health access"
-    }
-
-    private func sessionKindLabel(_ kind: ActivityKind, summary: String) -> some View {
-        HStack {
-            Image(systemName: kind.symbol)
-                .foregroundStyle(kind.color)
-                .frame(width: 22)
-            Text(kind.title)
-            Spacer()
-            Text(summary)
-                .foregroundStyle(.secondary)
-        }
-    }
-
-    private func speedLabel(_ kmh: Double) -> String {
-        String(format: "%.1f km/h", kmh)
-    }
-
-    private func gapLabel(_ seconds: Double) -> String {
-        if seconds >= 60 {
-            return String(format: "%.0f min", seconds / 60)
-        }
-        return String(format: "%.0f sec", seconds)
+        if model.health.isRequesting { return String(localized: "Waiting for Health…") }
+        return model.health.isAuthorized ? String(localized: "Manage access in Health") : String(localized: "Allow Health access")
     }
 
     private var weightLabel: String {
         if model.settings.usesMetric {
-            return String(format: "%.0f kg", model.settings.weightKilograms)
+            return String(localized: "\(Int(model.settings.weightKilograms.rounded())) kg")
         }
         let pounds = model.settings.weightKilograms * 2.20462
-        return String(format: "%.0f lb", pounds)
+        return String(localized: "\(Int(pounds.rounded())) lb")
+    }
+}
+
+/// Settings most people never need: the speeds that separate walk, jog and run.
+struct AdvancedSettingsView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        Form {
+            Section("Pace") {
+                Stepper(value: Bindable(model.settings).jogMinSpeedKmh, in: 2...10, step: 0.5) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Jog starts at")
+                        Text(speedLabel(model.settings.jogMinSpeedKmh))
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                Stepper(value: Bindable(model.settings).runMinSpeedKmh, in: 5...16, step: 0.5) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Run starts at")
+                        Text(speedLabel(model.settings.runMinSpeedKmh))
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                Text("Walk is under \(speedLabel(model.settings.jogMinSpeedKmh)). Jog is \(speedLabel(model.settings.jogMinSpeedKmh))–\(speedLabel(model.settings.runMinSpeedKmh)). Run is faster than \(speedLabel(model.settings.runMinSpeedKmh)).")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .navigationTitle("Advanced")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func speedLabel(_ kmh: Double) -> String {
+        Formatters.speed(kmh, metric: true)
     }
 }

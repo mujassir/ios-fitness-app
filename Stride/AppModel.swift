@@ -223,7 +223,7 @@ final class AppModel {
 
     private static func periodStats(from ring: SummaryRings.Ring) -> WidgetPeriodStats {
         let progress = min(max(ring.progress, 0), 1.5)
-        let short = ring.detail.split(separator: " of ").first.map(String.init) ?? ring.detail
+        let short = ring.value
         return WidgetPeriodStats(
             valueText: ring.detail,
             shortValue: short,

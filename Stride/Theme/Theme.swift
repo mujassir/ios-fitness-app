@@ -10,57 +10,59 @@ enum Palette {
 }
 
 enum Formatters {
+    /// Numbers follow the person's locale: digits (Western or Arabic-Indic,
+    /// as set on the iPhone) and separators. Units come from the string
+    /// catalog so they can be translated.
+    private static func number(_ value: Double, fractionDigits: Int) -> String {
+        value.formatted(.number.precision(.fractionLength(fractionDigits)).grouping(.automatic))
+    }
+
     static func duration(_ interval: TimeInterval) -> String {
         let total = max(0, Int(interval))
-        let hours = total / 3600
-        let minutes = (total % 3600) / 60
-        let seconds = total % 60
-        if hours > 0 {
-            return String(format: "%d:%02d:%02d", hours, minutes, seconds)
+        let duration = Duration.seconds(total)
+        if total >= 3600 {
+            return duration.formatted(.time(pattern: .hourMinuteSecond))
         }
-        return String(format: "%d:%02d", minutes, seconds)
+        return duration.formatted(.time(pattern: .minuteSecond))
     }
 
     static func distanceValue(_ meters: Double, metric: Bool) -> String {
         if metric {
             if meters < 1000 {
-                return String(format: "%.0f", meters)
+                return number(meters, fractionDigits: 0)
             }
-            return String(format: "%.2f", meters / 1000)
+            return number(meters / 1000, fractionDigits: 2)
         }
         let miles = meters / 1609.344
         if miles < 0.1 {
-            return String(format: "%.0f", meters * 3.28084)
+            return number(meters * 3.28084, fractionDigits: 0)
         }
-        return String(format: "%.2f", miles)
+        return number(miles, fractionDigits: 2)
     }
 
     static func distanceUnit(_ meters: Double, metric: Bool) -> String {
         if metric {
-            return meters < 1000 ? "m" : "km"
+            return meters < 1000 ? String(localized: "m", comment: "Unit: metres") : String(localized: "km", comment: "Unit: kilometres")
         }
         let miles = meters / 1609.344
-        return miles < 0.1 ? "ft" : "mi"
+        return miles < 0.1 ? String(localized: "ft", comment: "Unit: feet") : String(localized: "mi", comment: "Unit: miles")
     }
 
     static func distance(_ meters: Double, metric: Bool) -> String {
-        "\(distanceValue(meters, metric: metric)) \(distanceUnit(meters, metric: metric))"
+        let value = distanceValue(meters, metric: metric)
+        let unit = distanceUnit(meters, metric: metric)
+        return String(localized: "\(value) \(unit)", comment: "A value and its unit, e.g. 3.20 km")
     }
 
     static func pace(secondsPerMeter: Double?, metric: Bool) -> String {
-        guard let secondsPerMeter, secondsPerMeter.isFinite, secondsPerMeter > 0 else {
-            return "—"
-        }
-        let seconds = metric ? secondsPerMeter * 1000 : secondsPerMeter * 1609.344
-        guard seconds.isFinite, seconds > 0, seconds < 3600 else { return "—" }
-        let minutes = Int(seconds) / 60
-        let remainder = Int(seconds.rounded()) % 60
-        let suffix = metric ? "/km" : "/mi"
-        return String(format: "%d:%02d %@", minutes, remainder, suffix)
+        let value = paceValue(secondsPerMeter: secondsPerMeter, metric: metric)
+        guard value != "—" else { return value }
+        let unit = paceUnit(metric: metric)
+        return String(localized: "\(value) \(unit)", comment: "A value and its unit, e.g. 3.20 km")
     }
 
     static func paceUnit(metric: Bool) -> String {
-        metric ? "/km" : "/mi"
+        metric ? String(localized: "/km", comment: "Pace unit: per kilometre") : String(localized: "/mi", comment: "Pace unit: per mile")
     }
 
     static func steps(_ count: Int) -> String {
@@ -68,45 +70,54 @@ enum Formatters {
     }
 
     static func calories(_ value: Double) -> String {
-        String(format: "%.0f", max(0, value))
+        number(max(0, value), fractionDigits: 0)
     }
+
+    static var energyUnit: String { String(localized: "kcal", comment: "Unit: kilocalories") }
 
     static func weekday(_ date: Date) -> String {
         date.formatted(.dateTime.weekday(.abbreviated))
     }
 
     static func speed(_ kmh: Double?, metric: Bool) -> String {
-        guard let kmh, kmh.isFinite, kmh > 0 else { return "—" }
-        if metric {
-            return String(format: "%.1f km/h", kmh)
-        }
-        return String(format: "%.1f mph", kmh * 0.621371)
+        let value = speedValue(kmh, metric: metric)
+        guard value != "—" else { return value }
+        let unit = speedUnit(metric: metric)
+        return String(localized: "\(value) \(unit)", comment: "A value and its unit, e.g. 3.20 km")
     }
 
     /// Speed number without its unit, for cards that show the unit once.
     static func speedValue(_ kmh: Double?, metric: Bool) -> String {
         guard let kmh, kmh.isFinite, kmh > 0 else { return "—" }
-        return String(format: "%.1f", metric ? kmh : kmh * 0.621371)
+        return number(metric ? kmh : kmh * 0.621371, fractionDigits: 1)
     }
 
     /// Pace (m:ss) without its unit.
     static func paceValue(secondsPerMeter: Double?, metric: Bool) -> String {
-        let full = pace(secondsPerMeter: secondsPerMeter, metric: metric)
-        return full.replacingOccurrences(of: " " + paceUnit(metric: metric), with: "")
+        guard let secondsPerMeter, secondsPerMeter.isFinite, secondsPerMeter > 0 else {
+            return "—"
+        }
+        let seconds = metric ? secondsPerMeter * 1000 : secondsPerMeter * 1609.344
+        guard seconds.isFinite, seconds > 0, seconds < 3600 else { return "—" }
+        return Duration.seconds(Int(seconds.rounded())).formatted(.time(pattern: .minuteSecond))
     }
 
     /// Steps per minute without its unit.
     static func tempoValue(_ stepsPerMinute: Double?) -> String {
         guard let stepsPerMinute, stepsPerMinute.isFinite, stepsPerMinute > 0 else { return "—" }
-        return String(format: "%.0f", stepsPerMinute)
+        return number(stepsPerMinute, fractionDigits: 0)
     }
 
     static func speedUnit(metric: Bool) -> String {
-        metric ? "km/h" : "mph"
+        metric ? String(localized: "km/h", comment: "Unit: kilometres per hour") : String(localized: "mph", comment: "Unit: miles per hour")
     }
 
+    static var tempoUnit: String { String(localized: "spm", comment: "Unit: steps per minute") }
+
     static func tempo(_ stepsPerMinute: Double?) -> String {
-        guard let stepsPerMinute, stepsPerMinute.isFinite, stepsPerMinute > 0 else { return "—" }
-        return String(format: "%.0f spm", stepsPerMinute)
+        let value = tempoValue(stepsPerMinute)
+        guard value != "—" else { return value }
+        let unit = tempoUnit
+        return String(localized: "\(value) \(unit)", comment: "A value and its unit, e.g. 3.20 km")
     }
 }

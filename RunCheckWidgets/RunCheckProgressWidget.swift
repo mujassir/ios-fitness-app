@@ -38,11 +38,9 @@ struct WidgetDisplayMode: Identifiable {
     /// True when this period’s count is above zero (for list ordering).
     var hasPositiveCount: Bool {
         if progress > 0 { return true }
-        let digits = shortValue
-            .replacingOccurrences(of: ",", with: "")
-            .trimmingCharacters(in: .whitespaces)
-        if let value = Double(digits.split(separator: " ").first.map(String.init) ?? digits) {
-            return value > 0
+        // Any non-zero digit, Western or Arabic-Indic, means a positive count.
+        if shortValue.contains(where: { ($0.wholeNumberValue ?? 0) > 0 }) {
+            return true
         }
         return false
     }
@@ -193,7 +191,7 @@ extension WidgetSnapshot {
         modes: [
             .placeholder(
                 tabRaw: "stepper",
-                title: "Steps",
+                title: String(localized: "Steps"),
                 symbol: "shoeprints.fill",
                 colorName: "steps",
                 daily: .init(valueText: "6,420 of 10,000", shortValue: "6,420", progress: 0.64, goalMet: false),
@@ -202,7 +200,7 @@ extension WidgetSnapshot {
             ),
             .placeholder(
                 tabRaw: "run",
-                title: "Running",
+                title: String(localized: "Running"),
                 symbol: "figure.run",
                 colorName: "run",
                 daily: .init(valueText: "2.1 of 3 km", shortValue: "2.1", progress: 0.7, goalMet: false),
@@ -211,7 +209,7 @@ extension WidgetSnapshot {
             ),
             .placeholder(
                 tabRaw: "energy",
-                title: "Energy",
+                title: String(localized: "Energy"),
                 symbol: "flame.fill",
                 colorName: "energy",
                 daily: .init(valueText: "320 of 400", shortValue: "320", progress: 0.8, goalMet: false),

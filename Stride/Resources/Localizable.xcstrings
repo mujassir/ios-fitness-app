@@ -1,0 +1,2361 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "": {
+      "shouldTranslate": false
+    },
+    "%@ %@": {
+      "comment": "A value and its unit, e.g. 3.20 km",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ %@: %@ %@. Average: %@ %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@: %3$@ %4$@. المعدل: %5$@ %6$@."
+          }
+        }
+      }
+    },
+    "%@ kcal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ سعرة"
+          }
+        }
+      }
+    },
+    "%@ of %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ من %2$@"
+          }
+        }
+      }
+    },
+    "%@ of %@ kcal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ من %2$@ سعرة"
+          }
+        }
+      }
+    },
+    "%@ sessions: %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جلسات %1$@: %2$lld"
+          }
+        }
+      }
+    },
+    "%@ steps": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ خطوة"
+          }
+        }
+      }
+    },
+    "%@ – %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ – %2$@"
+          }
+        }
+      }
+    },
+    "%@, %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@، %2$@"
+          }
+        }
+      }
+    },
+    "%@: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "%@: %@ kilocalories": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@ سعرة حرارية"
+          }
+        }
+      }
+    },
+    "%@: %@, %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@، %3$@"
+          }
+        }
+      }
+    },
+    "%@: %@, %lld percent": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@، %3$lld بالمية"
+          }
+        }
+      }
+    },
+    "%@: %lld steps": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$lld خطوة"
+          }
+        }
+      }
+    },
+    "%@–%@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@–%2$@"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld %2$@"
+          }
+        }
+      }
+    },
+    "%lld kg": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld كجم"
+          }
+        }
+      }
+    },
+    "%lld lb": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld رطل"
+          }
+        }
+      }
+    },
+    "%lld sessions": {
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld جلسات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld جلسة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "جلسة وحدة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld جلسة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "جلستين"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ما فيه جلسات"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld session"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sessions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld steps": {
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld خطوات"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld خطوة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "خطوة وحدة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld خطوة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "خطوتين"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld خطوة"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld step"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld steps"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld steps of %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld خطوة من %2$lld"
+          }
+        }
+      }
+    },
+    "/km": {
+      "comment": "Pace unit: per kilometre",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/كم"
+          }
+        }
+      }
+    },
+    "/mi": {
+      "comment": "Pace unit: per mile",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ميل"
+          }
+        }
+      }
+    },
+    "1.3.0": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1.3.0"
+          }
+        }
+      }
+    },
+    "About": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عن التطبيق"
+          }
+        }
+      }
+    },
+    "Access": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصلاحية"
+          }
+        }
+      }
+    },
+    "Active energy against your kcal goal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الطاقة النشطة مقابل هدف السعرات"
+          }
+        }
+      }
+    },
+    "Active time": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وقت النشاط"
+          }
+        }
+      }
+    },
+    "Activity": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النشاط"
+          }
+        }
+      }
+    },
+    "Advanced": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعدادات متقدمة"
+          }
+        }
+      }
+    },
+    "Allow Health access": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسمح بالوصول لتطبيق الصحة"
+          }
+        }
+      }
+    },
+    "Allow Steps, Distance, Energy, and Workouts so Stats can fill in.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسمح بالخطوات والمسافة والطاقة والتمارين عشان تتعبّى الإحصائيات."
+          }
+        }
+      }
+    },
+    "Allow access": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسمح بالوصول"
+          }
+        }
+      }
+    },
+    "App": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التطبيق"
+          }
+        }
+      }
+    },
+    "Appearance": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المظهر"
+          }
+        }
+      }
+    },
+    "Apple Health": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيق الصحة"
+          }
+        }
+      }
+    },
+    "Apple Health is not available on this device.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيق الصحة مو متوفر في هالجهاز."
+          }
+        }
+      }
+    },
+    "Apple Health unavailable": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيق الصحة مو متوفر"
+          }
+        }
+      }
+    },
+    "Available": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوفر"
+          }
+        }
+      }
+    },
+    "Average": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المعدل"
+          }
+        }
+      }
+    },
+    "Average is the 4 weeks before.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المعدل محسوب من الـ٤ أسابيع اللي قبل."
+          }
+        }
+      }
+    },
+    "Average is the 7 days before.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المعدل محسوب من الـ٧ أيام اللي قبل."
+          }
+        }
+      }
+    },
+    "Avg": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المعدل"
+          }
+        }
+      }
+    },
+    "Avg pace": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معدل الإيقاع"
+          }
+        }
+      }
+    },
+    "Avg speed": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معدل السرعة"
+          }
+        }
+      }
+    },
+    "Best day": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أفضل يوم"
+          }
+        }
+      }
+    },
+    "Best pace": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أفضل إيقاع"
+          }
+        }
+      }
+    },
+    "Body weight": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وزنك"
+          }
+        }
+      }
+    },
+    "By each day": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل يوم لحاله"
+          }
+        }
+      }
+    },
+    "Cadence": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخطوات بالدقيقة"
+          }
+        }
+      }
+    },
+    "Chart": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرسم البياني"
+          }
+        }
+      }
+    },
+    "Check for Updates": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دوّر على تحديثات"
+          }
+        }
+      }
+    },
+    "Checking…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جاري البحث…"
+          }
+        }
+      }
+    },
+    "Choose your tabs": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر تبويباتك"
+          }
+        }
+      }
+    },
+    "Congrats, you are doing better than usual.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مبروك! أداءك أحسن من العادة."
+          }
+        }
+      }
+    },
+    "Connect Apple Health": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اربط تطبيق الصحة"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كمّل"
+          }
+        }
+      }
+    },
+    "Could not save this workout to Apple Health.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما قدرنا نحفظ هالتمرين في تطبيق الصحة."
+          }
+        }
+      }
+    },
+    "Couldn’t check": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما قدرنا نتحقق"
+          }
+        }
+      }
+    },
+    "Current": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحالي"
+          }
+        }
+      }
+    },
+    "Daily": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يومي"
+          }
+        }
+      }
+    },
+    "Daily avg": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معدل اليوم"
+          }
+        }
+      }
+    },
+    "Daily steps": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطواتك اليومية"
+          }
+        }
+      }
+    },
+    "Daily, weekly and monthly step goals": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أهداف خطوات لكل فترة"
+          }
+        }
+      }
+    },
+    "Dark": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "داكن"
+          }
+        }
+      }
+    },
+    "Distance": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المسافة"
+          }
+        }
+      }
+    },
+    "Distance units": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وحدة المسافة"
+          }
+        }
+      }
+    },
+    "Distance, pace and run sessions": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المسافة والإيقاع وجلسات الجري"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم"
+          }
+        }
+      }
+    },
+    "Each km": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل كيلو"
+          }
+        }
+      }
+    },
+    "Each mile": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل ميل"
+          }
+        }
+      }
+    },
+    "Easier goals to start": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أهداف أسهل للبداية"
+          }
+        }
+      }
+    },
+    "Easy outdoor pace": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشي خفيف برا البيت"
+          }
+        }
+      }
+    },
+    "Easy-pace runs, tracked separately": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جري بإيقاع خفيف، ينحسب لحاله"
+          }
+        }
+      }
+    },
+    "Energy": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الطاقة"
+          }
+        }
+      }
+    },
+    "Goal period": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فترة الهدف"
+          }
+        }
+      }
+    },
+    "Goal reached!": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حققت الهدف!"
+          }
+        }
+      }
+    },
+    "Goals": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأهداف"
+          }
+        }
+      }
+    },
+    "Goals are shown for the tabs turned on above. Daily goals fill the rings in Daily view, weekly goals in Week view, and monthly goals in Month view. With Suggest Higher Goals on, Summary offers a goal about 10%% higher once you’ve met a daily goal on %lld of the last %lld days. Running and jogging goals start from your last 30 days.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطلع الأهداف للتبويبات اللي شغّلتها فوق. الأهداف اليومية تعبّي الحلقات في العرض اليومي، والأسبوعية في عرض الأسبوع، والشهرية في عرض الشهر. إذا شغّلت «اقترح أهداف أعلى»، الملخص يقترح عليك هدف أعلى بحوالي ١٠٪ إذا حققت هدفك اليومي في %1$lld من آخر %2$lld يوم. أهداف الجري والهرولة تبدأ من آخر ٣٠ يوم عندك."
+          }
+        }
+      }
+    },
+    "Graph": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرسم"
+          }
+        }
+      }
+    },
+    "How fast you move before RunCheck counts it as a jog or a run.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السرعة اللي بعدها يحسب RunCheck حركتك هرولة أو جري."
+          }
+        }
+      }
+    },
+    "Jog starts at": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الهرولة تبدأ من"
+          }
+        }
+      }
+    },
+    "Jogging": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الهرولة"
+          }
+        }
+      }
+    },
+    "KM": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كم"
+          }
+        }
+      }
+    },
+    "Kilometers": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كيلومتر"
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اللغة"
+          }
+        }
+      }
+    },
+    "Light": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فاتح"
+          }
+        }
+      }
+    },
+    "Loading this day…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جاري تحميل اليوم…"
+          }
+        }
+      }
+    },
+    "Loading this month…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جاري تحميل الشهر…"
+          }
+        }
+      }
+    },
+    "Loading this week…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جاري تحميل الأسبوع…"
+          }
+        }
+      }
+    },
+    "Longest": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأطول"
+          }
+        }
+      }
+    },
+    "Look back by month": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ارجع للشهور اللي فاتت"
+          }
+        }
+      }
+    },
+    "MI": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ميل"
+          }
+        }
+      }
+    },
+    "Manage access in Health": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحكم بالصلاحيات في تطبيق الصحة"
+          }
+        }
+      }
+    },
+    "Max": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأعلى"
+          }
+        }
+      }
+    },
+    "Miles": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ميل"
+          }
+        }
+      }
+    },
+    "Min": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأقل"
+          }
+        }
+      }
+    },
+    "Month": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشهر"
+          }
+        }
+      }
+    },
+    "Month shows buttons for this month and the three before it, and the rings list just your totals.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض الشهر فيه أزرار لهالشهر والثلاثة اللي قبله، والحلقات تعرض مجاميعك بس."
+          }
+        }
+      }
+    },
+    "Monthly": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شهري"
+          }
+        }
+      }
+    },
+    "New goals start at 4,000 steps a day, with walk and energy goals to match. Running and jogging goals start from your last 30 days when you set them.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأهداف الجديدة تبدأ من ٤٬٠٠٠ خطوة باليوم، ومعها أهداف مشي وطاقة تناسبها. وأهداف الجري والهرولة تبدأ من آخر ٣٠ يوم لما تحطها."
+          }
+        }
+      }
+    },
+    "No": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا"
+          }
+        }
+      }
+    },
+    "No %@ goal set": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما حطيت هدف لـ%@"
+          }
+        }
+      }
+    },
+    "No Health data": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما فيه بيانات صحية"
+          }
+        }
+      }
+    },
+    "No activity": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما فيه نشاط"
+          }
+        }
+      }
+    },
+    "No activity yet for this day.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما فيه نشاط لهاليوم للحين."
+          }
+        }
+      }
+    },
+    "No activity yet for this week.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما فيه نشاط لهالأسبوع للحين."
+          }
+        }
+      }
+    },
+    "No activity yet this month.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما فيه نشاط هالشهر للحين."
+          }
+        }
+      }
+    },
+    "No goal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدون هدف"
+          }
+        }
+      }
+    },
+    "No jogs in this period.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما فيه هرولة بهالفترة."
+          }
+        }
+      }
+    },
+    "No minute data": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما فيه بيانات بالدقيقة"
+          }
+        }
+      }
+    },
+    "No runs in this period.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما فيه جري بهالفترة."
+          }
+        }
+      }
+    },
+    "No steady walks in this period. Moving around at home or in the office isn't listed as a session.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما فيه مشي منتظم بهالفترة. الحركة داخل البيت أو المكتب ما تنحسب جلسة."
+          }
+        }
+      }
+    },
+    "Not Now": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مو الحين"
+          }
+        }
+      }
+    },
+    "Not set up": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مو مفعّلة"
+          }
+        }
+      }
+    },
+    "Now": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحين"
+          }
+        }
+      }
+    },
+    "Open Health": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح تطبيق الصحة"
+          }
+        }
+      }
+    },
+    "Opens RunCheck in iPhone Settings. Tap Language there to pick English or Arabic.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفتح لك إعدادات RunCheck في الجوال. اضغط على «اللغة» هناك واختر العربية أو الإنجليزية."
+          }
+        }
+      }
+    },
+    "Pace": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإيقاع"
+          }
+        }
+      }
+    },
+    "Pace settings moved to You → Advanced, and Check for Updates now tells you when you’re up to date.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعدادات السرعة صارت في إعداداتي ← إعدادات متقدمة، و«دوّر على تحديثات» يعلمك إذا عندك آخر إصدار."
+          }
+        }
+      }
+    },
+    "Period": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفترة"
+          }
+        }
+      }
+    },
+    "Pick Daily, Weekly or Monthly and the modes to show. Tap a widget to open RunCheck on that period.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر يومي أو أسبوعي أو شهري والأنشطة اللي تبيها. اضغط على الأداة ويفتح لك RunCheck على نفس الفترة."
+          }
+        }
+      }
+    },
+    "Pick the modes you care about. You can change these any time in You → Tabs.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر اللي يهمك. تقدر تغيّرها متى ما بغيت من إعداداتي ← التبويبات."
+          }
+        }
+      }
+    },
+    "Platform": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجهاز"
+          }
+        }
+      }
+    },
+    "Privacy Policy": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سياسة الخصوصية"
+          }
+        }
+      }
+    },
+    "Private by design": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خصوصيتك أولاً"
+          }
+        }
+      }
+    },
+    "Push for speed": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شد حيلك وزد السرعة"
+          }
+        }
+      }
+    },
+    "Raise Goal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ارفع الهدف"
+          }
+        }
+      }
+    },
+    "Read today’s steps and walking distance from Apple Health.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقرأ خطواتك ومسافة مشيك اليوم من تطبيق الصحة."
+          }
+        }
+      }
+    },
+    "Reading Health…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقرأ بيانات الصحة…"
+          }
+        }
+      }
+    },
+    "Ready for more?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جاهز للأكثر؟"
+          }
+        }
+      }
+    },
+    "Remove": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شيله"
+          }
+        }
+      }
+    },
+    "Reorder": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رتّب"
+          }
+        }
+      }
+    },
+    "Rings at a glance": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحلقات بنظرة وحدة"
+          }
+        }
+      }
+    },
+    "Run starts at": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجري يبدأ من"
+          }
+        }
+      }
+    },
+    "RunCheck": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RunCheck"
+          }
+        }
+      }
+    },
+    "RunCheck %@ is on the App Store. You have %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إصدار RunCheck %1$@ نزل في App Store، وعندك %2$@."
+          }
+        }
+      }
+    },
+    "RunCheck can't read any steps or workouts. In Health, tap your profile, then Apps → RunCheck, and turn on all categories.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيق RunCheck ما يقدر يقرأ أي خطوات أو تمارين. في تطبيق الصحة اضغط على صورتك، بعدين التطبيقات ← RunCheck، وشغّل كل الفئات."
+          }
+        }
+      }
+    },
+    "RunCheck in Arabic": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صار RunCheck بالعربي"
+          }
+        }
+      }
+    },
+    "RunCheck only reads Apple Health. Nothing leaves your iPhone.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيق RunCheck يقرأ من تطبيق الصحة بس، ولا شي يطلع من جوالك."
+          }
+        }
+      }
+    },
+    "Running": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجري"
+          }
+        }
+      }
+    },
+    "SPEED": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السرعة"
+          }
+        }
+      }
+    },
+    "Series": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السلسلة"
+          }
+        }
+      }
+    },
+    "Sessions": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجلسات"
+          }
+        }
+      }
+    },
+    "Set Goal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حط هدف"
+          }
+        }
+      }
+    },
+    "Set up": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفعّلة"
+          }
+        }
+      }
+    },
+    "Share": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شارك"
+          }
+        }
+      }
+    },
+    "Share %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شارك %@"
+          }
+        }
+      }
+    },
+    "Shows daily steps plus walk, jog, and run sessions from Apple Health.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعرض خطواتك اليومية وجلسات المشي والهرولة والجري من تطبيق الصحة."
+          }
+        }
+      }
+    },
+    "Simpler settings": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعدادات أبسط"
+          }
+        }
+      }
+    },
+    "Small and medium widgets show a ring for each mode, with today’s, this week’s or this month’s progress.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأدوات الصغيرة والمتوسطة تعرض حلقة لكل نشاط، بتقدّمك اليوم أو هالأسبوع أو هالشهر."
+          }
+        }
+      }
+    },
+    "Smarter widgets": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدوات أذكى"
+          }
+        }
+      }
+    },
+    "Sorts your movement by speed and lists real sessions, not indoor wandering.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نرتّب حركتك حسب السرعة ونعرض الجلسات الحقيقية، مو الحركة داخل البيت."
+          }
+        }
+      }
+    },
+    "Speed": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السرعة"
+          }
+        }
+      }
+    },
+    "Steady light run": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جري خفيف ومنتظم"
+          }
+        }
+      }
+    },
+    "Steady walks that count as sessions": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشي منتظم ينحسب جلسات"
+          }
+        }
+      }
+    },
+    "Steps": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخطوات"
+          }
+        }
+      }
+    },
+    "Suggest Higher Goals": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اقترح أهداف أعلى"
+          }
+        }
+      }
+    },
+    "Suggest higher goals": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اقتراح أهداف أعلى"
+          }
+        }
+      }
+    },
+    "Summary": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الملخص"
+          }
+        }
+      }
+    },
+    "Summary and You are always shown. Tap Reorder and drag to change the order of the tab bar, rings and goals. When the tabs don't all fit, swipe the tab bar to see the rest.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«الملخص» و«إعداداتي» دايم موجودين. اضغط «رتّب» واسحب عشان تغيّر ترتيب التبويبات والحلقات والأهداف. إذا التبويبات ما وسعت كلها، اسحب شريط التبويبات وتشوف الباقي."
+          }
+        }
+      }
+    },
+    "Support": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدعم"
+          }
+        }
+      }
+    },
+    "Swipe left or right to change month": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسحب يمين أو يسار عشان تغيّر الشهر"
+          }
+        }
+      }
+    },
+    "Swipe left or right to change week": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسحب يمين أو يسار عشان تغيّر الأسبوع"
+          }
+        }
+      }
+    },
+    "System": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسب الجوال"
+          }
+        }
+      }
+    },
+    "TIME": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوقت"
+          }
+        }
+      }
+    },
+    "Tabs": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التبويبات"
+          }
+        }
+      }
+    },
+    "Tempo": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخطوات بالدقيقة"
+          }
+        }
+      }
+    },
+    "The whole app now reads in Arabic, right to left, with numbers in your iPhone’s format. To switch, go to You → Language.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التطبيق كله صار بالعربي ومن اليمين لليسار، والأرقام حسب إعدادات جوالك. عشان تغيّر اللغة، روح إعداداتي ← اللغة."
+          }
+        }
+      }
+    },
+    "This install is missing the HealthKit capability. In Xcode choose Signing & Capabilities → + Capability → HealthKit, then run again.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هالنسخة ناقصها صلاحية HealthKit. في Xcode اختر Signing & Capabilities ← + Capability ← HealthKit وشغّلها مرة ثانية."
+          }
+        }
+      }
+    },
+    "This month": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هالشهر"
+          }
+        }
+      }
+    },
+    "This session doesn’t have a speed series from Health.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هالجلسة ما لها بيانات سرعة من تطبيق الصحة."
+          }
+        }
+      }
+    },
+    "This week": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هالأسبوع"
+          }
+        }
+      }
+    },
+    "This week · %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هالأسبوع · %@"
+          }
+        }
+      }
+    },
+    "Time": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوقت"
+          }
+        }
+      }
+    },
+    "To add one, touch and hold the Home Screen, tap Edit, then Add Widget, and choose RunCheck.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عشان تضيف وحدة، اضغط مطوّل على الشاشة الرئيسية، بعدين «تعديل» ثم «إضافة أداة»، واختر RunCheck."
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم"
+          }
+        }
+      }
+    },
+    "Top speed": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعلى سرعة"
+          }
+        }
+      }
+    },
+    "Total": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المجموع"
+          }
+        }
+      }
+    },
+    "Try Again": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جرّب مرة ثانية"
+          }
+        }
+      }
+    },
+    "Turn it on in You → Goals. Once you meet a daily goal on most days, RunCheck offers one about 10% higher.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شغّلها من إعداداتي ← الأهداف. إذا حققت هدفك اليومي أغلب الأيام، RunCheck يقترح عليك هدف أعلى بحوالي ١٠٪."
+          }
+        }
+      }
+    },
+    "Turn on Steps, Distance, Walking Speed, Running Speed, Energy, and Workouts in Health, then tap Allow.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شغّل الخطوات والمسافة وسرعة المشي وسرعة الجري والطاقة والتمارين في تطبيق الصحة، بعدين اضغط «سماح»."
+          }
+        }
+      }
+    },
+    "Units": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوحدات"
+          }
+        }
+      }
+    },
+    "Up to date": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عندك آخر إصدار"
+          }
+        }
+      }
+    },
+    "Update": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدّث"
+          }
+        }
+      }
+    },
+    "Update available": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فيه تحديث جديد"
+          }
+        }
+      }
+    },
+    "Update to %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدّث إلى %@"
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإصدار"
+          }
+        }
+      }
+    },
+    "Version %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإصدار %@"
+          }
+        }
+      }
+    },
+    "Waiting for Health…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ننتظر تطبيق الصحة…"
+          }
+        }
+      }
+    },
+    "Walk": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشي"
+          }
+        }
+      }
+    },
+    "Walk is under %@ km/h, jog is %@–%@ km/h, run is over %@ km/h. Sessions list steady walks over %@ min — not indoor wandering — plus jogs over %@ min and runs over %@ min. Casual movement still counts in the tiles when there is data.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشي أقل من %1$@ كم/س، والهرولة من %2$@ إلى %3$@ كم/س، والجري فوق %4$@ كم/س. الجلسات تشمل المشي المنتظم فوق %5$@ دقايق (مو الحركة داخل البيت)، والهرولة فوق %6$@ دقايق، والجري فوق %7$@ دقايق. الحركة العادية تنحسب في المربعات إذا فيه بيانات."
+          }
+        }
+      }
+    },
+    "Walk is under %@. Jog is %@–%@. Run is faster than %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشي أقل من %1$@. الهرولة من %2$@ إلى %3$@. الجري أسرع من %4$@."
+          }
+        }
+      }
+    },
+    "Walk, jog, and run sessions": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جلسات المشي والهرولة والجري"
+          }
+        }
+      }
+    },
+    "Walk, jog, and run stats are read from Health on this iPhone.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إحصائيات المشي والهرولة والجري نقرأها من تطبيق الصحة في هالجوال."
+          }
+        }
+      }
+    },
+    "Week": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأسبوع"
+          }
+        }
+      }
+    },
+    "Week %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأسبوع %lld"
+          }
+        }
+      }
+    },
+    "Week of %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسبوع %@"
+          }
+        }
+      }
+    },
+    "Weekly": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسبوعي"
+          }
+        }
+      }
+    },
+    "What’s New": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وش الجديد"
+          }
+        }
+      }
+    },
+    "What’s New in RunCheck": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وش الجديد في RunCheck"
+          }
+        }
+      }
+    },
+    "Yes": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيه"
+          }
+        }
+      }
+    },
+    "You": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعداداتي"
+          }
+        }
+      }
+    },
+    "You are doing fine.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ماشي حالك، كمّل."
+          }
+        }
+      }
+    },
+    "You are doing less than usual.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نشاطك أقل من العادة."
+          }
+        }
+      }
+    },
+    "You met your %@ goal on %lld of the last %lld days. Try %@ a day instead of %@?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حققت هدف %1$@ في %2$lld من آخر %3$lld يوم. وش رايك تخليه %4$@ باليوم بدل %5$@؟"
+          }
+        }
+      }
+    },
+    "Your walks, jogs, and runs — from Apple Health.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشيك وهرولتك وجريك — من تطبيق الصحة."
+          }
+        }
+      }
+    },
+    "ft": {
+      "comment": "Unit: feet",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قدم"
+          }
+        }
+      }
+    },
+    "kcal": {
+      "comment": "Unit: kilocalories",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سعرة"
+          }
+        }
+      }
+    },
+    "km": {
+      "comment": "Unit: kilometres",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كم"
+          }
+        }
+      }
+    },
+    "km/h": {
+      "comment": "Unit: kilometres per hour",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كم/س"
+          }
+        }
+      }
+    },
+    "m": {
+      "comment": "Unit: metres",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "م"
+          }
+        }
+      }
+    },
+    "mi": {
+      "comment": "Unit: miles",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ميل"
+          }
+        }
+      }
+    },
+    "min/km": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "د/كم"
+          }
+        }
+      }
+    },
+    "min/mi": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "د/ميل"
+          }
+        }
+      }
+    },
+    "mph": {
+      "comment": "Unit: miles per hour",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ميل/س"
+          }
+        }
+      }
+    },
+    "of %@ %@ goal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من هدف %2$@ %1$@"
+          }
+        }
+      }
+    },
+    "of %@ kcal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من %@ سعرة"
+          }
+        }
+      }
+    },
+    "of %@ steps": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من %@ خطوة"
+          }
+        }
+      }
+    },
+    "spm": {
+      "comment": "Unit: steps per minute",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطوة/د"
+          }
+        }
+      }
+    },
+    "steps": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطوة"
+          }
+        }
+      }
+    },
+    "… and %lld earlier": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "… و%lld قبلها"
+          }
+        }
+      }
+    },
+    "🎉": {
+      "shouldTranslate": false
+    }
+  },
+  "version": "1.0"
+}

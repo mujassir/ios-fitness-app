@@ -24,8 +24,10 @@
 		57A5C8E3B3F79249591A3670 /* RunCheckWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DCFC11C36223C229066E1A8 /* RunCheckWidgetsBundle.swift */; };
 		59E19DAB15A0786D2DF0ECBB /* WorkoutStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = A07E086300864A0CC3537BB9 /* WorkoutStats.swift */; };
 		5AF3D6C799A4907880A0C6FD /* ShareCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDF80583CDA53618A6DA5929 /* ShareCard.swift */; };
+		5AF6CF2CDF7CBCF5504ABCFF /* GoalSuggestions.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC9195982E45EC9E7722A502 /* GoalSuggestions.swift */; };
 		5FD05839DEFACC7E3EB2EBE5 /* AppReviewEligibilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BA4BF24F3A52C4AB07B63BB /* AppReviewEligibilityTests.swift */; };
 		63E26021AA91BF575A30304F /* PermissionBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7995812E01FEB4963492599C /* PermissionBanner.swift */; };
+		63EDE956AE74006FF1B06C5A /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A6125951DC435C88FE78FA32 /* InfoPlist.xcstrings */; };
 		65649ECF129714CE4A3C06F1 /* ActivitySessionBuilderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65E2049D41158E40E45ED5FF /* ActivitySessionBuilderTests.swift */; };
 		6CD3031461808147FB0D894E /* SessionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BF4DC072922A0B682818F2F /* SessionDetailView.swift */; };
 		6DF9DD9736DC70C952622A76 /* GoalCelebrationOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 148F86D170A2A31AB3980691 /* GoalCelebrationOverlay.swift */; };
@@ -38,14 +40,19 @@
 		88EDE6B77C2BAB05B8DD581C /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = E94A8F950281CD9B9878C071 /* WidgetSnapshot.swift */; };
 		8B61366FF13D0E44CB5DABAE /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3240EE195046DDF779BD974 /* UpdateChecker.swift */; };
 		91DCC2859425AFB3B603A737 /* DailyStepCount.swift in Sources */ = {isa = PBXBuildFile; fileRef = 778E7FCE30F8D509E6A768F2 /* DailyStepCount.swift */; };
+		93293380B3388C50D4907FAE /* InsightCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = B49AC5C1832C2217F6C0808A /* InsightCards.swift */; };
 		A4BF0D267FE35B72F6281104 /* FocusStacks.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD835FB00F1AF06532EDE493 /* FocusStacks.swift */; };
 		AD7DB59F90047B1433DD828E /* WhatsNew.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC64D86258CF6209AE2A58BA /* WhatsNew.swift */; };
 		B1D749469515054F2CBD8BB9 /* HealthKitService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F733AD61B8F83C217FF32944 /* HealthKitService.swift */; };
 		B21BC2A0BDE1C6C5D9CDD2CE /* RunCheckProgressWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77A92C822DED61B75A478C3E /* RunCheckProgressWidget.swift */; };
+		B443A8314D9150404400AB84 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F63D44E644A901368F1F48EB /* InfoPlist.xcstrings */; };
 		B7F3B2E05CEEF645541D2C8A /* RunCheckWidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B43CB8EFBEE4502E6A6CC81 /* RunCheckWidgetViews.swift */; };
 		BC0C8D03C68758D353C08AED /* PeriodComparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4227DC49F977982AD8CF3C3B /* PeriodComparison.swift */; };
+		BC8ED8B3550102CA556153BE /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F0E37EFA0B75CE54DCA8315B /* Localizable.xcstrings */; };
 		BC901E02B1B4DA5CB2513F90 /* AppReviewPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D84279877DF6A2FA68965BB /* AppReviewPrompt.swift */; };
 		DB60CA2C7DFE11AAED07DA02 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9BB01452FD4AD5A55E0153E0 /* Assets.xcassets */; };
+		E320C711B0539F79A670E786 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8348571D086EAC743D3B188C /* Localizable.xcstrings */; };
+		E823674B1C2D5835BE0853A2 /* GoalDefaultsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C4565BB03AF074962D34B89 /* GoalDefaultsTests.swift */; };
 		EAE5F90528215BA085C6870A /* CelebrationCurrentPeriodTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12C3E45049D66C30F149C811 /* CelebrationCurrentPeriodTests.swift */; };
 		ED7988E818FFF6A847AC2AA6 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568080AC5B8C156E22403059 /* AppModel.swift */; };
 		EEF6FE01548ACB8A3B38D37D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 307E5C9F58DC7639E88B77A5 /* PrivacyInfo.xcprivacy */; };
@@ -103,6 +110,7 @@
 		5771B2205EFDB2CB243D6658 /* Stride.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Stride.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		58E9FA77A9257C2C086E1C49 /* StrideApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StrideApp.swift; sourceTree = "<group>"; };
 		591D3929C7485EFF3653CB66 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		5C4565BB03AF074962D34B89 /* GoalDefaultsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalDefaultsTests.swift; sourceTree = "<group>"; };
 		5CFCD56FA4C86331A1E9C56D /* MetricTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricTile.swift; sourceTree = "<group>"; };
 		5D84279877DF6A2FA68965BB /* AppReviewPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppReviewPrompt.swift; sourceTree = "<group>"; };
 		5DCFC11C36223C229066E1A8 /* RunCheckWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunCheckWidgetsBundle.swift; sourceTree = "<group>"; };
@@ -111,11 +119,14 @@
 		778E7FCE30F8D509E6A768F2 /* DailyStepCount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyStepCount.swift; sourceTree = "<group>"; };
 		77A92C822DED61B75A478C3E /* RunCheckProgressWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunCheckProgressWidget.swift; sourceTree = "<group>"; };
 		7995812E01FEB4963492599C /* PermissionBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionBanner.swift; sourceTree = "<group>"; };
+		8348571D086EAC743D3B188C /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		8FF7FC109F85DE60F66530D6 /* RunCheckWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = RunCheckWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		938CF037DCC0AEF38957683A /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		9BB01452FD4AD5A55E0153E0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		9E44CBBAF04623FE7307E92B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A07E086300864A0CC3537BB9 /* WorkoutStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutStats.swift; sourceTree = "<group>"; };
+		A6125951DC435C88FE78FA32 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		B49AC5C1832C2217F6C0808A /* InsightCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightCards.swift; sourceTree = "<group>"; };
 		B4E5E020E3FC147BC47B3BF2 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		B881C3BDC713F5ABB9E1C0F7 /* WhatsNewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsNewTests.swift; sourceTree = "<group>"; };
 		BA78077F1641DBDC8614A1B2 /* WidgetSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshotTests.swift; sourceTree = "<group>"; };
@@ -128,8 +139,11 @@
 		E7C6CB942A40E1B2BCC2061C /* StrideTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = StrideTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E94A8F950281CD9B9878C071 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
 		EDF80583CDA53618A6DA5929 /* ShareCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCard.swift; sourceTree = "<group>"; };
+		F0E37EFA0B75CE54DCA8315B /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		F245BAB45E7DC0650B2EFD27 /* CapsuleBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapsuleBar.swift; sourceTree = "<group>"; };
+		F63D44E644A901368F1F48EB /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		F733AD61B8F83C217FF32944 /* HealthKitService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitService.swift; sourceTree = "<group>"; };
+		FC9195982E45EC9E7722A502 /* GoalSuggestions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalSuggestions.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -146,6 +160,8 @@
 		0D06F55966F3039E72F45AE0 /* RunCheckWidgets */ = {
 			isa = PBXGroup;
 			children = (
+				A6125951DC435C88FE78FA32 /* InfoPlist.xcstrings */,
+				F0E37EFA0B75CE54DCA8315B /* Localizable.xcstrings */,
 				9E44CBBAF04623FE7307E92B /* PrivacyInfo.xcprivacy */,
 				77A92C822DED61B75A478C3E /* RunCheckProgressWidget.swift */,
 				2B808CF8DF91B6C8CDA11F63 /* RunCheckWidgetIntents.swift */,
@@ -189,6 +205,7 @@
 				591D3929C7485EFF3653CB66 /* AppSettings.swift */,
 				778E7FCE30F8D509E6A768F2 /* DailyStepCount.swift */,
 				07219609E206CC7A93F8A565 /* DebugFlags.swift */,
+				FC9195982E45EC9E7722A502 /* GoalSuggestions.swift */,
 				4227DC49F977982AD8CF3C3B /* PeriodComparison.swift */,
 				A07E086300864A0CC3537BB9 /* WorkoutStats.swift */,
 			);
@@ -235,6 +252,15 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
+		8FD0CC49EE19EDF986A62F7A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F63D44E644A901368F1F48EB /* InfoPlist.xcstrings */,
+				8348571D086EAC743D3B188C /* Localizable.xcstrings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		95C16501794D1206B0DABB0E /* Theme */ = {
 			isa = PBXGroup;
 			children = (
@@ -260,6 +286,7 @@
 				1BA4BF24F3A52C4AB07B63BB /* AppReviewEligibilityTests.swift */,
 				12C3E45049D66C30F149C811 /* CelebrationCurrentPeriodTests.swift */,
 				DC99487B52802DFFC5565D53 /* CelebrationKeyTests.swift */,
+				5C4565BB03AF074962D34B89 /* GoalDefaultsTests.swift */,
 				38F0828706B2488DF3289800 /* PeriodComparisonTests.swift */,
 				B881C3BDC713F5ABB9E1C0F7 /* WhatsNewTests.swift */,
 				BA78077F1641DBDC8614A1B2 /* WidgetSnapshotTests.swift */,
@@ -272,6 +299,7 @@
 			children = (
 				F245BAB45E7DC0650B2EFD27 /* CapsuleBar.swift */,
 				148F86D170A2A31AB3980691 /* GoalCelebrationOverlay.swift */,
+				B49AC5C1832C2217F6C0808A /* InsightCards.swift */,
 				5CFCD56FA4C86331A1E9C56D /* MetricTile.swift */,
 				7995812E01FEB4963492599C /* PermissionBanner.swift */,
 				EDF80583CDA53618A6DA5929 /* ShareCard.swift */,
@@ -283,6 +311,7 @@
 			isa = PBXGroup;
 			children = (
 				74A2A9A30ADE4ABC805B3D26 /* Models */,
+				8FD0CC49EE19EDF986A62F7A /* Resources */,
 				A4A001A46F79FBDE5E316C9E /* Services */,
 				89F9E76BB9F609CAA280642D /* Shared */,
 				95C16501794D1206B0DABB0E /* Theme */,
@@ -383,6 +412,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				ar,
 				en,
 			);
 			mainGroup = 7861F0F7BEAD8B1E151AE6CD;
@@ -405,6 +435,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				DB60CA2C7DFE11AAED07DA02 /* Assets.xcassets in Resources */,
+				B443A8314D9150404400AB84 /* InfoPlist.xcstrings in Resources */,
+				E320C711B0539F79A670E786 /* Localizable.xcstrings in Resources */,
 				EEF6FE01548ACB8A3B38D37D /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -413,6 +445,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				63EDE956AE74006FF1B06C5A /* InfoPlist.xcstrings in Resources */,
+				BC8ED8B3550102CA556153BE /* Localizable.xcstrings in Resources */,
 				54885C7F709980A5B33437A1 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -446,7 +480,9 @@
 				73F50F0D126F65B7B55A07EB /* DebugFlags.swift in Sources */,
 				A4BF0D267FE35B72F6281104 /* FocusStacks.swift in Sources */,
 				6DF9DD9736DC70C952622A76 /* GoalCelebrationOverlay.swift in Sources */,
+				5AF6CF2CDF7CBCF5504ABCFF /* GoalSuggestions.swift in Sources */,
 				B1D749469515054F2CBD8BB9 /* HealthKitService.swift in Sources */,
+				93293380B3388C50D4907FAE /* InsightCards.swift in Sources */,
 				524C0C8407460316F5524C5F /* MetricTile.swift in Sources */,
 				0851FAC8328640E0057505F7 /* ModePickerView.swift in Sources */,
 				4AB9F9DFD0B5C810679AF5DB /* OnboardingView.swift in Sources */,
@@ -475,6 +511,7 @@
 				5FD05839DEFACC7E3EB2EBE5 /* AppReviewEligibilityTests.swift in Sources */,
 				EAE5F90528215BA085C6870A /* CelebrationCurrentPeriodTests.swift in Sources */,
 				3411F727B52699B43B6A909F /* CelebrationKeyTests.swift in Sources */,
+				E823674B1C2D5835BE0853A2 /* GoalDefaultsTests.swift in Sources */,
 				F8548FD06CB43C5B1BDEDB5A /* PeriodComparisonTests.swift in Sources */,
 				34DFEAFA10B89C98C12FEB37 /* WhatsNewTests.swift in Sources */,
 				721BA1123B709D3DCC586BDB /* WidgetSnapshotTests.swift in Sources */,
@@ -543,6 +580,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -551,6 +589,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -565,7 +604,7 @@
 				CODE_SIGN_ENTITLEMENTS = Stride/Stride.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -577,7 +616,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3.0;
+				MARKETING_VERSION = 1.4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mujassir.runcheck;
 				PRODUCT_NAME = Stride;
 				SDKROOT = iphoneos;
@@ -662,6 +701,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -671,6 +711,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -703,13 +744,13 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = RunCheckWidgets/RunCheckWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = RunCheckWidgets/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				MARKETING_VERSION = 1.3.0;
+				MARKETING_VERSION = 1.4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mujassir.runcheck.widgets;
 				PRODUCT_NAME = RunCheckWidgets;
 				SDKROOT = iphoneos;
@@ -724,13 +765,13 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = RunCheckWidgets/RunCheckWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = RunCheckWidgets/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				MARKETING_VERSION = 1.3.0;
+				MARKETING_VERSION = 1.4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mujassir.runcheck.widgets;
 				PRODUCT_NAME = RunCheckWidgets;
 				SDKROOT = iphoneos;
@@ -748,7 +789,7 @@
 				CODE_SIGN_ENTITLEMENTS = Stride/Stride.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -760,7 +801,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3.0;
+				MARKETING_VERSION = 1.4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mujassir.runcheck;
 				PRODUCT_NAME = Stride;
 				SDKROOT = iphoneos;

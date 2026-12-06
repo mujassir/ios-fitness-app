@@ -85,11 +85,11 @@ struct ModePickerView: View {
 
     private func subtitle(for tab: ActivityTab) -> String {
         switch tab {
-        case .run: "Distance, pace and run sessions"
-        case .jog: "Easy-pace runs, tracked separately"
-        case .walk: "Steady walks that count as sessions"
-        case .stepper: "Daily, weekly and monthly step goals"
-        case .energy: "Active energy against your kcal goal"
+        case .run: String(localized: "Distance, pace and run sessions")
+        case .jog: String(localized: "Easy-pace runs, tracked separately")
+        case .walk: String(localized: "Steady walks that count as sessions")
+        case .stepper: String(localized: "Daily, weekly and monthly step goals")
+        case .energy: String(localized: "Active energy against your kcal goal")
         }
     }
 }

@@ -2,6 +2,23 @@
 
 What's entered in App Store Connect (app ID 6838771772), so it can be reused for later versions.
 
+## Version 1.4.0
+
+### What's New
+
+RunCheck now speaks Arabic, with right-to-left screens and numbers in your iPhone's format. Switch languages in You → Language.
+
+• Easier goals to start: 4,000 steps a day, with walk and energy goals to match
+• Running and jogging goals start from your last 30 days when you set them
+• Suggest Higher Goals: meet a daily goal on most days and RunCheck offers one about 10% higher
+• Pace settings moved to You → Advanced
+• Check for Updates now tells you when you're up to date
+
+### Build and release
+
+- Build **1.4.0 (1)** for TestFlight / App Review (issue #27). Arabic listing: `metadata-ar.md`. Review notes: `review-notes.md` (1.4.0). Readiness: `review-readiness.md`.
+- Live store was **1.3.0** as of 6 December 2026 — clear to create version 1.4.0 once build processing finishes.
+
 ## Version 1.3.0
 
 ### What's New
@@ -19,9 +36,10 @@ In the app, Month now has buttons for this month and the three before it, Week a
 
 ### Build and release
 
-- Build **1.3.0 (3)** uploaded to App Store Connect / TestFlight.
-- Submit for review after the current version is approved (see GitHub issue #10).
-- Review notes: `review-notes.md` (1.3.0 section).
+- Version 1.3.0 created in App Store Connect on 1 December 2026 (1.2.0 is Ready for Distribution).
+- Build **1.3.0 (3)** attached (not 1 or 2). Submitted for review 1 December 2026; release automatically after approval.
+- What's New and review notes entered from this file and `review-notes.md` (1.3.0 section).
+- Description, promotional text, keywords, URLs and screenshots carried over from 1.2.0.
 
 ## App Information
 

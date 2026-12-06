@@ -12,11 +12,11 @@ enum ActivityTab: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .run: "Running"
-        case .jog: "Jogging"
-        case .walk: "Walk"
-        case .stepper: "Steps"
-        case .energy: "Energy"
+        case .run: String(localized: "Running")
+        case .jog: String(localized: "Jogging")
+        case .walk: String(localized: "Walk")
+        case .stepper: String(localized: "Steps")
+        case .energy: String(localized: "Energy")
         }
     }
 
@@ -76,7 +76,7 @@ enum StatsFocus: Hashable {
 
     var title: String {
         switch self {
-        case .summary: "Summary"
+        case .summary: String(localized: "Summary")
         case .kind(.run): ActivityTab.run.title
         case .kind(.jog): ActivityTab.jog.title
         case .kind(.walk): ActivityTab.walk.title
@@ -96,9 +96,9 @@ enum GoalPeriod: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .daily: "Daily"
-        case .weekly: "Weekly"
-        case .monthly: "Monthly"
+        case .daily: String(localized: "Daily")
+        case .weekly: String(localized: "Weekly")
+        case .monthly: String(localized: "Monthly")
         }
     }
 
@@ -142,11 +142,12 @@ enum GoalPeriod: String, CaseIterable, Identifiable {
         }
     }
 
-    var defaultSteps: Int {
+    /// Weekly goals default to five times the daily goal, monthly to twenty.
+    var dailyMultiplier: Int {
         switch self {
-        case .daily: 10_000
-        case .weekly: 70_000
-        case .monthly: 300_000
+        case .daily: 1
+        case .weekly: 5
+        case .monthly: 20
         }
     }
 
@@ -166,28 +167,6 @@ enum GoalPeriod: String, CaseIterable, Identifiable {
         }
     }
 
-    var defaultEnergy: Int {
-        switch self {
-        case .daily: 400
-        case .weekly: 2_800
-        case .monthly: 12_000
-        }
-    }
-
-    func defaultDistanceKm(for kind: ActivityKind) -> Double {
-        switch (kind, self) {
-        case (.run, .daily): 3
-        case (.run, .weekly): 15
-        case (.run, .monthly): 60
-        case (.jog, .daily): 2
-        case (.jog, .weekly): 10
-        case (.jog, .monthly): 40
-        case (.walk, .daily): 3
-        case (.walk, .weekly): 20
-        case (.walk, .monthly): 80
-        }
-    }
-
     /// Calendar anchor used for one-shot goal celebration keys.
     static func celebrationAnchor(_ period: GoalPeriod, now: Date = .now) -> Date {
         switch period {
@@ -198,5 +177,39 @@ enum GoalPeriod: String, CaseIterable, Identifiable {
         case .monthly:
             Calendar.current.date(from: Calendar.current.dateComponents([.year, .month], from: now)) ?? now
         }
+    }
+}
+
+/// Starting goals for a new install. Steps start at 4,000 a day; the walk
+/// and energy goals are what those steps come to. Running and jogging have
+/// no goal until the person sets one.
+enum GoalDefaults {
+    static let dailySteps = 4_000
+
+    /// Walking pace used to turn the default steps into time, for energy.
+    static let walkingSpeedKmh = 5.0
+
+    /// 4,000 steps at the app's walking stride (0.76 m), about 3 km.
+    static var dailyWalkKm: Double {
+        let km = Double(dailySteps) * ActivityKind.walk.strideMeters / 1000
+        return (km * 10).rounded() / 10
+    }
+
+    /// Active energy for walking the default steps, rounded to 10 kcal.
+    /// About 160 kcal at 70 kg.
+    static func dailyEnergyKcal(weightKilograms: Double) -> Int {
+        let hours = dailyWalkKm / walkingSpeedKmh
+        let kcal = CalorieEstimator.kilocalories(
+            kind: .walk,
+            duration: hours * 3600,
+            weightKilograms: weightKilograms
+        )
+        return max(10, Int((kcal / 10).rounded()) * 10)
+    }
+
+    /// Where the stepper starts when someone first sets a running or
+    /// jogging goal for a period.
+    static func suggestedDistanceKm(_ period: GoalPeriod) -> Double {
+        dailyWalkKm * Double(period.dailyMultiplier)
     }
 }

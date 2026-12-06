@@ -8,8 +8,8 @@ enum UnitSystem: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .metric: "Kilometers"
-        case .imperial: "Miles"
+        case .metric: String(localized: "Kilometers")
+        case .imperial: String(localized: "Miles")
         }
     }
 }
@@ -24,9 +24,9 @@ enum AppAppearance: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .system: "System"
-        case .light: "Light"
-        case .dark: "Dark"
+        case .system: String(localized: "System")
+        case .light: String(localized: "Light")
+        case .dark: String(localized: "Dark")
         }
     }
 }
@@ -56,6 +56,9 @@ final class AppSettings {
         static let walkGoalKm = "walkDailyGoalKm"
         static let periodGoals = "periodGoals"
         static let celebratedGoals = "celebratedGoalKeys"
+        static let goalDefaultsMigrated = "goalDefaultsV2Migrated"
+        static let suggestsGoalIncreases = "suggestsGoalIncreases"
+        static let goalSuggestionSnoozes = "goalSuggestionSnoozes"
     }
 
     /// App Group shared with the Home Screen widget extension.
@@ -143,28 +146,39 @@ final class AppSettings {
         }
     }
 
-    /// Daily distance goals, stored in kilometres.
-    var runGoalKm: Double {
-        didSet { UserDefaults.standard.set(runGoalKm, forKey: Keys.runGoalKm) }
+    /// Daily distance goals, stored in kilometres. Running and jogging have
+    /// no goal (nil) until the person sets one.
+    var runGoalKm: Double? {
+        didSet { Self.store(runGoalKm, forKey: Keys.runGoalKm) }
     }
 
-    var jogGoalKm: Double {
-        didSet { UserDefaults.standard.set(jogGoalKm, forKey: Keys.jogGoalKm) }
+    var jogGoalKm: Double? {
+        didSet { Self.store(jogGoalKm, forKey: Keys.jogGoalKm) }
     }
 
     var walkGoalKm: Double {
         didSet { UserDefaults.standard.set(walkGoalKm, forKey: Keys.walkGoalKm) }
     }
 
+    private static func store(_ value: Double?, forKey key: String) {
+        if let value {
+            UserDefaults.standard.set(value, forKey: key)
+        } else {
+            UserDefaults.standard.removeObject(forKey: key)
+        }
+    }
+
     /// Weekly and monthly goals, keyed "steps.weekly", "run.monthly" and so on.
     /// Daily goals keep their own properties so existing settings carry over.
+    /// A period without a saved goal uses the daily goal times
+    /// `GoalPeriod.dailyMultiplier`.
     var periodGoals: [String: Double] {
         didSet { UserDefaults.standard.set(periodGoals, forKey: Keys.periodGoals) }
     }
 
     func stepGoal(_ period: GoalPeriod) -> Int {
         if period == .daily { return dailyStepGoal }
-        return periodGoals["steps.\(period.rawValue)"].map(Int.init) ?? period.defaultSteps
+        return periodGoals["steps.\(period.rawValue)"].map(Int.init) ?? dailyStepGoal * period.dailyMultiplier
     }
 
     func setStepGoal(_ value: Int, for period: GoalPeriod) {
@@ -175,38 +189,67 @@ final class AppSettings {
         }
     }
 
-    /// Active energy goal in kcal.
+    /// Active energy goal in kcal. The default is the energy of walking the
+    /// default daily steps at the person's weight.
     func energyGoal(_ period: GoalPeriod) -> Int {
-        periodGoals["energy.\(period.rawValue)"].map(Int.init) ?? period.defaultEnergy
+        if let saved = periodGoals["energy.\(period.rawValue)"] { return Int(saved) }
+        let daily = periodGoals["energy.\(GoalPeriod.daily.rawValue)"].map(Int.init)
+            ?? GoalDefaults.dailyEnergyKcal(weightKilograms: weightKilograms)
+        return daily * period.dailyMultiplier
     }
 
     func setEnergyGoal(_ value: Int, for period: GoalPeriod) {
         periodGoals["energy.\(period.rawValue)"] = Double(value)
     }
 
-    func distanceGoalKm(for kind: ActivityKind, _ period: GoalPeriod) -> Double {
-        if period == .daily { return dailyGoalKm(for: kind) }
-        return periodGoals["\(kind.rawValue).\(period.rawValue)"] ?? period.defaultDistanceKm(for: kind)
+    /// Distance goal in km, or nil when there is none (running and jogging
+    /// until the person sets one).
+    func distanceGoalKm(for kind: ActivityKind, _ period: GoalPeriod) -> Double? {
+        let daily = dailyGoalKm(for: kind)
+        if period == .daily { return daily }
+        return periodGoals["\(kind.rawValue).\(period.rawValue)"]
+            ?? daily.map { $0 * Double(period.dailyMultiplier) }
     }
 
-    func setDistanceGoalKm(_ value: Double, for kind: ActivityKind, _ period: GoalPeriod) {
+    /// Pass nil to remove the goal. Removing the walk goal brings back its default.
+    func setDistanceGoalKm(_ value: Double?, for kind: ActivityKind, _ period: GoalPeriod) {
         guard period != .daily else {
             switch kind {
             case .run: runGoalKm = value
             case .jog: jogGoalKm = value
-            case .walk: walkGoalKm = value
+            case .walk: walkGoalKm = value ?? GoalDefaults.dailyWalkKm
             }
             return
         }
         periodGoals["\(kind.rawValue).\(period.rawValue)"] = value
     }
 
-    func dailyGoalKm(for kind: ActivityKind) -> Double {
+    func dailyGoalKm(for kind: ActivityKind) -> Double? {
         switch kind {
         case .run: runGoalKm
         case .jog: jogGoalKm
         case .walk: walkGoalKm
         }
+    }
+
+    /// Opt-in: offer a higher daily goal after it's met on most recent days.
+    var suggestsGoalIncreases: Bool {
+        didSet { UserDefaults.standard.set(suggestsGoalIncreases, forKey: Keys.suggestsGoalIncreases) }
+    }
+
+    /// Tab raw value → time (seconds since 1970) until which no higher goal
+    /// is suggested for it, after a raise or a "Not now".
+    var goalSuggestionSnoozes: [String: Double] {
+        didSet { UserDefaults.standard.set(goalSuggestionSnoozes, forKey: Keys.goalSuggestionSnoozes) }
+    }
+
+    func isGoalSuggestionSnoozed(_ tab: ActivityTab, now: Date = .now) -> Bool {
+        guard let until = goalSuggestionSnoozes[tab.rawValue] else { return false }
+        return now.timeIntervalSince1970 < until
+    }
+
+    func snoozeGoalSuggestion(_ tab: ActivityTab, days: Int = GoalSuggestions.raiseWindow, now: Date = .now) {
+        goalSuggestionSnoozes[tab.rawValue] = now.addingTimeInterval(Double(days) * 86_400).timeIntervalSince1970
     }
 
     var hasCompletedOnboarding: Bool {
@@ -313,11 +356,49 @@ final class AppSettings {
         )
     }
 
+    /// Goals that applied before the 4,000-step defaults (1.4.0). Someone who
+    /// had finished onboarding by then keeps these for any goal they never
+    /// changed, so their goals don't move under them.
+    private static let legacyDailyGoals: [String: Double] = [
+        Keys.stepGoal: 10_000,
+        Keys.runGoalKm: 3,
+        Keys.jogGoalKm: 2,
+        Keys.walkGoalKm: 3,
+    ]
+
+    private static let legacyPeriodGoals: [String: Double] = [
+        "steps.weekly": 70_000, "steps.monthly": 300_000,
+        "energy.daily": 400, "energy.weekly": 2_800, "energy.monthly": 12_000,
+        "run.weekly": 15, "run.monthly": 60,
+        "jog.weekly": 10, "jog.monthly": 40,
+        "walk.weekly": 20, "walk.monthly": 80,
+    ]
+
+    /// Runs once per install. New installs only record that it ran.
+    static func migrateGoalDefaults(_ defaults: UserDefaults, existingUser: Bool) {
+        guard !defaults.bool(forKey: Keys.goalDefaultsMigrated) else { return }
+        defaults.set(true, forKey: Keys.goalDefaultsMigrated)
+        guard existingUser else { return }
+        for (key, value) in legacyDailyGoals where defaults.object(forKey: key) == nil {
+            if key == Keys.stepGoal {
+                defaults.set(Int(value), forKey: key)
+            } else {
+                defaults.set(value, forKey: key)
+            }
+        }
+        var periods = (defaults.dictionary(forKey: Keys.periodGoals) as? [String: Double]) ?? [:]
+        for (key, value) in legacyPeriodGoals where periods[key] == nil {
+            periods[key] = value
+        }
+        defaults.set(periods, forKey: Keys.periodGoals)
+    }
+
     init() {
         let defaults = UserDefaults.standard
         let completedOnboarding = defaults.bool(forKey: Keys.onboarding)
+        Self.migrateGoalDefaults(defaults, existingUser: completedOnboarding)
         hasCompletedOnboarding = completedOnboarding
-        dailyStepGoal = (defaults.object(forKey: Keys.stepGoal) as? Int) ?? 10_000
+        dailyStepGoal = (defaults.object(forKey: Keys.stepGoal) as? Int) ?? GoalDefaults.dailySteps
         unitSystem = UnitSystem(rawValue: defaults.string(forKey: Keys.units) ?? "") ?? .metric
         appearance = AppAppearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
         weightKilograms = (defaults.object(forKey: Keys.weight) as? Double) ?? 70
@@ -354,10 +435,12 @@ final class AppSettings {
         }
         tabOrder = Self.normalizedTabOrder(defaults.stringArray(forKey: Keys.tabOrder))
         celebratedGoalKeys = Set(defaults.stringArray(forKey: Keys.celebratedGoals) ?? [])
-        runGoalKm = (defaults.object(forKey: Keys.runGoalKm) as? Double) ?? 3
-        jogGoalKm = (defaults.object(forKey: Keys.jogGoalKm) as? Double) ?? 2
-        walkGoalKm = (defaults.object(forKey: Keys.walkGoalKm) as? Double) ?? 3
+        runGoalKm = defaults.object(forKey: Keys.runGoalKm) as? Double
+        jogGoalKm = defaults.object(forKey: Keys.jogGoalKm) as? Double
+        walkGoalKm = (defaults.object(forKey: Keys.walkGoalKm) as? Double) ?? GoalDefaults.dailyWalkKm
         periodGoals = (defaults.dictionary(forKey: Keys.periodGoals) as? [String: Double]) ?? [:]
+        suggestsGoalIncreases = defaults.bool(forKey: Keys.suggestsGoalIncreases)
+        goalSuggestionSnoozes = (defaults.dictionary(forKey: Keys.goalSuggestionSnoozes) as? [String: Double]) ?? [:]
         // Init doesn't run didSet — mirror tabs into the App Group for widgets.
         Self.sharedDefaults?.set(enabledTabs.map(\.rawValue).sorted(), forKey: Keys.enabledTabs)
         Self.sharedDefaults?.set(tabOrder.map(\.rawValue), forKey: Keys.tabOrder)

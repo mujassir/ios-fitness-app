@@ -26,8 +26,13 @@ struct KindFocusStack: View {
 
     private var metric: Bool { model.settings.usesMetric }
 
-    private var goalMeters: Double {
-        model.settings.distanceGoalKm(for: kind, goalPeriod) * 1000
+    private var goalMeters: Double? {
+        model.settings.distanceGoalKm(for: kind, goalPeriod).map { $0 * 1000 }
+    }
+
+    private var goalCaption: String {
+        guard let goalMeters else { return String(localized: "No \(kind.title.lowercased()) goal set") }
+        return String(localized: "of \(Formatters.distance(goalMeters, metric: metric)) \(kind.title.lowercased()) goal")
     }
 
     var body: some View {
@@ -40,9 +45,9 @@ struct KindFocusStack: View {
             HealthAccessBanner(isEmpty: breakdown.isEmpty)
 
             GoalRingView(
-                progress: goalMeters > 0 ? stats.distanceMeters / goalMeters : 0,
+                progress: goalMeters.map { $0 > 0 ? stats.distanceMeters / $0 : 0 } ?? 0,
                 value: Formatters.distance(stats.distanceMeters, metric: metric),
-                caption: "of \(Formatters.distance(goalMeters, metric: metric)) \(kind.title.lowercased()) goal",
+                caption: goalCaption,
                 color: kind.color
             )
             .captureCelebrationRingCenter()
@@ -51,27 +56,27 @@ struct KindFocusStack: View {
 
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                 MetricTile(
-                    title: "Time",
+                    title: String(localized: "Time"),
                     value: Formatters.duration(stats.duration),
                     unit: "",
                     symbol: "clock.fill"
                 )
                 MetricTile(
-                    title: "Pace",
+                    title: String(localized: "Pace"),
                     value: Formatters.pace(secondsPerMeter: stats.averagePaceSecondsPerMeter, metric: metric),
                     unit: "",
                     symbol: "speedometer"
                 )
                 MetricTile(
-                    title: "Energy",
+                    title: String(localized: "Energy"),
                     value: Formatters.calories(stats.calories),
-                    unit: "kcal",
+                    unit: Formatters.energyUnit,
                     symbol: "flame.fill"
                 )
                 MetricTile(
-                    title: "Steps",
+                    title: String(localized: "Steps"),
                     value: Formatters.steps(stats.steps),
-                    unit: "steps",
+                    unit: String(localized: "steps"),
                     symbol: "shoeprints.fill"
                 )
             }
@@ -118,7 +123,7 @@ struct KindFocusStack: View {
 
     /// Distance of this kind on each day, against the daily goal.
     private var dayList: some View {
-        let dailyGoal = model.settings.distanceGoalKm(for: kind, .daily) * 1000
+        let dailyGoal = model.settings.distanceGoalKm(for: kind, .daily).map { $0 * 1000 }
         let rows = days.sorted(by: >).map { day in
             let stats = model.health.stats(
                 on: day,
@@ -127,7 +132,7 @@ struct KindFocusStack: View {
             )
             return (day, (stats.byKind[kind] ?? ActivityKindStats()).distanceMeters)
         }
-        let maxValue = max(dailyGoal, rows.map(\.1).max() ?? 0)
+        let maxValue = max(dailyGoal ?? 0, rows.map(\.1).max() ?? 0)
         return VStack(alignment: .leading, spacing: 12) {
             Text("By each day")
                 .font(.headline)
@@ -139,7 +144,7 @@ struct KindFocusStack: View {
                         .frame(width: 64, alignment: .leading)
                     GeometryReader { proxy in
                         Capsule()
-                            .fill(kind.color.opacity(meters >= dailyGoal ? 1 : 0.45))
+                            .fill(kind.color.opacity(meters >= (dailyGoal ?? 0) ? 1 : 0.45))
                             .frame(width: max(4, proxy.size.width * meters / max(maxValue, 1)))
                     }
                     .frame(height: 10)
@@ -190,11 +195,11 @@ struct KindFocusStack: View {
     private var emptyText: String {
         switch kind {
         case .walk:
-            "No steady walks in this period. Moving around at home or in the office isn't listed as a session."
+            String(localized: "No steady walks in this period. Moving around at home or in the office isn't listed as a session.")
         case .jog:
-            "No jogs in this period."
+            String(localized: "No jogs in this period.")
         case .run:
-            "No runs in this period."
+            String(localized: "No runs in this period.")
         }
     }
 }
@@ -228,7 +233,7 @@ struct StepsFocusStack: View {
             GoalRingView(
                 progress: goal > 0 ? Double(totals.steps) / Double(goal) : 0,
                 value: Formatters.steps(totals.steps),
-                caption: "of \(Formatters.steps(goal)) steps",
+                caption: String(localized: "of \(Formatters.steps(goal)) steps"),
                 color: Palette.steps
             )
             .captureCelebrationRingCenter()
@@ -237,15 +242,15 @@ struct StepsFocusStack: View {
 
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                 MetricTile(
-                    title: "Distance",
+                    title: String(localized: "Distance"),
                     value: Formatters.distanceValue(totals.distanceMeters, metric: metric),
                     unit: Formatters.distanceUnit(totals.distanceMeters, metric: metric),
                     symbol: "point.bottomleft.forward.to.point.topright.scurvepath"
                 )
                 MetricTile(
-                    title: "Energy",
+                    title: String(localized: "Energy"),
                     value: Formatters.calories(totals.calories),
-                    unit: "kcal",
+                    unit: Formatters.energyUnit,
                     symbol: "flame.fill"
                 )
             }
@@ -262,7 +267,7 @@ struct StepsFocusStack: View {
                 model: model
             ) {
                 PeriodComparisonCard(comparison: comparison, tint: Palette.steps) { steps in
-                    (Formatters.steps(Int(steps.rounded())), "steps")
+                    (Formatters.steps(Int(steps.rounded())), String(localized: "steps"))
                 }
             }
         }
@@ -401,14 +406,15 @@ struct SummaryRings: View {
         switch tab.focus {
         case .kind(let kind):
             let meters = (breakdown.byKind[kind] ?? ActivityKindStats()).distanceMeters
-            let goal = settings.distanceGoalKm(for: kind, goalPeriod) * 1000
+            let goal = settings.distanceGoalKm(for: kind, goalPeriod).map { $0 * 1000 }
+            let distance = Formatters.distance(meters, metric: metric)
             return Ring(
                 id: tab,
                 title: tab.title,
                 symbol: tab.symbol,
                 color: kind.color,
-                progress: goal > 0 ? meters / goal : 0,
-                detail: "\(Formatters.distance(meters, metric: metric)) of \(Formatters.distance(goal, metric: metric))",
+                progress: goal.map { $0 > 0 ? meters / $0 : 0 } ?? 0,
+                detail: goal.map { String(localized: "\(distance) of \(Formatters.distance($0, metric: metric))") } ?? distance,
                 value: Formatters.distance(meters, metric: metric),
                 hasValue: meters >= 1
             )
@@ -421,8 +427,8 @@ struct SummaryRings: View {
                 symbol: tab.symbol,
                 color: Self.energyColor,
                 progress: goal > 0 ? kcal / Double(goal) : 0,
-                detail: "\(Formatters.calories(kcal)) of \(Formatters.steps(goal)) kcal",
-                value: "\(Formatters.calories(kcal)) kcal",
+                detail: String(localized: "\(Formatters.calories(kcal)) of \(Formatters.steps(goal)) kcal"),
+                value: String(localized: "\(Formatters.calories(kcal)) kcal"),
                 hasValue: kcal >= 0.5
             )
         case .steps, .summary:
@@ -430,11 +436,11 @@ struct SummaryRings: View {
             let goal = settings.stepGoal(goalPeriod)
             return Ring(
                 id: tab,
-                title: "Steps",
+                title: String(localized: "Steps"),
                 symbol: tab.symbol,
                 color: Self.stepsColor,
                 progress: goal > 0 ? Double(steps) / Double(goal) : 0,
-                detail: "\(Formatters.steps(steps)) of \(Formatters.steps(goal))",
+                detail: String(localized: "\(Formatters.steps(steps)) of \(Formatters.steps(goal))"),
                 value: Formatters.steps(steps),
                 hasValue: steps > 0
             )
@@ -462,9 +468,9 @@ struct SummaryRings: View {
 
     private var emptyText: String {
         switch goalPeriod {
-        case .daily: "No activity yet for this day."
-        case .weekly: "No activity yet for this week."
-        case .monthly: "No activity yet this month."
+        case .daily: String(localized: "No activity yet for this day.")
+        case .weekly: String(localized: "No activity yet for this week.")
+        case .monthly: String(localized: "No activity yet this month.")
         }
     }
 
@@ -565,7 +571,7 @@ struct EnergyFocusStack: View {
             GoalRingView(
                 progress: goal > 0 ? totals.calories / Double(goal) : 0,
                 value: Formatters.calories(totals.calories),
-                caption: "of \(Formatters.steps(goal)) kcal",
+                caption: String(localized: "of \(Formatters.steps(goal)) kcal"),
                 color: SummaryRings.energyColor
             )
             .captureCelebrationRingCenter()
@@ -574,15 +580,15 @@ struct EnergyFocusStack: View {
 
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                 MetricTile(
-                    title: "Time",
+                    title: String(localized: "Time"),
                     value: Formatters.duration(totals.duration),
                     unit: "",
                     symbol: "clock.fill"
                 )
                 MetricTile(
-                    title: "Steps",
+                    title: String(localized: "Steps"),
                     value: Formatters.steps(totals.steps),
-                    unit: "steps",
+                    unit: String(localized: "steps"),
                     symbol: "shoeprints.fill"
                 )
             }
@@ -614,7 +620,7 @@ struct EnergyFocusStack: View {
                 model: model
             ) {
                 PeriodComparisonCard(comparison: comparison, tint: SummaryRings.energyColor) { kcal in
-                    (Formatters.calories(kcal), "kcal")
+                    (Formatters.calories(kcal), Formatters.energyUnit)
                 }
             }
         }
@@ -633,7 +639,7 @@ struct EnergyFocusStack: View {
     private var dayList: some View {
         let dailyGoal = Double(model.settings.energyGoal(.daily))
         let rows = days.sorted(by: >).map { ($0, model.health.metrics(on: $0).calories) }
-        let maxValue = max(dailyGoal, rows.map(\.1).max() ?? 0)
+        let maxValue = max(dailyGoal ?? 0, rows.map(\.1).max() ?? 0)
         return VStack(alignment: .leading, spacing: 12) {
             Text("By each day")
                 .font(.headline)
@@ -720,7 +726,7 @@ struct PeriodComparisonCard: View {
             HStack(alignment: .top, spacing: 16) {
                 legend(currentLabel, comparison.currentValue, color: tint)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                legend("Average", comparison.averageValue, color: .secondary)
+                legend(String(localized: "Average"), comparison.averageValue, color: .secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
 
@@ -883,18 +889,18 @@ struct PeriodComparisonCard: View {
     private var currentLabel: String {
         switch comparison.scope {
         case .day:
-            if Calendar.current.isDateInToday(comparison.start) { return "Today" }
+            if Calendar.current.isDateInToday(comparison.start) { return String(localized: "Today") }
             return comparison.start.formatted(.dateTime.weekday(.abbreviated).day())
         case .week:
-            if comparison.nowPosition != nil { return "This week" }
-            return "Week of \(comparison.start.formatted(.dateTime.day().month(.abbreviated)))"
+            if comparison.nowPosition != nil { return String(localized: "This week") }
+            return String(localized: "Week of \(comparison.start.formatted(.dateTime.day().month(.abbreviated)))")
         }
     }
 
     private var accessibilityText: String {
         let current = format(comparison.currentValue)
         let average = format(comparison.averageValue)
-        return "\(comparison.verdict.message) \(currentLabel): \(current.value) \(current.unit). Average: \(average.value) \(average.unit)."
+        return String(localized: "\(comparison.verdict.message) \(currentLabel): \(current.value) \(current.unit). Average: \(average.value) \(average.unit).")
     }
 }
 

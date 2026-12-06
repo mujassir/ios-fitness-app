@@ -11,17 +11,17 @@ struct SessionDetailView: View {
             VStack(spacing: 20) {
                 header
                 summaryGrid
-                rangeCard(title: "Speed", unit: Formatters.speedUnit(metric: metric)) {
+                rangeCard(title: String(localized: "Speed"), unit: Formatters.speedUnit(metric: metric)) {
                     (Formatters.speedValue(session.averageSpeedKmh, metric: metric),
                      Formatters.speedValue(session.minSpeedKmh, metric: metric),
                      Formatters.speedValue(session.maxSpeedKmh, metric: metric))
                 }
-                rangeCard(title: "Pace", unit: metric ? "min/km" : "min/mi") {
+                rangeCard(title: String(localized: "Pace"), unit: metric ? String(localized: "min/km") : String(localized: "min/mi")) {
                     (Formatters.paceValue(secondsPerMeter: session.averagePaceSecondsPerMeter, metric: metric),
                      Formatters.paceValue(secondsPerMeter: session.minPaceSecondsPerMeter, metric: metric),
                      Formatters.paceValue(secondsPerMeter: session.maxPaceSecondsPerMeter, metric: metric))
                 }
-                rangeCard(title: "Tempo", unit: "spm") {
+                rangeCard(title: String(localized: "Tempo"), unit: String(localized: "spm")) {
                     (Formatters.tempoValue(session.averageTempo),
                      Formatters.tempoValue(session.minTempo),
                      Formatters.tempoValue(session.maxTempo))
@@ -69,27 +69,27 @@ struct SessionDetailView: View {
     private var summaryGrid: some View {
         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
             MetricTile(
-                title: "Distance",
+                title: String(localized: "Distance"),
                 value: Formatters.distanceValue(session.distanceMeters, metric: metric),
                 unit: Formatters.distanceUnit(session.distanceMeters, metric: metric),
                 symbol: "point.bottomleft.forward.to.point.topright.scurvepath"
             )
             MetricTile(
-                title: "Avg speed",
+                title: String(localized: "Avg speed"),
                 value: Formatters.speedValue(session.averageSpeedKmh, metric: metric),
                 unit: Formatters.speedUnit(metric: metric),
                 symbol: "gauge.with.needle"
             )
             MetricTile(
-                title: "Energy",
+                title: String(localized: "Energy"),
                 value: Formatters.calories(session.calories),
-                unit: "kcal",
+                unit: Formatters.energyUnit,
                 symbol: "flame.fill"
             )
             MetricTile(
-                title: "Steps",
+                title: String(localized: "Steps"),
                 value: Formatters.steps(session.steps),
-                unit: "steps",
+                unit: String(localized: "steps"),
                 symbol: "shoeprints.fill"
             )
         }
@@ -111,11 +111,11 @@ struct SessionDetailView: View {
                     .foregroundStyle(.secondary)
             }
             HStack {
-                labeled("Avg", triple.0)
+                labeled(String(localized: "Avg"), triple.0)
                 Spacer()
-                labeled("Min", triple.1)
+                labeled(String(localized: "Min"), triple.1)
                 Spacer()
-                labeled("Max", triple.2)
+                labeled(String(localized: "Max"), triple.2)
             }
         }
         .padding(16)
@@ -147,7 +147,7 @@ struct SessionDetailView: View {
 
             if session.samples.isEmpty {
                 ContentUnavailableView(
-                    "No minute data",
+                    String(localized: "No minute data"),
                     systemImage: "chart.xyaxis.line",
                     description: Text("This session doesn’t have a speed series from Health.")
                 )
@@ -258,17 +258,17 @@ private enum SessionChartMetric: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .speed: "Speed"
-        case .pace: "Pace"
-        case .tempo: "Tempo"
+        case .speed: String(localized: "Speed")
+        case .pace: String(localized: "Pace")
+        case .tempo: String(localized: "Tempo")
         }
     }
 
     func axisLabel(metric: Bool) -> String {
         switch self {
         case .speed: Formatters.speedUnit(metric: metric)
-        case .pace: metric ? "min/km" : "min/mi"
-        case .tempo: "spm"
+        case .pace: metric ? String(localized: "min/km") : String(localized: "min/mi")
+        case .tempo: String(localized: "spm")
         }
     }
 }

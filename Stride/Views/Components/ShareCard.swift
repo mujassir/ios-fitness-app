@@ -53,7 +53,7 @@ struct ShareCardImage: Transferable, Sendable {
 struct ShareCardButton: View {
     @Environment(AppModel.self) private var model
     let content: ShareCardContent
-    var label: String = "Share"
+    var label: String = String(localized: "Share")
 
     var body: some View {
         ShareLink(
@@ -221,12 +221,12 @@ enum ShareCards {
             Formatters.distanceUnit(totals.distanceMeters, metric: metric)
         )
         var stats = [
-            ShareCardContent.Stat(label: "Distance", value: distance.0, unit: distance.1),
-            ShareCardContent.Stat(label: "Steps", value: Formatters.steps(totals.steps), unit: ""),
-            ShareCardContent.Stat(label: "Energy", value: Formatters.calories(totals.calories), unit: "kcal")
+            ShareCardContent.Stat(label: String(localized: "Distance"), value: distance.0, unit: distance.1),
+            ShareCardContent.Stat(label: String(localized: "Steps"), value: Formatters.steps(totals.steps), unit: String(localized: "")),
+            ShareCardContent.Stat(label: String(localized: "Energy"), value: Formatters.calories(totals.calories), unit: Formatters.energyUnit)
         ]
         if totals.duration >= 60 {
-            stats.append(.init(label: "Time", value: Formatters.duration(totals.duration), unit: ""))
+            stats.append(.init(label: String(localized: "Time"), value: Formatters.duration(totals.duration), unit: String(localized: "")))
         }
 
         let rings = SummaryRings.shownTabs(settings)
@@ -236,7 +236,7 @@ enum ShareCards {
         let lines = ActivityKind.allCases.compactMap { kind -> String? in
             let stats = breakdown.byKind[kind] ?? ActivityKindStats()
             guard stats.count > 0 else { return nil }
-            let sessions = stats.count > 1 ? " (\(stats.count) sessions)" : ""
+            let sessions = stats.count > 1 ? " (" + String(localized: "\(stats.count) sessions") + ")" : ""
             return "\(kind.title) · \(Formatters.distance(stats.distanceMeters, metric: metric)) · \(Formatters.duration(stats.duration))\(sessions)"
         }
 
@@ -261,21 +261,21 @@ enum ShareCards {
         let distanceUnit = Formatters.distanceUnit(session.distanceMeters, metric: metric)
 
         var stats = [
-            ShareCardContent.Stat(label: "Time", value: Formatters.duration(session.duration), unit: ""),
+            ShareCardContent.Stat(label: String(localized: "Time"), value: Formatters.duration(session.duration), unit: String(localized: "")),
             ShareCardContent.Stat(
-                label: "Avg speed",
+                label: String(localized: "Avg speed"),
                 value: Formatters.speedValue(session.averageSpeedKmh, metric: metric),
                 unit: Formatters.speedUnit(metric: metric)
             ),
             ShareCardContent.Stat(
-                label: "Pace",
+                label: String(localized: "Pace"),
                 value: Formatters.paceValue(secondsPerMeter: session.averagePaceSecondsPerMeter, metric: metric),
                 unit: Formatters.paceUnit(metric: metric)
             ),
-            ShareCardContent.Stat(label: "Energy", value: Formatters.calories(session.calories), unit: "kcal")
+            ShareCardContent.Stat(label: String(localized: "Energy"), value: Formatters.calories(session.calories), unit: Formatters.energyUnit)
         ]
         if session.steps > 0 {
-            stats.append(.init(label: "Steps", value: Formatters.steps(session.steps), unit: ""))
+            stats.append(.init(label: String(localized: "Steps"), value: Formatters.steps(session.steps), unit: String(localized: "")))
         }
 
 
@@ -284,7 +284,7 @@ enum ShareCards {
             subtitle: "\(day) · \(times)",
             symbol: session.kind.symbol,
             tint: session.kind.color,
-            headline: .init(label: "Distance", value: distanceValue, unit: distanceUnit),
+            headline: .init(label: String(localized: "Distance"), value: distanceValue, unit: distanceUnit),
             stats: stats
         )
     }
@@ -308,35 +308,35 @@ extension ShareCards {
         let paceUnit = Formatters.paceUnit(metric: metric)
 
         var items: [ShareCardContent.Stat] = [
-            .init(label: "Time", value: Formatters.duration(stats.duration), unit: ""),
+            .init(label: String(localized: "Time"), value: Formatters.duration(stats.duration), unit: String(localized: "")),
             .init(
-                label: "Avg speed",
+                label: String(localized: "Avg speed"),
                 value: Formatters.speedValue(stats.duration > 0 ? stats.distanceMeters / stats.duration * 3.6 : nil, metric: metric),
                 unit: speedUnit
             ),
             .init(
-                label: "Avg pace",
+                label: String(localized: "Avg pace"),
                 value: Formatters.paceValue(secondsPerMeter: stats.averagePaceSecondsPerMeter, metric: metric),
                 unit: paceUnit
             ),
-            .init(label: "Energy", value: Formatters.calories(stats.calories), unit: "kcal"),
-            .init(label: "Steps", value: Formatters.steps(stats.steps), unit: "")
+            .init(label: String(localized: "Energy"), value: Formatters.calories(stats.calories), unit: Formatters.energyUnit),
+            .init(label: String(localized: "Steps"), value: Formatters.steps(stats.steps), unit: String(localized: ""))
         ]
         if !sessions.isEmpty {
-            items.append(.init(label: "Sessions", value: "\(sessions.count)", unit: ""))
+            items.append(.init(label: String(localized: "Sessions"), value: String(localized: "\(sessions.count)"), unit: String(localized: "")))
         }
         if let top = sessions.compactMap(\.maxSpeedKmh).max() {
-            items.append(.init(label: "Top speed", value: Formatters.speedValue(top, metric: metric), unit: speedUnit))
+            items.append(.init(label: String(localized: "Top speed"), value: Formatters.speedValue(top, metric: metric), unit: speedUnit))
         }
         if let best = sessions.compactMap(\.minPaceSecondsPerMeter).min() {
-            items.append(.init(label: "Best pace", value: Formatters.paceValue(secondsPerMeter: best, metric: metric), unit: paceUnit))
+            items.append(.init(label: String(localized: "Best pace"), value: Formatters.paceValue(secondsPerMeter: best, metric: metric), unit: paceUnit))
         }
         if let cadence = weightedCadence(sessions) {
-            items.append(.init(label: "Cadence", value: Formatters.tempoValue(cadence), unit: "spm"))
+            items.append(.init(label: String(localized: "Cadence"), value: Formatters.tempoValue(cadence), unit: Formatters.tempoUnit))
         }
         if sessions.count > 1, let longest = sessions.max(by: { $0.distanceMeters < $1.distanceMeters }) {
             items.append(.init(
-                label: "Longest",
+                label: String(localized: "Longest"),
                 value: Formatters.distanceValue(longest.distanceMeters, metric: metric),
                 unit: Formatters.distanceUnit(longest.distanceMeters, metric: metric)
             ))
@@ -352,7 +352,7 @@ extension ShareCards {
             return "\(when) · \(Formatters.distance(session.distanceMeters, metric: metric)) · \(Formatters.duration(session.duration)) · \(pace)"
         }
         if sessions.count > 8 {
-            lines.insert("… and \(sessions.count - 8) earlier", at: 0)
+            lines.insert(String(localized: "… and \(sessions.count - 8) earlier"), at: 0)
         }
 
         return ShareCardContent(
@@ -361,7 +361,7 @@ extension ShareCards {
             symbol: kind.symbol,
             tint: kind.color,
             headline: .init(
-                label: "Distance",
+                label: String(localized: "Distance"),
                 value: Formatters.distanceValue(stats.distanceMeters, metric: metric),
                 unit: Formatters.distanceUnit(stats.distanceMeters, metric: metric)
             ),
@@ -383,20 +383,20 @@ extension ShareCards {
         let totals = breakdown.totals
         var items: [ShareCardContent.Stat] = [
             .init(
-                label: "Distance",
+                label: String(localized: "Distance"),
                 value: Formatters.distanceValue(totals.distanceMeters, metric: metric),
                 unit: Formatters.distanceUnit(totals.distanceMeters, metric: metric)
             ),
-            .init(label: "Energy", value: Formatters.calories(totals.calories), unit: "kcal"),
-            .init(label: "Active time", value: Formatters.duration(totals.duration), unit: "")
+            .init(label: String(localized: "Energy"), value: Formatters.calories(totals.calories), unit: Formatters.energyUnit),
+            .init(label: String(localized: "Active time"), value: Formatters.duration(totals.duration), unit: String(localized: ""))
         ]
         let perDay = days.map { ($0, daySummary($0).steps) }
         if perDay.count > 1 {
             let average = perDay.reduce(0) { $0 + $1.1 } / perDay.count
-            items.append(.init(label: "Daily avg", value: Formatters.steps(average), unit: ""))
+            items.append(.init(label: String(localized: "Daily avg"), value: Formatters.steps(average), unit: String(localized: "")))
             if let best = perDay.max(by: { $0.1 < $1.1 }), best.1 > 0 {
                 items.append(.init(
-                    label: "Best day",
+                    label: String(localized: "Best day"),
                     value: Formatters.steps(best.1),
                     unit: best.0.formatted(.dateTime.weekday(.abbreviated).day())
                 ))
@@ -404,10 +404,10 @@ extension ShareCards {
         }
         return ShareCardContent(
             title: caption,
-            subtitle: "Steps",
+            subtitle: String(localized: "Steps"),
             symbol: ActivityTab.stepper.symbol,
             tint: Palette.steps,
-            headline: .init(label: "Steps", value: Formatters.steps(totals.steps), unit: "steps"),
+            headline: .init(label: String(localized: "Steps"), value: Formatters.steps(totals.steps), unit: String(localized: "steps")),
             stats: items,
             lines: dayLines(perDay.map { ($0.0, Formatters.steps($0.1)) })
         )
@@ -423,21 +423,21 @@ extension ShareCards {
     ) -> ShareCardContent {
         let totals = breakdown.totals
         var items: [ShareCardContent.Stat] = [
-            .init(label: "Time", value: Formatters.duration(totals.duration), unit: ""),
-            .init(label: "Steps", value: Formatters.steps(totals.steps), unit: "")
+            .init(label: String(localized: "Time"), value: Formatters.duration(totals.duration), unit: ""),
+            .init(label: String(localized: "Steps"), value: Formatters.steps(totals.steps), unit: String(localized: ""))
         ]
         for kind in ActivityKind.allCases {
             if let stats = breakdown.byKind[kind], stats.calories > 1 {
-                items.append(.init(label: kind.title, value: Formatters.calories(stats.calories), unit: "kcal"))
+                items.append(.init(label: kind.title, value: Formatters.calories(stats.calories), unit: Formatters.energyUnit))
             }
         }
         let perDay = days.map { ($0, daySummary($0).calories) }
         if perDay.count > 1 {
             let average = perDay.reduce(0) { $0 + $1.1 } / Double(perDay.count)
-            items.append(.init(label: "Daily avg", value: Formatters.calories(average), unit: "kcal"))
+            items.append(.init(label: String(localized: "Daily avg"), value: Formatters.calories(average), unit: Formatters.energyUnit))
             if let best = perDay.max(by: { $0.1 < $1.1 }), best.1 > 0.5 {
                 items.append(.init(
-                    label: "Best day",
+                    label: String(localized: "Best day"),
                     value: Formatters.calories(best.1),
                     unit: best.0.formatted(.dateTime.weekday(.abbreviated).day())
                 ))
@@ -445,12 +445,12 @@ extension ShareCards {
         }
         return ShareCardContent(
             title: caption,
-            subtitle: "Energy",
+            subtitle: String(localized: "Energy"),
             symbol: ActivityTab.energy.symbol,
             tint: Palette.energy,
-            headline: .init(label: "Energy", value: Formatters.calories(totals.calories), unit: "kcal"),
+            headline: .init(label: String(localized: "Energy"), value: Formatters.calories(totals.calories), unit: Formatters.energyUnit),
             stats: items,
-            lines: dayLines(perDay.map { ($0.0, "\(Formatters.calories($0.1)) kcal") })
+            lines: dayLines(perDay.map { ($0.0, Formatters.calories($0.1) + " " + Formatters.energyUnit) })
         )
     }
 
