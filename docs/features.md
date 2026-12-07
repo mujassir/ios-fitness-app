@@ -1,6 +1,6 @@
 # RunCheck features
 
-RunCheck reads the steps, distance, speed and energy already in Apple Health and turns them into walk, jog and run stats. It only reads Health. It never records workouts or writes to Health.
+RunCheck reads the steps, distance, speed, energy and sleep already in Apple Health and turns them into walk, jog, run and sleep stats. It only reads Health. It never records workouts or writes to Health.
 
 This page lists everything in the app as of November 2026, including the changes since 1.0.0 (build 2).
 
@@ -12,6 +12,7 @@ This page lists everything in the app as of November 2026, including the changes
 - [Running, Jogging and Walk](#running-jogging-and-walk)
 - [Steps](#steps)
 - [Energy](#energy)
+- [Sleep](#sleep)
 - [Sessions](#sessions)
 - [Session detail](#session-detail)
 - [You (settings)](#you-settings)
@@ -23,7 +24,7 @@ This page lists everything in the app as of November 2026, including the changes
 
 ## Tabs
 
-The bottom bar has **Summary**, up to five optional tabs, and **You**.
+The bottom bar has **Summary**, up to six optional tabs, and **You**.
 
 | Tab | Shows | On by default |
 |---|---|---|
@@ -33,6 +34,7 @@ The bottom bar has **Summary**, up to five optional tabs, and **You**.
 | Walk | The same for walking | No |
 | Steps | Steps against the step goal, distance and energy | Yes (new installs) |
 | Energy | Active energy against the energy goal, and energy by kind | No |
+| Sleep | Time asleep against the sleep goal, sleep stages, bedtimes and wake-ups | No |
 | You | Settings | Always |
 
 - Turn tabs on or off in **You → Tabs**.
@@ -112,6 +114,15 @@ Each kind has its own tab:
 - Energy by kind: Walk, Jogging and Running.
 - **By each day** (Week and Month): a bar and the energy for each day.
 
+## Sleep
+
+Sleep comes from Apple Health: an Apple Watch worn to bed, the iPhone Sleep Focus schedule, or another sleep app. A night is filed under the morning it ends (records from 6 pm the day before to 6 pm that day), so Monday shows Sunday night's sleep. Where an iPhone and a Watch both record the same night, each minute counts once and the Watch's stages win.
+
+- **Daily**: a ring with time asleep against the sleep goal; **Bedtime**, **Wake Up**, **In Bed**, **Efficiency** (asleep ÷ in bed), **Awake** and **Woke Up** (times awake during the night) tiles; a **Sleep stages** chart showing when you were awake, in REM, core or deep sleep; and the time and share of each stage.
+- **Week and Month**: a ring with the average night against the goal; **Goal Met** (nights at or above the goal), **Avg In Bed**, **Avg Bedtime**, **Avg Wake Up**, **Efficiency** and **Consistency** (how much bedtime moves, ± minutes) tiles; a **Time asleep** bar chart stacked by stage with the goal and average lines; a **Sleep schedule** chart from bedtime to wake-up for each night; average stages; and **By each night**.
+- Nights without stages (iPhone only, or older Watches) show as plain **Asleep**.
+- Sleep has no ring on Summary and no widget.
+
 ## Sessions
 
 RunCheck builds sessions from Health's minute-by-minute steps, distance and speed.
@@ -149,7 +160,7 @@ Tap a session to open it:
   <img src="screenshots/you-goals.jpg" width="200" alt="You: Goals">
 </p>
 
-- **Tabs**: turn Running, Jogging, Walk, Steps and Energy on or off. The switches use the system colour, and each icon shows its kind's colour.
+- **Tabs**: turn Running, Jogging, Walk, Steps, Energy and Sleep on or off. The switches use the system colour, and each icon shows its kind's colour.
 - **Goals**: pick **Daily**, **Weekly** or **Monthly**, then set the goals for that period. Only the tabs that are on show a goal. If no tab is on, the steps goal still shows, because Summary then uses a steps ring.
 
   | Goal | Daily | Weekly | Monthly |
@@ -159,6 +170,8 @@ Tap a session to open it:
   | Jogging | 2 km | 10 km | 40 km |
   | Walk | 3 km | 20 km | 80 km |
   | Energy | 400 kcal | 2,800 kcal | 12,000 kcal |
+
+  Sleep has one goal, hours per night (8 h by default, 4–12 h in 15-minute steps). Week and Month compare the average night with it.
 
 - **Appearance**: **System** (the default, follows the iPhone), **Light** or **Dark**. Alerts and sheets follow it too.
 - **Units**: kilometres or miles, and body weight (used to estimate energy).

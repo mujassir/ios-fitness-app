@@ -148,7 +148,7 @@ final class AppModel {
         })
 
         // Publish every mode so Edit Widget checkboxes always have data.
-        let tabs = settings.tabOrder
+        let tabs = settings.tabOrder.filter(\.isActivity)
         let modes: [WidgetModeProgress] = tabs.map { tab in
             let dailyRing = SummaryRings.ring(
                 for: tab, settings: settings, breakdown: todayBreakdown, goalPeriod: .daily
@@ -214,7 +214,7 @@ final class AppModel {
         let snapshot = WidgetSnapshot(
             updatedAt: .now,
             usesMetric: settings.usesMetric,
-            enabledTabRaws: settings.orderedEnabledTabs.map(\.rawValue),
+            enabledTabRaws: settings.orderedEnabledTabs.filter(\.isActivity).map(\.rawValue),
             modes: modes
         )
         WidgetSnapshotStore.save(snapshot)
@@ -234,7 +234,8 @@ final class AppModel {
 
     private static func comparisonMetric(for tab: ActivityTab) -> ComparisonMetric {
         switch tab {
-        case .stepper: .steps
+        // Sleep has no widget; it never reaches here.
+        case .stepper, .sleep: .steps
         case .energy: .energy
         case .run: .distance(.run)
         case .jog: .distance(.jog)
@@ -248,6 +249,8 @@ final class AppModel {
             return (breakdown.byKind[kind] ?? ActivityKindStats()).distanceMeters
         case .energy:
             return breakdown.totals.calories
+        case .sleep:
+            return 0
         case .steps, .summary:
             return Double(breakdown.totals.steps)
         }

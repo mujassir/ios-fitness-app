@@ -71,6 +71,7 @@ final class AppSettings {
         case .walk: "walk"
         case .stepper: "steps"
         case .energy: "energy"
+        case .sleep: "sleep"
         }
     }
 
@@ -200,6 +201,13 @@ final class AppSettings {
 
     func setEnergyGoal(_ value: Int, for period: GoalPeriod) {
         periodGoals["energy.\(period.rawValue)"] = Double(value)
+    }
+
+    /// Hours of sleep a night. One goal for every period: Week and Month
+    /// compare the average night with it.
+    var sleepGoalHours: Double {
+        get { periodGoals["sleep.daily"] ?? GoalDefaults.sleepHours }
+        set { periodGoals["sleep.daily"] = newValue }
     }
 
     /// Distance goal in km, or nil when there is none (running and jogging

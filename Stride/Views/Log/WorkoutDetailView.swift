@@ -84,6 +84,7 @@ struct WorkoutDetailView: View {
                 Button("Delete", role: .destructive) { confirmDelete = true }
             }
         }
+        .tint(Palette.accent)
         .alert("Delete this workout?", isPresented: $confirmDelete) {
             Button("Delete", role: .destructive) {
                 modelContext.delete(workout)
@@ -92,5 +93,6 @@ struct WorkoutDetailView: View {
             }
             Button("Cancel", role: .cancel) {}
         }
+        .neutralAlertTint()
     }
 }

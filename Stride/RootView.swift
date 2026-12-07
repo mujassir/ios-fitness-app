@@ -17,6 +17,7 @@ struct RootView: View {
                 ModePickerView()
             } else {
                 MainTabView()
+                    .tint(Palette.accent)
                     .alert("No Health data", isPresented: held($showsAccessPrompt)) {
                         Button("Open Health") { model.health.openHealthApp() }
                         Button("Try Again") {
@@ -26,6 +27,7 @@ struct RootView: View {
                     } message: {
                         Text("RunCheck can't read any steps or workouts. In Health, tap your profile, then Apps → RunCheck, and turn on all categories.")
                     }
+                    .neutralAlertTint()
             }
         }
         .tint(Color.accentColor)
@@ -82,6 +84,7 @@ struct RootView: View {
             }
         }
         // The update alert waits until What's New is closed.
+        .tint(Palette.accent)
         .alert("Update available", isPresented: held($updates.showsPrompt)) {
             Button("Update") { model.updates.openAppStore() }
             Button("Not Now", role: .cancel) { model.updates.skipAvailableVersion() }
@@ -90,6 +93,7 @@ struct RootView: View {
                 Text("RunCheck \(version) is on the App Store. You have \(model.updates.currentVersion).")
             }
         }
+        .neutralAlertTint()
     }
 
     /// Launch work once onboarding is done: Health access, update check, observers.

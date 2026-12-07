@@ -90,6 +90,7 @@ struct ModePickerView: View {
         case .walk: String(localized: "Steady walks that count as sessions")
         case .stepper: String(localized: "Daily, weekly and monthly step goals")
         case .energy: String(localized: "Active energy against your kcal goal")
+        case .sleep: String(localized: "Time asleep, sleep stages and bedtimes")
         }
     }
 }

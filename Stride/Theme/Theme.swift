@@ -1,11 +1,13 @@
 import SwiftUI
 
 enum Palette {
+    static let accent = Color("AccentColor")
     static let walk = Color("WalkColor")
     static let jog = Color("JogColor")
     static let run = Color("RunColor")
     static let steps = Color.cyan
     static let energy = Color.purple
+    static let sleep = Color.indigo
     static let ringTrack = Color.primary.opacity(0.08)
 }
 
@@ -73,6 +75,19 @@ enum Formatters {
         number(max(0, value), fractionDigits: 0)
     }
 
+    /// Sleep time as hours and minutes, e.g. "7h 32m" ("٧س ٣٢د" in Arabic).
+    static func sleepDuration(_ interval: TimeInterval) -> String {
+        let minutes = max(0, Int((interval / 60).rounded()))
+        return Duration.seconds(minutes * 60)
+            .formatted(.units(allowed: [.hours, .minutes], width: .narrow, zeroValueUnits: .hide))
+            .ifEmpty("0m")
+    }
+
+    /// A clock time such as "10:45 PM".
+    static func clock(_ date: Date) -> String {
+        date.formatted(date: .omitted, time: .shortened)
+    }
+
     static var energyUnit: String { String(localized: "kcal", comment: "Unit: kilocalories") }
 
     static func weekday(_ date: Date) -> String {
@@ -119,5 +134,21 @@ enum Formatters {
         guard value != "—" else { return value }
         let unit = tempoUnit
         return String(localized: "\(value) \(unit)", comment: "A value and its unit, e.g. 3.20 km")
+    }
+}
+
+private extension String {
+    func ifEmpty(_ fallback: String) -> String {
+        isEmpty ? fallback : self
+    }
+}
+
+extension View {
+    /// Alert and confirmation-dialog buttons take the tint of the view they
+    /// are attached to, so they'd be the green accent. Put `.tint(Palette.accent)`
+    /// just before `.alert` (keeping the view green) and this just after it,
+    /// so the buttons use the text colour: black in light mode, white in dark.
+    func neutralAlertTint() -> some View {
+        tint(.primary)
     }
 }

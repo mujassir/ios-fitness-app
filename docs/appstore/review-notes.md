@@ -2,6 +2,44 @@
 
 Paste the text below into App Store Connect → App Review Information → Notes (plain text, under 4,000 characters).
 
+## 1.4.1 (build 2)
+
+3,480 characters. Entered in App Store Connect for issue #29 on 7 December 2026.
+
+```
+1. WALKTHROUGH
+No screen recording attached; available on request. From launch: Health permission, first-launch tab picker (Steps by default), Summary (Daily/Week/Month), swipe between days or weeks, a Steps or Running tab with goal ring and "by this point" chart, a session detail, and You (Tabs, Goals, Language, Advanced, Appearance, Units, About). No accounts, UGC or paid content.
+
+2. PURPOSE AND TARGET AUDIENCE
+RunCheck is a private stats app for walkers, joggers and runners. It reads Apple Health on device, sorts movement by speed into walk, jog and run, and shows daily, weekly and monthly totals against goals, plus optional sleep stats. No account or subscription; works offline. Localized in English and Arabic (Saudi wording, RTL).
+
+3. SETUP AND MAIN FEATURES
+No login. Please test on an iPhone with some step history (or zeros if Health is empty).
+a) Launch → Continue → Turn On All and Allow on the Health sheet.
+b) Tab picker: keep Steps (optionally add Running) → Continue.
+c) Summary: Daily / Week / Month; swipe between days or weeks; Month has this month and the three before.
+d) Steps or Running: goal ring, by-each-day, comparison chart vs 7 days / 4 weeks before.
+e) You: Tabs; Goals (Suggest Higher Goals); Language (opens Settings → RunCheck → Language); Advanced (pace); Units; About.
+f) Widgets: Add Widget → RunCheck; edit Daily/Weekly/Monthly and modes; tap opens that period.
+
+From 1.4.0: Arabic (RTL); default 4,000 steps/day; running goals from last 30 days; opt-in Suggest Higher Goals; pace under You → Advanced.
+
+NEW IN 1.4.1: Sleep tab, OFF by default. Turn it on in You → Tabs. Sleep read access is asked for on the same Health sheet as the other types (updating users see the sheet once more for it). Daily shows the night's stages, bedtime, wake-up, time in bed, efficiency and awakenings; Week/Month show time asleep vs a sleep goal (You → Goals, default 8h, 4–12h), schedule and consistency. If Health has no sleep in the last 90 days, an alert offers Add Anyway, Open Health or Not Now. Sleep data comes from Apple Watch, Sleep Focus or another app; RunCheck only reads it to show these stats. Sleep is not in Summary rings, widgets or goal suggestions.
+
+4. EXTERNAL SERVICES
+None except a daily App Store lookup (itunes.apple.com/lookup) for the latest version number (app ID and country only). No third-party SDKs, analytics, ads, auth, payments or AI. On-device: HealthKit, SwiftUI, Swift Charts, WidgetKit. Ratings use Apple's system review prompt only.
+
+5. REGIONAL DIFFERENCES
+English and Arabic. Arabic is RTL with the iPhone's number/date formats. Stats week/month ranges stay Gregorian (Sunday-start) so they match Health history; display formatting follows the region. Otherwise the same everywhere offered.
+
+6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not applicable. Activity and sleep stats only; not a medical device; no medical advice; no third-party content.
+
+Permissions: Apple Health read only (steps, walking/running distance and speed, active energy, exercise minutes, workouts, sleep analysis). Never writes to Health; the update usage string is required by HealthKit and says so. Background delivery only refreshes steps. Health data stays on device, not in iCloud, not for ads. App Group group.com.mujassir.runcheck shares an on-device widget snapshot only. No location, motion, camera, mic, contacts or notifications.
+Privacy: https://mujassir.com/runcheck/privacy
+Support: https://mujassir.com/runcheck/support
+```
+
 ## 1.4.0 (build 1)
 
 3,048 characters. Ready to paste for issue #27.
