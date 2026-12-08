@@ -7,13 +7,20 @@ import WidgetKit
 struct SmallWidgetView: View {
     let modes: [WidgetDisplayMode]
     let period: RunCheckWidgetPeriod
+    var streakDays: Int? = nil
 
     var body: some View {
         VStack(spacing: 6) {
-            Text(period.title)
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            HStack(spacing: 4) {
+                Text(period.title)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                Spacer(minLength: 0)
+                if let streakDays {
+                    StreakChip(days: streakDays)
+                }
+            }
             Spacer(minLength: 0)
             ZStack {
                 if modes.count > 1 {
@@ -44,6 +51,7 @@ struct SmallWidgetView: View {
 struct MediumWidgetView: View {
     let modes: [WidgetDisplayMode]
     let period: RunCheckWidgetPeriod
+    var streakDays: Int? = nil
 
     var body: some View {
         if modes.count > 1 {
@@ -58,9 +66,15 @@ struct MediumWidgetView: View {
             WidgetConcentricRings(modes: Array(modes.prefix(5)))
                 .frame(width: 96, height: 96)
             VStack(alignment: .leading, spacing: 8) {
-                Text(period.title)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                HStack(spacing: 4) {
+                    Text(period.title)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    Spacer(minLength: 0)
+                    if let streakDays {
+                        StreakChip(days: streakDays)
+                    }
+                }
                 ForEach(Array(modes.prefix(4))) { mode in
                     modeListRow(mode)
                 }
@@ -77,6 +91,9 @@ struct MediumWidgetView: View {
                         .foregroundStyle(WidgetPalette.color(mode.colorName))
                     if mode.goalMet {
                         GoalBadge()
+                    }
+                    if let streakDays {
+                        StreakChip(days: streakDays)
                     }
                 }
                 Text(period.title)
@@ -137,6 +154,7 @@ struct LargeWidgetView: View {
     let modes: [WidgetDisplayMode]
     let period: RunCheckWidgetPeriod
     let updatedAt: Date
+    var streakDays: Int? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -146,6 +164,9 @@ struct LargeWidgetView: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                 Spacer()
+                if let streakDays {
+                    StreakChip(days: streakDays)
+                }
                 if modes.contains(where: \.goalMet) {
                     GoalBadge(label: String(localized: "Goal"))
                 }
@@ -418,6 +439,23 @@ struct InlineAccessoryView: View {
 }
 
 // MARK: - Pieces
+
+/// Flame and the number of days in a row at the daily step goal.
+struct StreakChip: View {
+    let days: Int
+
+    var body: some View {
+        HStack(spacing: 2) {
+            Image(systemName: "flame.fill")
+            Text(days, format: .number)
+                .monospacedDigit()
+        }
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(WidgetPalette.color("steps"))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Step streak: \(days) days"))
+    }
+}
 
 struct GoalBadge: View {
     var label: String = String(localized: "Goal")

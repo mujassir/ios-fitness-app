@@ -114,6 +114,7 @@ struct StatsView: View {
                     if focus == .summary, period == .daily, isReady,
                        Calendar.current.isDateInToday(selectedDay) {
                         InsightCards()
+                        StepStreakCard()
                     }
 
                     Group {

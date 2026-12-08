@@ -59,6 +59,8 @@ final class AppSettings {
         static let goalDefaultsMigrated = "goalDefaultsV2Migrated"
         static let suggestsGoalIncreases = "suggestsGoalIncreases"
         static let goalSuggestionSnoozes = "goalSuggestionSnoozes"
+        static let bestStepStreak = "bestStepStreak"
+        static let bestStepStreakGoal = "bestStepStreakGoal"
     }
 
     /// App Group shared with the Home Screen widget extension.
@@ -291,6 +293,28 @@ final class AppSettings {
         return "celebrated.\(tab.rawValue).\(period.rawValue).\(formatter.string(from: anchor))"
     }
 
+    /// Longest step streak seen, kept past the year of history RunCheck
+    /// reads. Only valid for `bestStepStreakGoal`; a new goal starts over.
+    private(set) var bestStepStreak: Int {
+        didSet { UserDefaults.standard.set(bestStepStreak, forKey: Keys.bestStepStreak) }
+    }
+
+    private(set) var bestStepStreakGoal: Int {
+        didSet { UserDefaults.standard.set(bestStepStreakGoal, forKey: Keys.bestStepStreakGoal) }
+    }
+
+    /// The best streak to show for `streak`, worked out at today's goal.
+    func bestStepStreak(for streak: StepStreak) -> Int {
+        bestStepStreakGoal == dailyStepGoal ? max(bestStepStreak, streak.best) : streak.best
+    }
+
+    /// Remembers `streak`'s best for the current goal.
+    func recordStepStreak(_ streak: StepStreak) {
+        let best = bestStepStreak(for: streak)
+        if bestStepStreakGoal != dailyStepGoal { bestStepStreakGoal = dailyStepGoal }
+        if bestStepStreak != best { bestStepStreak = best }
+    }
+
     var dailyStepGoal: Int {
         didSet { UserDefaults.standard.set(dailyStepGoal, forKey: Keys.stepGoal) }
     }
@@ -407,6 +431,8 @@ final class AppSettings {
         Self.migrateGoalDefaults(defaults, existingUser: completedOnboarding)
         hasCompletedOnboarding = completedOnboarding
         dailyStepGoal = (defaults.object(forKey: Keys.stepGoal) as? Int) ?? GoalDefaults.dailySteps
+        bestStepStreak = defaults.integer(forKey: Keys.bestStepStreak)
+        bestStepStreakGoal = defaults.integer(forKey: Keys.bestStepStreakGoal)
         unitSystem = UnitSystem(rawValue: defaults.string(forKey: Keys.units) ?? "") ?? .metric
         appearance = AppAppearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
         weightKilograms = (defaults.object(forKey: Keys.weight) as? Double) ?? 70

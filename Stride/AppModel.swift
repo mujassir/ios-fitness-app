@@ -36,8 +36,20 @@ final class AppModel {
         await health.refreshWeek()
         await health.refreshWorkouts(weightKilograms: settings.weightKilograms)
         await prewarm()
+        settings.recordStepStreak(stepStreak)
         publishWidgetSnapshot()
         considerAppReview()
+    }
+
+    /// Days in a row at the daily step goal, from the last year of steps.
+    var stepStreak: StepStreak {
+        StepStreak.compute(
+            stepsByDay: Dictionary(
+                health.stepHistory.map { ($0.date, $0.steps) },
+                uniquingKeysWith: +
+            ),
+            goal: settings.dailyStepGoal
+        )
     }
 
     /// Makes sure Health data is loaded for a Siri or Shortcuts question.
@@ -228,11 +240,14 @@ final class AppModel {
                 monthlyCompare: monthlyCompare
             )
         }
+        var streak = stepStreak
+        streak.best = settings.bestStepStreak(for: streak)
         let snapshot = WidgetSnapshot(
             updatedAt: .now,
             usesMetric: settings.usesMetric,
             enabledTabRaws: settings.orderedEnabledTabs.filter(\.isActivity).map(\.rawValue),
-            modes: modes
+            modes: modes,
+            stepStreak: health.stepHistory.isEmpty ? nil : WidgetStreak(asOf: today, streak: streak)
         )
         WidgetSnapshotStore.save(snapshot)
         WidgetCenter.shared.reloadAllTimelines()

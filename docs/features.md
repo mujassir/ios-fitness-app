@@ -72,6 +72,7 @@ The day and week chips take the colour of the tab you're on.
 
 - **Rings**: one ring per tab that's on (Running, Jogging, Walk, Steps, Energy), one inside the other. Each fills against its own goal for the period (daily goal in Daily, weekly in Week, monthly in Month). A ring with nothing in it is hidden. Next to the rings, each kind shows its value and goal, such as "9.85 km of 3.00 km".
 - **Totals**: distance, steps, energy and time for the day, week or month.
+- **Step streak** (Daily, today): days in a row that met the daily step goal, and the best streak. Today doesn't break the streak until the day ends; it adds a day once the goal is met. Days are read from the last year of steps, and the best is remembered beyond that. Changing the daily step goal starts the best over. The card is hidden while Health returns no data. Home Screen widgets can show it as a flame and a number: edit the widget and turn on **Step Streak**.
 - **Activity cards**: one card each for Walk, Jogging and Running, with distance, time, average speed and energy. A card only shows when that kind has at least one session. It says "N sessions" only when there's more than one.
   - Tap a card with one session to open that session's detail.
   - Tap a card with several sessions to open the list of them.

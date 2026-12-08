@@ -419,3 +419,37 @@ SHORTCUT_PHRASES = {
     "Open ${tab} in ${applicationName}": "افتح ${tab} في ${applicationName}",
     "Show ${tab} in ${applicationName}": "وريني ${tab} في ${applicationName}",
 }
+
+# Step streak (issue #22)
+AR.update({
+    "Best": "الأفضل",
+    "Step streak": "سلسلة الخطوات",
+    "Step Streak": "سلسلة الخطوات",
+    "Goal met today. Keep it going tomorrow.": "حققت هدفك اليوم. كمّل بكرة.",
+    "Reach %@ steps today to keep it going.": "امشِ %@ خطوة اليوم عشان تكمّل السلسلة.",
+    "Reach %@ steps today to start a streak.": "امشِ %@ خطوة اليوم عشان تبدأ سلسلة.",
+})
+PLURALS.update({
+    "%lld days": {
+        "en": {"one": "%lld day", "other": "%lld days"},
+        "ar": {
+            "zero": "%lld يوم",
+            "one": "يوم واحد",
+            "two": "يومين",
+            "few": "%lld أيام",
+            "many": "%lld يوم",
+            "other": "%lld يوم",
+        },
+    },
+    "Step streak: %lld days": {
+        "en": {"one": "Step streak: %lld day", "other": "Step streak: %lld days"},
+        "ar": {
+            "zero": "سلسلة الخطوات: %lld يوم",
+            "one": "سلسلة الخطوات: يوم واحد",
+            "two": "سلسلة الخطوات: يومين",
+            "few": "سلسلة الخطوات: %lld أيام",
+            "many": "سلسلة الخطوات: %lld يوم",
+            "other": "سلسلة الخطوات: %lld يوم",
+        },
+    },
+})

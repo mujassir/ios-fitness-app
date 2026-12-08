@@ -58,6 +58,10 @@ struct RunCheckWidgetIntent: WidgetConfigurationIntent {
     @Parameter(title: "Energy")
     var showEnergy: Bool?
 
+    /// Days in a row at the daily step goal, shown beside the period.
+    @Parameter(title: "Step Streak")
+    var showStreak: Bool?
+
     init() {
         let enabled = Set(WidgetSnapshot.appEnabledTabRaws())
         period = .daily
@@ -66,6 +70,7 @@ struct RunCheckWidgetIntent: WidgetConfigurationIntent {
         showWalk = enabled.contains("walk")
         showSteps = enabled.contains("stepper")
         showEnergy = enabled.contains("energy")
+        showStreak = false
         // At least Steps if nothing is on in the app yet.
         if !(showRunning == true || showJogging == true || showWalk == true
                 || showSteps == true || showEnergy == true) {
@@ -79,7 +84,8 @@ struct RunCheckWidgetIntent: WidgetConfigurationIntent {
         showJogging: Bool?,
         showWalk: Bool?,
         showSteps: Bool?,
-        showEnergy: Bool?
+        showEnergy: Bool?,
+        showStreak: Bool? = false
     ) {
         self.period = period
         self.showRunning = showRunning
@@ -87,6 +93,7 @@ struct RunCheckWidgetIntent: WidgetConfigurationIntent {
         self.showWalk = showWalk
         self.showSteps = showSteps
         self.showEnergy = showEnergy
+        self.showStreak = showStreak
     }
 
     static var parameterSummary: some ParameterSummary {
@@ -98,6 +105,7 @@ struct RunCheckWidgetIntent: WidgetConfigurationIntent {
             \.$showWalk
             \.$showSteps
             \.$showEnergy
+            \.$showStreak
         }
     }
 

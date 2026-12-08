@@ -115,6 +115,9 @@ struct WidgetSnapshot: Codable, Equatable, Sendable {
     var usesMetric: Bool
     var enabledTabRaws: [String]
     var modes: [WidgetModeProgress]
+    /// Days in a row at the daily step goal. Nil in snapshots from before
+    /// 1.5 and before step history has loaded.
+    var stepStreak: WidgetStreak? = nil
 
     static let storageKey = "widgetSnapshot"
 

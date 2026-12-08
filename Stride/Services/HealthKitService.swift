@@ -11,6 +11,8 @@ final class HealthKitService {
     var todayDistanceMeters = 0.0
     var todayCalories = 0.0
     var weeklySteps: [DailyStepCount] = []
+    /// Steps per day for the last year (oldest first), for the step streak.
+    private(set) var stepHistory: [DailyStepCount] = []
     var dailyMetrics: [HealthDaySummary] = []
     /// Nights of sleep keyed by the day they end on.
     private(set) var sleepNights: [Date: SleepNight] = [:]
@@ -157,9 +159,15 @@ final class HealthKitService {
         todayCalories = await energy
     }
 
+    /// Days of step totals kept for the streak: a year, plus today.
+    static let stepHistoryDays = 366
+
     func refreshWeek() async {
         guard isAvailable else { return }
-        weeklySteps = await dailySteps(days: 7)
+        // One daily-total query covers the streak's year and the last week.
+        let history = await dailySteps(days: Self.stepHistoryDays)
+        stepHistory = history
+        weeklySteps = Array(history.suffix(7))
     }
 
     func refreshWorkouts(weightKilograms _: Double = 70, covering: Date? = nil) async {
