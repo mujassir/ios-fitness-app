@@ -397,7 +397,7 @@ AR.update({
     "Opens RunCheck on a tab, showing today, this week or this month.": "يفتح تطبيق RunCheck على تبويب، ويعرض اليوم أو هالأسبوع أو هالشهر.",
     "Returns how far along you are with a daily, weekly or monthly goal, as a percentage.": "يعطيك وين وصلت في هدفك اليومي أو الأسبوعي أو الشهري، كنسبة مئوية.",
     "Returns how far you walked, jogged or ran today, this week or this month.": "يعطيك كم مشيت أو هرولت أو جريت اليوم أو هالأسبوع أو هالشهر.",
-    "Returns how many steps you've taken today, from Apple Health.": "يعطيك كم خطوة مشيت اليوم، من تطبيق الصحة.",
+    "Returns how many steps you've taken today, from Health.": "يعطيك كم خطوة مشيت اليوم، من تطبيق الصحة.",
     "Returns the active energy you've burned today, in kilocalories.": "يعطيك الطاقة النشطة اللي حرقتها اليوم، بالسعرات.",
 })
 

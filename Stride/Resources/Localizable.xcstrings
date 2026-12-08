@@ -2157,7 +2157,7 @@
         }
       }
     },
-    "Returns how many steps you've taken today, from Apple Health.": {
+    "Returns how many steps you've taken today, from Health.": {
       "localizations": {
         "ar": {
           "stringUnit": {

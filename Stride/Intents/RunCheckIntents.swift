@@ -339,7 +339,7 @@ struct RunCheckIntentSnippet: View {
 struct StepsTodayIntent: RunCheckHealthIntent {
     static var title: LocalizedStringResource { "Steps Today" }
     static var description: IntentDescription {
-        IntentDescription("Returns how many steps you've taken today, from Apple Health.")
+        IntentDescription("Returns how many steps you've taken today, from Health.")
     }
     static var authenticationPolicy: IntentAuthenticationPolicy { .requiresAuthentication }
 
