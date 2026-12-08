@@ -14,7 +14,7 @@ The only time RunCheck goes online is to check for updates: about once a day it 
 
 | Data | Why it's used | Where it goes |
 |---|---|---|
-| **Apple Health**, read only (steps, walking and running distance, walking and running speed, active energy, exercise minutes, workouts, sleep) | Shows your daily, weekly, and monthly steps, walking, jogging, and running stats, and sleep | Read on your iPhone only. RunCheck never writes to Apple Health |
+| **Apple Health**, read only (steps, walking and running distance, walking and running speed, active energy, exercise minutes, workouts, sleep, walking step length, body weight) | Shows your daily, weekly, and monthly steps, walking, jogging, and running stats, and sleep | Read on your iPhone only. RunCheck never writes to Apple Health |
 | **Settings** (step goal, units, body weight, speed thresholds) | Remembers your preferences and estimates energy for sessions | Saved on your iPhone only |
 
 RunCheck does not use your location, camera, contacts, or microphone.

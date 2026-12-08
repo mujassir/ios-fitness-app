@@ -203,9 +203,13 @@ enum GoalDefaults {
     /// Walking pace used to turn the default steps into time, for energy.
     static let walkingSpeedKmh = 5.0
 
-    /// 4,000 steps at the app's walking stride (0.76 m), about 3 km.
-    static var dailyWalkKm: Double {
-        let km = Double(dailySteps) * ActivityKind.walk.strideMeters / 1000
+    /// 4,000 steps at the standard walking stride (0.76 m), about 3 km.
+    static var dailyWalkKm: Double { dailyWalkKm(strideMeters: ActivityKind.defaultWalkStrideMeters) }
+
+    /// 4,000 steps at `strideMeters` (the step length from Apple Health when
+    /// there is one), to the nearest 0.1 km.
+    static func dailyWalkKm(strideMeters: Double) -> Double {
+        let km = Double(dailySteps) * strideMeters / 1000
         return (km * 10).rounded() / 10
     }
 

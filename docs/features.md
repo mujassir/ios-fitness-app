@@ -176,7 +176,8 @@ Tap a session to open it:
   Sleep has one goal, hours per night (8 h by default, 4–12 h in 15-minute steps). Week and Month compare the average night with it.
 
 - **Appearance**: **System** (the default, follows the iPhone), **Light** or **Dark**. Alerts and sheets follow it too.
-- **Units**: kilometres or miles, and body weight (used to estimate energy).
+- **Units**: kilometres or miles.
+- **Body**: **Use weight from Health** (on by default) uses the latest weight in Apple Health to estimate energy. Turn it off, or have no weight in Health, and the weight you set here is used. **Walking step length** is your 30-day average from Apple Health (the standard 76 cm when Health has none). It turns steps into distance when Health has steps but no distance; it doesn't change how walk, jog and run are told apart. A walk goal you never set follows it (4,000 steps' worth).
 - **Pace**: the speeds where jogging and running start.
 - **Sessions**: for walk, jog and run, the minimum session length and the join window.
 - **Apple Health**: whether Health is available, whether access is set up, and a button to allow access or manage it in the Health app.
@@ -216,7 +217,7 @@ RunCheck answers fitness questions in Siri, Spotlight and the Shortcuts app with
 ## Speed and loading
 
 - Week and Month results are worked out once and cached, so going back to Month is instant.
-- This week and this month are prepared in the background after Health data loads, and again after you change a setting that affects the stats (pace, session lengths, body weight).
+- This week and this month are prepared in the background after Health data loads, and again after you change a setting that affects the stats (pace, session lengths, body weight, step length).
 - If a period isn't ready yet, a small loading card shows instead of an empty screen.
 - Only the tab on screen is built, which keeps switching tabs quick.
 

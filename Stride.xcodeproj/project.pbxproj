@@ -61,6 +61,7 @@
 		DB60CA2C7DFE11AAED07DA02 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9BB01452FD4AD5A55E0153E0 /* Assets.xcassets */; };
 		E320C711B0539F79A670E786 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8348571D086EAC743D3B188C /* Localizable.xcstrings */; };
 		E823674B1C2D5835BE0853A2 /* GoalDefaultsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C4565BB03AF074962D34B89 /* GoalDefaultsTests.swift */; };
+		E875F738AD5408EDD6BAE899 /* BodyMeasurementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D4A7A672B85527344ADD7FB /* BodyMeasurementTests.swift */; };
 		EAE5F90528215BA085C6870A /* CelebrationCurrentPeriodTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12C3E45049D66C30F149C811 /* CelebrationCurrentPeriodTests.swift */; };
 		ED7988E818FFF6A847AC2AA6 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568080AC5B8C156E22403059 /* AppModel.swift */; };
 		EEF6FE01548ACB8A3B38D37D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 307E5C9F58DC7639E88B77A5 /* PrivacyInfo.xcprivacy */; };
@@ -125,6 +126,7 @@
 		591D3929C7485EFF3653CB66 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		5C4565BB03AF074962D34B89 /* GoalDefaultsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalDefaultsTests.swift; sourceTree = "<group>"; };
 		5CFCD56FA4C86331A1E9C56D /* MetricTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricTile.swift; sourceTree = "<group>"; };
+		5D4A7A672B85527344ADD7FB /* BodyMeasurementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BodyMeasurementTests.swift; sourceTree = "<group>"; };
 		5D84279877DF6A2FA68965BB /* AppReviewPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppReviewPrompt.swift; sourceTree = "<group>"; };
 		5DCFC11C36223C229066E1A8 /* RunCheckWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunCheckWidgetsBundle.swift; sourceTree = "<group>"; };
 		65E2049D41158E40E45ED5FF /* ActivitySessionBuilderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivitySessionBuilderTests.swift; sourceTree = "<group>"; };
@@ -315,6 +317,7 @@
 			children = (
 				65E2049D41158E40E45ED5FF /* ActivitySessionBuilderTests.swift */,
 				1BA4BF24F3A52C4AB07B63BB /* AppReviewEligibilityTests.swift */,
+				5D4A7A672B85527344ADD7FB /* BodyMeasurementTests.swift */,
 				12C3E45049D66C30F149C811 /* CelebrationCurrentPeriodTests.swift */,
 				DC99487B52802DFFC5565D53 /* CelebrationKeyTests.swift */,
 				5C4565BB03AF074962D34B89 /* GoalDefaultsTests.swift */,
@@ -552,6 +555,7 @@
 			files = (
 				65649ECF129714CE4A3C06F1 /* ActivitySessionBuilderTests.swift in Sources */,
 				5FD05839DEFACC7E3EB2EBE5 /* AppReviewEligibilityTests.swift in Sources */,
+				E875F738AD5408EDD6BAE899 /* BodyMeasurementTests.swift in Sources */,
 				EAE5F90528215BA085C6870A /* CelebrationCurrentPeriodTests.swift in Sources */,
 				3411F727B52699B43B6A909F /* CelebrationKeyTests.swift in Sources */,
 				E823674B1C2D5835BE0853A2 /* GoalDefaultsTests.swift in Sources */,
@@ -650,7 +654,7 @@
 				CODE_SIGN_ENTITLEMENTS = Stride/Stride.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -662,7 +666,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4.1;
+				MARKETING_VERSION = 1.5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mujassir.runcheck;
 				PRODUCT_NAME = Stride;
 				SDKROOT = iphoneos;
@@ -790,13 +794,13 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = RunCheckWidgets/RunCheckWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = RunCheckWidgets/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				MARKETING_VERSION = 1.4.1;
+				MARKETING_VERSION = 1.5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mujassir.runcheck.widgets;
 				PRODUCT_NAME = RunCheckWidgets;
 				SDKROOT = iphoneos;
@@ -811,13 +815,13 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = RunCheckWidgets/RunCheckWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = RunCheckWidgets/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				MARKETING_VERSION = 1.4.1;
+				MARKETING_VERSION = 1.5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mujassir.runcheck.widgets;
 				PRODUCT_NAME = RunCheckWidgets;
 				SDKROOT = iphoneos;
@@ -835,7 +839,7 @@
 				CODE_SIGN_ENTITLEMENTS = Stride/Stride.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -847,7 +851,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4.1;
+				MARKETING_VERSION = 1.5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mujassir.runcheck;
 				PRODUCT_NAME = Stride;
 				SDKROOT = iphoneos;

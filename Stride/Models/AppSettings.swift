@@ -60,6 +60,9 @@ final class AppSettings {
         static let suggestsGoalIncreases = "suggestsGoalIncreases"
         static let goalSuggestionSnoozes = "goalSuggestionSnoozes"
         static let bestStepStreak = "bestStepStreak"
+        static let usesHealthWeight = "usesHealthWeight"
+        static let healthWeight = "healthWeightKilograms"
+        static let healthStepLength = "healthWalkingStepLengthMeters"
         static let bestStepStreakGoal = "bestStepStreakGoal"
     }
 
@@ -227,7 +230,7 @@ final class AppSettings {
             switch kind {
             case .run: runGoalKm = value
             case .jog: jogGoalKm = value
-            case .walk: walkGoalKm = value ?? GoalDefaults.dailyWalkKm
+            case .walk: walkGoalKm = value ?? GoalDefaults.dailyWalkKm(strideMeters: walkStrideMeters)
             }
             return
         }
@@ -325,8 +328,57 @@ final class AppSettings {
 
     var usesMetric: Bool { unitSystem == .metric }
 
+    /// The weight typed in You. Used when Health has none, or when
+    /// `usesHealthWeight` is off.
+    var manualWeightKilograms: Double {
+        didSet { UserDefaults.standard.set(manualWeightKilograms, forKey: Keys.weight) }
+    }
+
+    /// Use the latest body weight in Apple Health (issue #20). On by default.
+    var usesHealthWeight: Bool {
+        didSet { UserDefaults.standard.set(usesHealthWeight, forKey: Keys.usesHealthWeight) }
+    }
+
+    /// Latest body weight in Apple Health, kept between launches.
+    private(set) var healthWeightKilograms: Double? {
+        didSet { Self.store(healthWeightKilograms, forKey: Keys.healthWeight) }
+    }
+
+    /// Average walking step length in Apple Health over the last 30 days.
+    private(set) var healthStepLengthMeters: Double? {
+        didSet { Self.store(healthStepLengthMeters, forKey: Keys.healthStepLength) }
+    }
+
+    /// The weight for energy estimates: Health's when it's on and known,
+    /// otherwise the one typed in You.
     var weightKilograms: Double {
-        didSet { UserDefaults.standard.set(weightKilograms, forKey: Keys.weight) }
+        if usesHealthWeight, let healthWeightKilograms { return healthWeightKilograms }
+        return manualWeightKilograms
+    }
+
+    /// True when `weightKilograms` comes from Apple Health.
+    var weightIsFromHealth: Bool { usesHealthWeight && healthWeightKilograms != nil }
+
+    /// Walking step length for step-based distances.
+    var walkStrideMeters: Double {
+        healthStepLengthMeters ?? ActivityKind.defaultWalkStrideMeters
+    }
+
+    static let healthWeightRange: ClosedRange<Double> = 25...300
+    static let healthStepLengthRange: ClosedRange<Double> = 0.3...1.2
+
+    /// Saves what Apple Health reported. Values outside a sane range are
+    /// ignored, and nil (nothing in Health) clears the old value. A walk goal
+    /// that was never set follows the new step length.
+    func applyHealthBody(stepLengthMeters: Double?, weightKilograms: Double?) {
+        let stride = stepLengthMeters.flatMap { Self.healthStepLengthRange.contains($0) ? $0 : nil }
+        let weight = weightKilograms.flatMap { Self.healthWeightRange.contains($0) ? $0 : nil }
+        if healthWeightKilograms != weight { healthWeightKilograms = weight }
+        guard healthStepLengthMeters != stride else { return }
+        healthStepLengthMeters = stride
+        if UserDefaults.standard.object(forKey: Keys.walkGoalKm) == nil {
+            walkGoalKm = GoalDefaults.dailyWalkKm(strideMeters: walkStrideMeters)
+        }
     }
 
     var autoPause: Bool {
@@ -384,7 +436,8 @@ final class AppSettings {
             runMinSessionMinutes: runMinSessionMinutes,
             walkMergeGapSeconds: walkMergeGapSeconds,
             jogMergeGapSeconds: jogMergeGapSeconds,
-            runMergeGapSeconds: runMergeGapSeconds
+            runMergeGapSeconds: runMergeGapSeconds,
+            walkStrideMeters: walkStrideMeters
         )
     }
 
@@ -435,7 +488,10 @@ final class AppSettings {
         bestStepStreakGoal = defaults.integer(forKey: Keys.bestStepStreakGoal)
         unitSystem = UnitSystem(rawValue: defaults.string(forKey: Keys.units) ?? "") ?? .metric
         appearance = AppAppearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
-        weightKilograms = (defaults.object(forKey: Keys.weight) as? Double) ?? 70
+        manualWeightKilograms = (defaults.object(forKey: Keys.weight) as? Double) ?? 70
+        usesHealthWeight = (defaults.object(forKey: Keys.usesHealthWeight) as? Bool) ?? true
+        healthWeightKilograms = defaults.object(forKey: Keys.healthWeight) as? Double
+        healthStepLengthMeters = defaults.object(forKey: Keys.healthStepLength) as? Double
         if defaults.object(forKey: Keys.autoPause) == nil {
             autoPause = true
         } else {
@@ -471,7 +527,11 @@ final class AppSettings {
         celebratedGoalKeys = Set(defaults.stringArray(forKey: Keys.celebratedGoals) ?? [])
         runGoalKm = defaults.object(forKey: Keys.runGoalKm) as? Double
         jogGoalKm = defaults.object(forKey: Keys.jogGoalKm) as? Double
-        walkGoalKm = (defaults.object(forKey: Keys.walkGoalKm) as? Double) ?? GoalDefaults.dailyWalkKm
+        walkGoalKm = (defaults.object(forKey: Keys.walkGoalKm) as? Double)
+            ?? GoalDefaults.dailyWalkKm(
+                strideMeters: (defaults.object(forKey: Keys.healthStepLength) as? Double)
+                    ?? ActivityKind.defaultWalkStrideMeters
+            )
         periodGoals = (defaults.dictionary(forKey: Keys.periodGoals) as? [String: Double]) ?? [:]
         suggestsGoalIncreases = defaults.bool(forKey: Keys.suggestsGoalIncreases)
         goalSuggestionSnoozes = (defaults.dictionary(forKey: Keys.goalSuggestionSnoozes) as? [String: Double]) ?? [:]
@@ -491,6 +551,12 @@ struct ActivityDetectionSettings: Hashable, Sendable {
     var walkMergeGapSeconds: Double
     var jogMergeGapSeconds: Double
     var runMergeGapSeconds: Double
+    /// Walking step length for distances worked out from steps.
+    var walkStrideMeters: Double = ActivityKind.defaultWalkStrideMeters
+
+    func strideMeters(for kind: ActivityKind) -> Double {
+        kind == .walk ? walkStrideMeters : kind.strideMeters
+    }
 
     func kind(fromSpeedKmh kmh: Double) -> ActivityKind {
         if kmh >= runMinSpeedKmh { return .run }

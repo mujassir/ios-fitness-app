@@ -26,13 +26,13 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تطبيق RunCheck يقرأ خطواتك ومسافة المشي والجري والسرعة والطاقة والتمارين والنوم من تطبيق الصحة عشان يعرض لك إحصائيات المشي والهرولة والجري والنوم باليوم والأسبوع والشهر."
+            "value": "تطبيق RunCheck يقرأ خطواتك ومسافة المشي والجري والسرعة والطاقة والتمارين والنوم وطول خطوتك ووزنك من تطبيق الصحة عشان يعرض لك إحصائيات المشي والهرولة والجري والنوم باليوم والأسبوع والشهر."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "RunCheck reads your steps, walking and running distance, speed, energy, workouts, and sleep from Apple Health to show your daily, weekly, and monthly walk, jog, run, and sleep stats."
+            "value": "RunCheck reads your steps, walking and running distance, speed, energy, workouts, sleep, walking step length, and body weight from Apple Health to show your daily, weekly, and monthly walk, jog, run, and sleep stats."
           }
         }
       }

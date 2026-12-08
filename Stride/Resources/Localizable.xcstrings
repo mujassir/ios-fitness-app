@@ -257,6 +257,16 @@
         }
       }
     },
+    "%lld cm": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld سم"
+          }
+        }
+      }
+    },
     "%lld days": {
       "localizations": {
         "ar": {
@@ -317,6 +327,16 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%lld in": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld إنش"
           }
         }
       }
@@ -661,6 +681,26 @@
         }
       }
     },
+    "Apple Health has no step length yet, so RunCheck uses a standard one. iPhone records it as you walk.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما فيه طول خطوة في تطبيق الصحة للحين، عشان كذا نستخدم طول عادي. الآيفون يسجّله وأنت تمشي."
+          }
+        }
+      }
+    },
+    "Apple Health has no weight, so RunCheck uses the one above.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما فيه وزن في تطبيق الصحة، عشان كذا تطبيق RunCheck يستخدم الوزن اللي فوق."
+          }
+        }
+      }
+    },
     "Apple Health is not available on this device.": {
       "localizations": {
         "ar": {
@@ -677,6 +717,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "تطبيق الصحة مو متوفر"
+          }
+        }
+      }
+    },
+    "Ask Siri": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسأل Siri"
+          }
+        }
+      }
+    },
+    "Ask Siri for your steps, distance, energy or goal progress, or use them in Shortcuts. Try “How many steps have I taken in RunCheck”.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسأل Siri عن خطواتك أو مسافتك أو طاقتك أو وين وصلت في هدفك، أو استخدمها في الاختصارات. جرّب «كم خطوة مشيت في RunCheck»."
           }
         }
       }
@@ -879,6 +939,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "أفضل إيقاع"
+          }
+        }
+      }
+    },
+    "Body": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجسم"
           }
         }
       }
@@ -1121,6 +1191,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "المسافة"
+          }
+        }
+      }
+    },
+    "Distance from steps now uses your step length from Apple Health, and energy uses your latest weight. Change it in You → Body.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المسافة من الخطوات صارت تستخدم طول خطوتك من تطبيق الصحة، والطاقة تستخدم آخر وزن لك. غيّرها من إعداداتي ← الجسم."
           }
         }
       }
@@ -2207,6 +2287,16 @@
         }
       }
     },
+    "RunCheck uses the weight above for energy.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيق RunCheck يستخدم الوزن اللي فوق لحساب الطاقة."
+          }
+        }
+      }
+    },
     "Running": {
       "localizations": {
         "ar": {
@@ -2487,12 +2577,32 @@
         }
       }
     },
+    "Step length is your 30-day average in Apple Health, used for distance from steps.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طول الخطوة هو معدلك آخر 30 يوم في تطبيق الصحة، ونستخدمه نحسب المسافة من خطواتك."
+          }
+        }
+      }
+    },
     "Step streak": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "سلسلة الخطوات"
+          }
+        }
+      }
+    },
+    "Step streaks": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سلاسل الخطوات"
           }
         }
       }
@@ -2553,6 +2663,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "«الملخص» و«إعداداتي» دايم موجودين. اضغط «رتّب» واسحب عشان تغيّر ترتيب التبويبات والحلقات والأهداف. إذا التبويبات ما وسعت كلها، اسحب شريط التبويبات وتشوف الباقي."
+          }
+        }
+      }
+    },
+    "Summary counts the days in a row you reach your step goal, and your best streak. Widgets can show it too.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الملخص يحسب كم يوم ورا بعض وصلت فيه هدف خطواتك، وأفضل سلسلة لك. والودجت تقدر تعرضها بعد."
           }
         }
       }
@@ -2767,6 +2887,16 @@
         }
       }
     },
+    "To show your streak on a widget, touch and hold the widget, tap Edit Widget, and turn on Step Streak.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عشان تعرض السلسلة في الودجت، اضغط مطولاً على الودجت، واختر تعديل الودجت، وشغّل سلسلة الخطوات."
+          }
+        }
+      }
+    },
     "Today": {
       "localizations": {
         "ar": {
@@ -2873,6 +3003,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "حدّث إلى %@"
+          }
+        }
+      }
+    },
+    "Use weight from Health": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدم وزنك من تطبيق الصحة"
           }
         }
       }
@@ -2997,6 +3137,16 @@
         }
       }
     },
+    "Walking step length": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طول خطوة المشي"
+          }
+        }
+      }
+    },
     "Week": {
       "localizations": {
         "ar": {
@@ -3043,6 +3193,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "أسبوعي"
+          }
+        }
+      }
+    },
+    "Weight is the latest in Apple Health. Turn this off to enter your own.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوزن هو آخر وزن في تطبيق الصحة. طفّ هذا الخيار إذا تبي تدخل وزنك بنفسك."
           }
         }
       }
@@ -3143,6 +3303,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "مشيت اليوم %1$@ خطوة، يعني %2$lld%% من هدفك."
+          }
+        }
+      }
+    },
+    "Your step length and weight": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طول خطوتك ووزنك"
           }
         }
       }

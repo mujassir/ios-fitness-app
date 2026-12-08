@@ -34,6 +34,7 @@ final class AppModel {
     func refresh() async {
         await health.refreshToday()
         await health.refreshWeek()
+        await refreshBodyMeasurements()
         await health.refreshWorkouts(weightKilograms: settings.weightKilograms)
         await prewarm()
         settings.recordStepStreak(stepStreak)
@@ -59,10 +60,18 @@ final class AppModel {
     func loadForIntent(_ ranges: [HealthKitService.DateRange]) async {
         let recent = health.statsLoadedAt.map { Date.now.timeIntervalSince($0) < 120 } ?? false
         if !health.hasLoadedStats || !recent {
+            await refreshBodyMeasurements()
             await health.refreshToday()
             await health.refreshWorkouts(weightKilograms: settings.weightKilograms)
         }
         await health.prepare(ranges, detection: settings.detection, weightKilograms: settings.weightKilograms)
+    }
+
+    /// Reads step length and weight from Health before stats are worked out,
+    /// since both change distances and energy (issue #20).
+    func refreshBodyMeasurements() async {
+        let body = await health.bodyMeasurements()
+        settings.applyHealthBody(stepLengthMeters: body.stepLengthMeters, weightKilograms: body.weightKilograms)
     }
 
     /// Records today's open (once) and asks for a rating when the rules say so.

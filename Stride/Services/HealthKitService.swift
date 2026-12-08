@@ -64,6 +64,9 @@ final class HealthKitService {
         ]
         types.insert(HKQuantityType(.appleExerciseTime))
         types.insert(HKCategoryType(.sleepAnalysis))
+        // Issue #20: the person's own step length and weight.
+        types.insert(HKQuantityType(.walkingStepLength))
+        types.insert(HKQuantityType(.bodyMass))
         return types
     }
 
@@ -817,6 +820,45 @@ final class HealthKitService {
             ) { _, statistics, _ in
                 let value = statistics?.sumQuantity()?.doubleValue(for: unit) ?? 0
                 continuation.resume(returning: value)
+            }
+            store.execute(query)
+        }
+    }
+
+    /// Average walking step length over the last 30 days, in meters, and
+    /// the latest body weight, in kilograms. Nil when Health has none.
+    func bodyMeasurements() async -> (stepLengthMeters: Double?, weightKilograms: Double?) {
+        guard isAvailable else { return (nil, nil) }
+        let start = Calendar.current.date(byAdding: .day, value: -30, to: .now) ?? .distantPast
+        async let stride = averageStepLength(from: start)
+        async let weight = latestValue(.bodyMass, unit: .gramUnit(with: .kilo))
+        return (await stride, await weight)
+    }
+
+    private func averageStepLength(from start: Date) async -> Double? {
+        let predicate = HKQuery.predicateForSamples(withStart: start, end: .now, options: [])
+        return await withCheckedContinuation { continuation in
+            let query = HKStatisticsQuery(
+                quantityType: HKQuantityType(.walkingStepLength),
+                quantitySamplePredicate: predicate,
+                options: .discreteAverage
+            ) { _, statistics, _ in
+                continuation.resume(returning: statistics?.averageQuantity()?.doubleValue(for: .meter()))
+            }
+            store.execute(query)
+        }
+    }
+
+    private func latestValue(_ identifier: HKQuantityTypeIdentifier, unit: HKUnit) async -> Double? {
+        await withCheckedContinuation { continuation in
+            let query = HKSampleQuery(
+                sampleType: HKQuantityType(identifier),
+                predicate: nil,
+                limit: 1,
+                sortDescriptors: [NSSortDescriptor(key: HKSampleSortIdentifierEndDate, ascending: false)]
+            ) { _, samples, _ in
+                let sample = samples?.first as? HKQuantitySample
+                continuation.resume(returning: sample?.quantity.doubleValue(for: unit))
             }
             store.execute(query)
         }

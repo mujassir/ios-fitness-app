@@ -38,7 +38,7 @@
 		</dict>
 	</array>
 	<key>NSHealthShareUsageDescription</key>
-	<string>RunCheck reads your steps, walking and running distance, speed, energy, workouts, and sleep from Apple Health to show your daily, weekly, and monthly walk, jog, run, and sleep stats.</string>
+	<string>RunCheck reads your steps, walking and running distance, speed, energy, workouts, sleep, walking step length, and body weight from Apple Health to show your daily, weekly, and monthly walk, jog, run, and sleep stats.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>RunCheck only reads Apple Health to show your stats. It does not save or change any Health data.</string>
 	<key>UILaunchScreen</key>

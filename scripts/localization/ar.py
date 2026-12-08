@@ -453,3 +453,24 @@ PLURALS.update({
         },
     },
 })
+
+# Step length and weight from Health (issue #20) and What's New 1.5.0
+AR.update({
+    "%lld cm": "%lld سم",
+    "%lld in": "%lld إنش",
+    "Body": "الجسم",
+    "Use weight from Health": "استخدم وزنك من تطبيق الصحة",
+    "Walking step length": "طول خطوة المشي",
+    "Weight is the latest in Apple Health. Turn this off to enter your own.": "الوزن هو آخر وزن في تطبيق الصحة. طفّ هذا الخيار إذا تبي تدخل وزنك بنفسك.",
+    "Apple Health has no weight, so RunCheck uses the one above.": "ما فيه وزن في تطبيق الصحة، عشان كذا تطبيق RunCheck يستخدم الوزن اللي فوق.",
+    "RunCheck uses the weight above for energy.": "تطبيق RunCheck يستخدم الوزن اللي فوق لحساب الطاقة.",
+    "Step length is your 30-day average in Apple Health, used for distance from steps.": "طول الخطوة هو معدلك آخر 30 يوم في تطبيق الصحة، ونستخدمه نحسب المسافة من خطواتك.",
+    "Apple Health has no step length yet, so RunCheck uses a standard one. iPhone records it as you walk.": "ما فيه طول خطوة في تطبيق الصحة للحين، عشان كذا نستخدم طول عادي. الآيفون يسجّله وأنت تمشي.",
+    "Ask Siri": "اسأل Siri",
+    "Ask Siri for your steps, distance, energy or goal progress, or use them in Shortcuts. Try “How many steps have I taken in RunCheck”.": "اسأل Siri عن خطواتك أو مسافتك أو طاقتك أو وين وصلت في هدفك، أو استخدمها في الاختصارات. جرّب «كم خطوة مشيت في RunCheck».",
+    "Step streaks": "سلاسل الخطوات",
+    "Summary counts the days in a row you reach your step goal, and your best streak. Widgets can show it too.": "الملخص يحسب كم يوم ورا بعض وصلت فيه هدف خطواتك، وأفضل سلسلة لك. والودجت تقدر تعرضها بعد.",
+    "Your step length and weight": "طول خطوتك ووزنك",
+    "Distance from steps now uses your step length from Apple Health, and energy uses your latest weight. Change it in You → Body.": "المسافة من الخطوات صارت تستخدم طول خطوتك من تطبيق الصحة، والطاقة تستخدم آخر وزن لك. غيّرها من إعداداتي ← الجسم.",
+    "To show your streak on a widget, touch and hold the widget, tap Edit Widget, and turn on Step Streak.": "عشان تعرض السلسلة في الودجت، اضغط مطولاً على الودجت، واختر تعديل الودجت، وشغّل سلسلة الخطوات.",
+})

@@ -12,6 +12,23 @@ enum WhatsNew {
 
     /// Features to show per version. A version with no entry shows nothing.
     static let releases: [String: [Feature]] = [
+        "1.5.0": [
+            Feature(
+                symbol: "waveform",
+                title: String(localized: "Ask Siri"),
+                detail: String(localized: "Ask Siri for your steps, distance, energy or goal progress, or use them in Shortcuts. Try \u{201C}How many steps have I taken in RunCheck\u{201D}.")
+            ),
+            Feature(
+                symbol: "flame.fill",
+                title: String(localized: "Step streaks"),
+                detail: String(localized: "Summary counts the days in a row you reach your step goal, and your best streak. Widgets can show it too.")
+            ),
+            Feature(
+                symbol: "figure.walk",
+                title: String(localized: "Your step length and weight"),
+                detail: String(localized: "Distance from steps now uses your step length from Apple Health, and energy uses your latest weight. Change it in You \u{2192} Body.")
+            )
+        ],
         "1.4.1": [
             Feature(
                 symbol: "bed.double.fill",
@@ -72,6 +89,7 @@ enum WhatsNew {
 
     /// Shown under the features, so people know where the new things live.
     static let footnote: [String: String] = [
+        "1.5.0": String(localized: "To show your streak on a widget, touch and hold the widget, tap Edit Widget, and turn on Step Streak."),
         "1.4.1": String(localized: "Sleep comes from Apple Health: an Apple Watch worn to bed, the iPhone Sleep Focus schedule, or another sleep app."),
         String(localized: "1.3.0"): String(localized: "To add one, touch and hold the Home Screen, tap Edit, then Add Widget, and choose RunCheck.")
     ]

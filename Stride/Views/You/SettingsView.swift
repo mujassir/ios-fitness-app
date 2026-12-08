@@ -103,13 +103,26 @@ struct SettingsView: View {
                     .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
                     .accessibilityLabel("Distance units")
 
-                    Stepper(value: Bindable(model.settings).weightKilograms, in: 30...200, step: 1) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Body weight")
-                            Text(weightLabel)
-                                .foregroundStyle(.secondary)
+                }
+
+                Section {
+                    Toggle("Use weight from Health", isOn: Bindable(model.settings).usesHealthWeight)
+                    if model.settings.weightIsFromHealth {
+                        LabeledContent("Body weight", value: weightLabel(model.settings.weightKilograms))
+                    } else {
+                        Stepper(value: Bindable(model.settings).manualWeightKilograms, in: 30...200, step: 1) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Body weight")
+                                Text(weightLabel(model.settings.manualWeightKilograms))
+                                    .foregroundStyle(.secondary)
+                            }
                         }
                     }
+                    LabeledContent("Walking step length", value: stepLengthLabel)
+                } header: {
+                    Text("Body")
+                } footer: {
+                    Text(bodyFooter)
                 }
 
                 Section {
@@ -387,12 +400,35 @@ struct SettingsView: View {
         return model.health.isAuthorized ? String(localized: "Manage access in Health") : String(localized: "Allow Health access")
     }
 
-    private var weightLabel: String {
+    private func weightLabel(_ kilograms: Double) -> String {
         if model.settings.usesMetric {
-            return String(localized: "\(Int(model.settings.weightKilograms.rounded())) kg")
+            return String(localized: "\(Int(kilograms.rounded())) kg")
         }
-        let pounds = model.settings.weightKilograms * 2.20462
+        let pounds = kilograms * 2.20462
         return String(localized: "\(Int(pounds.rounded())) lb")
+    }
+
+    private var stepLengthLabel: String {
+        let meters = model.settings.walkStrideMeters
+        if model.settings.usesMetric {
+            return String(localized: "\(Int((meters * 100).rounded())) cm")
+        }
+        return String(localized: "\(Int((meters / 0.0254).rounded())) in")
+    }
+
+    private var bodyFooter: String {
+        let settings = model.settings
+        let weight: String = if settings.weightIsFromHealth {
+            String(localized: "Weight is the latest in Apple Health. Turn this off to enter your own.")
+        } else if settings.usesHealthWeight {
+            String(localized: "Apple Health has no weight, so RunCheck uses the one above.")
+        } else {
+            String(localized: "RunCheck uses the weight above for energy.")
+        }
+        let stride: String = settings.healthStepLengthMeters != nil
+            ? String(localized: "Step length is your 30-day average in Apple Health, used for distance from steps.")
+            : String(localized: "Apple Health has no step length yet, so RunCheck uses a standard one. iPhone records it as you walk.")
+        return weight + " " + stride
     }
 }
 
