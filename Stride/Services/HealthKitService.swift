@@ -12,6 +12,8 @@ final class HealthKitService {
     var todayCalories = 0.0
     var weeklySteps: [DailyStepCount] = []
     var dailyMetrics: [HealthDaySummary] = []
+    /// Nights of sleep keyed by the day they end on.
+    private(set) var sleepNights: [Date: SleepNight] = [:]
     private var rawBins: [ActivityBin] = []
     private var rawWorkouts: [HKWorkout] = []
 
@@ -56,6 +58,7 @@ final class HealthKitService {
             HKObjectType.workoutType()
         ]
         types.insert(HKQuantityType(.appleExerciseTime))
+        types.insert(HKCategoryType(.sleepAnalysis))
         return types
     }
 
@@ -105,6 +108,7 @@ final class HealthKitService {
             || dailyMetrics.contains { $0.hasActivity }
             || !rawBins.isEmpty
             || !rawWorkouts.isEmpty
+            || !sleepNights.isEmpty
     }
 
     /// Access was answered but no data comes back, so access is probably off.
@@ -169,9 +173,11 @@ final class HealthKitService {
         async let samples = fetchWorkouts(from: origin)
         async let days = fetchDailyMetrics(from: origin)
         async let bins = fetchActivityBins(from: origin)
+        async let sleep = fetchSleepSamples(from: origin)
         rawWorkouts = await samples
         dailyMetrics = await days
         rawBins = await bins
+        applySleep(await sleep, from: origin)
         staleDetectionCache.merge(detectionCache) { _, fresh in fresh }
         detectionCache = [:]
         comparisonCache = [:]
@@ -188,6 +194,48 @@ final class HealthKitService {
         let needed = StatsPeriod.startOfWeek(containing: date)
         guard needed < loadedFrom else { return }
         await refreshWorkouts(weightKilograms: weightKilograms, covering: needed)
+    }
+
+    /// True when Health has any sleep in the last `days` days. Health hides
+    /// a turned-off read permission, so no access also comes back false.
+    func hasRecentSleep(days: Int = 90) async -> Bool {
+        guard isAvailable else { return false }
+        if !sleepNights.isEmpty { return true }
+        let start = Calendar.current.date(byAdding: .day, value: -days, to: .now) ?? .distantPast
+        let predicate = HKQuery.predicateForSamples(withStart: start, end: .now, options: [])
+        return await withCheckedContinuation { continuation in
+            let query = HKSampleQuery(
+                sampleType: HKCategoryType(.sleepAnalysis),
+                predicate: predicate,
+                limit: 1,
+                sortDescriptors: nil
+            ) { _, samples, _ in
+                continuation.resume(returning: !(samples ?? []).isEmpty)
+            }
+            store.execute(query)
+        }
+    }
+
+    /// Reads sleep again on its own, when Health reports new sleep.
+    func refreshSleep() async {
+        guard isAvailable, loadedFrom < .distantFuture else { return }
+        applySleep(await fetchSleepSamples(from: loadedFrom), from: loadedFrom)
+    }
+
+    private func applySleep(_ samples: [SleepSample], from origin: Date) {
+        var samples = samples
+        #if DEBUG
+        // Launch with -RunCheckDemoSleep to see the Sleep tab without a Watch.
+        if samples.isEmpty, ProcessInfo.processInfo.arguments.contains("-RunCheckDemoSleep") {
+            samples = SleepNightBuilder.demoSamples(from: origin)
+        }
+        #endif
+        sleepNights = SleepNightBuilder.nights(from: samples)
+    }
+
+    /// The night that ends on `date`'s day, if any sleep was recorded.
+    func sleepNight(on date: Date) -> SleepNight? {
+        sleepNights[Calendar.current.startOfDay(for: date)]
     }
 
     func metrics(on date: Date) -> HealthDaySummary {
@@ -518,6 +566,14 @@ final class HealthKitService {
             completion()
         }
         store.execute(workoutQuery)
+
+        let sleepQuery = HKObserverQuery(sampleType: HKCategoryType(.sleepAnalysis), predicate: nil) { [weak self] _, completion, _ in
+            Task { @MainActor in
+                await self?.refreshSleep()
+            }
+            completion()
+        }
+        store.execute(sleepQuery)
     }
 
     func openHealthApp() {
@@ -550,6 +606,46 @@ final class HealthKitService {
                 continuation.resume(returning: samples as? [HKWorkout] ?? [])
             }
             store.execute(query)
+        }
+    }
+
+    /// Sleep records from 6 pm the evening before `start`, so the first
+    /// night is whole.
+    private func fetchSleepSamples(from start: Date) async -> [SleepSample] {
+        let calendar = Calendar.current
+        let from = calendar.date(
+            byAdding: .hour,
+            value: SleepNightBuilder.dayBoundaryHour - 24,
+            to: calendar.startOfDay(for: start)
+        ) ?? start
+        let predicate = HKQuery.predicateForSamples(withStart: from, end: .now, options: [])
+
+        return await withCheckedContinuation { continuation in
+            let query = HKSampleQuery(
+                sampleType: HKCategoryType(.sleepAnalysis),
+                predicate: predicate,
+                limit: HKObjectQueryNoLimit,
+                sortDescriptors: [NSSortDescriptor(key: HKSampleSortIdentifierStartDate, ascending: true)]
+            ) { _, samples, _ in
+                let result: [SleepSample] = (samples as? [HKCategorySample] ?? []).compactMap { sample in
+                    guard let stage = Self.sleepStage(sample.value) else { return nil }
+                    return SleepSample(start: sample.startDate, end: sample.endDate, stage: stage)
+                }
+                continuation.resume(returning: result)
+            }
+            store.execute(query)
+        }
+    }
+
+    nonisolated private static func sleepStage(_ value: Int) -> SleepStage? {
+        switch HKCategoryValueSleepAnalysis(rawValue: value) {
+        case .inBed: .inBed
+        case .awake: .awake
+        case .asleepREM: .rem
+        case .asleepCore: .core
+        case .asleepDeep: .deep
+        case .asleepUnspecified: .asleep
+        default: nil
         }
     }
 

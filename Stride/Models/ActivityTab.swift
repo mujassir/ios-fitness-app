@@ -7,8 +7,12 @@ enum ActivityTab: String, CaseIterable, Identifiable {
     case walk
     case stepper
     case energy
+    case sleep
 
     var id: String { rawValue }
+
+    /// False for Sleep, which has no ring on Summary and no widget.
+    var isActivity: Bool { self != .sleep }
 
     var title: String {
         switch self {
@@ -17,6 +21,7 @@ enum ActivityTab: String, CaseIterable, Identifiable {
         case .walk: String(localized: "Walk")
         case .stepper: String(localized: "Steps")
         case .energy: String(localized: "Energy")
+        case .sleep: String(localized: "Sleep")
         }
     }
 
@@ -27,6 +32,7 @@ enum ActivityTab: String, CaseIterable, Identifiable {
         case .walk: ActivityKind.walk.symbol
         case .stepper: "shoeprints.fill"
         case .energy: "flame.fill"
+        case .sleep: "bed.double.fill"
         }
     }
 
@@ -37,6 +43,7 @@ enum ActivityTab: String, CaseIterable, Identifiable {
         case .walk: .kind(.walk)
         case .stepper: .steps
         case .energy: .energy
+        case .sleep: .sleep
         }
     }
 
@@ -49,6 +56,7 @@ enum ActivityTab: String, CaseIterable, Identifiable {
         case .walk: ActivityKind.walk.color
         case .stepper: Palette.steps
         case .energy: Palette.energy
+        case .sleep: Palette.sleep
         }
     }
 
@@ -66,6 +74,7 @@ enum StatsFocus: Hashable {
         case .kind(let kind): kind.color
         case .steps: Palette.steps
         case .energy: Palette.energy
+        case .sleep: Palette.sleep
         }
     }
 
@@ -73,6 +82,7 @@ enum StatsFocus: Hashable {
     case kind(ActivityKind)
     case steps
     case energy
+    case sleep
 
     var title: String {
         switch self {
@@ -82,6 +92,7 @@ enum StatsFocus: Hashable {
         case .kind(.walk): ActivityTab.walk.title
         case .steps: ActivityTab.stepper.title
         case .energy: ActivityTab.energy.title
+        case .sleep: ActivityTab.sleep.title
         }
     }
 }
@@ -185,6 +196,9 @@ enum GoalPeriod: String, CaseIterable, Identifiable {
 /// no goal until the person sets one.
 enum GoalDefaults {
     static let dailySteps = 4_000
+    static let sleepHours = 8.0
+    static let sleepHoursRange: ClosedRange<Double> = 4...12
+    static let sleepHoursIncrement = 0.25
 
     /// Walking pace used to turn the default steps into time, for energy.
     static let walkingSpeedKmh = 5.0

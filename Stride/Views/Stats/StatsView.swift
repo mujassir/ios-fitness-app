@@ -345,6 +345,13 @@ struct StatsView: View {
                 isCurrentPeriod: current,
                 celebrationPeriodAnchor: anchor
             )
+        case .sleep:
+            SleepFocusStack(
+                period: period,
+                caption: caption,
+                days: days,
+                selectedDay: selectedDay
+            )
         case .steps:
             StepsFocusStack(
                 breakdown: breakdown,

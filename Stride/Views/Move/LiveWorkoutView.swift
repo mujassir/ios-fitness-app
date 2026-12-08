@@ -27,6 +27,7 @@ struct LiveWorkoutView: View {
             controls
         }
         .background(Color(.systemBackground))
+        .tint(Palette.accent)
         .confirmationDialog("Finish this workout?", isPresented: $confirmFinish, titleVisibility: .visible) {
             Button("Save workout") {
                 Task {
@@ -43,6 +44,7 @@ struct LiveWorkoutView: View {
             }
             Button("Cancel", role: .cancel) {}
         }
+        .neutralAlertTint()
     }
 
     private var header: some View {

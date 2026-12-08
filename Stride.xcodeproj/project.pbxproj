@@ -12,6 +12,7 @@
 		0870D472B07E2BCD8B4ED4D3 /* ActivityKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28B78881879076EE09607942 /* ActivityKind.swift */; };
 		0C52FE4FFC11E292C5024C7B /* CapsuleBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = F245BAB45E7DC0650B2EFD27 /* CapsuleBar.swift */; };
 		16129560EB2A7D7824E6BE1C /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE4BBD5C5AFE5577DC86DC65 /* StatsView.swift */; };
+		17FDB9A2872147844F2756EA /* SleepNight.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D6F0E16E58973BD480C0E62 /* SleepNight.swift */; };
 		2C12FAF78ACBCFF05263684B /* StrideApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58E9FA77A9257C2C086E1C49 /* StrideApp.swift */; };
 		2EDC4629FB542972C1D7ADB2 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 591D3929C7485EFF3653CB66 /* AppSettings.swift */; };
 		3411F727B52699B43B6A909F /* CelebrationKeyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC99487B52802DFFC5565D53 /* CelebrationKeyTests.swift */; };
@@ -41,6 +42,7 @@
 		8B61366FF13D0E44CB5DABAE /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3240EE195046DDF779BD974 /* UpdateChecker.swift */; };
 		91DCC2859425AFB3B603A737 /* DailyStepCount.swift in Sources */ = {isa = PBXBuildFile; fileRef = 778E7FCE30F8D509E6A768F2 /* DailyStepCount.swift */; };
 		93293380B3388C50D4907FAE /* InsightCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = B49AC5C1832C2217F6C0808A /* InsightCards.swift */; };
+		A4BA6E7144184893AE5BF7BE /* SleepNightTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D029FD552BA2A846E2D8CC3A /* SleepNightTests.swift */; };
 		A4BF0D267FE35B72F6281104 /* FocusStacks.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD835FB00F1AF06532EDE493 /* FocusStacks.swift */; };
 		AD7DB59F90047B1433DD828E /* WhatsNew.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC64D86258CF6209AE2A58BA /* WhatsNew.swift */; };
 		B1D749469515054F2CBD8BB9 /* HealthKitService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F733AD61B8F83C217FF32944 /* HealthKitService.swift */; };
@@ -57,6 +59,7 @@
 		ED7988E818FFF6A847AC2AA6 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568080AC5B8C156E22403059 /* AppModel.swift */; };
 		EEF6FE01548ACB8A3B38D37D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 307E5C9F58DC7639E88B77A5 /* PrivacyInfo.xcprivacy */; };
 		F8548FD06CB43C5B1BDEDB5A /* PeriodComparisonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38F0828706B2488DF3289800 /* PeriodComparisonTests.swift */; };
+		F9223E16ABA9D94C66BCD484 /* SleepFocusStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0501A6AEBEA3F0AF2A52EFA2 /* SleepFocusStack.swift */; };
 		F9BDE7DBA8F7E5E96B8D0EF0 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D351FCCC682D41CCE7F09668 /* Theme.swift */; };
 /* End PBXBuildFile section */
 
@@ -92,6 +95,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0501A6AEBEA3F0AF2A52EFA2 /* SleepFocusStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepFocusStack.swift; sourceTree = "<group>"; };
 		07219609E206CC7A93F8A565 /* DebugFlags.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugFlags.swift; sourceTree = "<group>"; };
 		0A42FB9B382DC7305CA8402F /* ModePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModePickerView.swift; sourceTree = "<group>"; };
 		0B43CB8EFBEE4502E6A6CC81 /* RunCheckWidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunCheckWidgetViews.swift; sourceTree = "<group>"; };
@@ -115,6 +119,7 @@
 		5D84279877DF6A2FA68965BB /* AppReviewPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppReviewPrompt.swift; sourceTree = "<group>"; };
 		5DCFC11C36223C229066E1A8 /* RunCheckWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunCheckWidgetsBundle.swift; sourceTree = "<group>"; };
 		65E2049D41158E40E45ED5FF /* ActivitySessionBuilderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivitySessionBuilderTests.swift; sourceTree = "<group>"; };
+		6D6F0E16E58973BD480C0E62 /* SleepNight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepNight.swift; sourceTree = "<group>"; };
 		75C14026A45848BF0A981338 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		778E7FCE30F8D509E6A768F2 /* DailyStepCount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyStepCount.swift; sourceTree = "<group>"; };
 		77A92C822DED61B75A478C3E /* RunCheckProgressWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunCheckProgressWidget.swift; sourceTree = "<group>"; };
@@ -133,6 +138,7 @@
 		BE4BBD5C5AFE5577DC86DC65 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
 		C3240EE195046DDF779BD974 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		CC64D86258CF6209AE2A58BA /* WhatsNew.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsNew.swift; sourceTree = "<group>"; };
+		D029FD552BA2A846E2D8CC3A /* SleepNightTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepNightTests.swift; sourceTree = "<group>"; };
 		D351FCCC682D41CCE7F09668 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		DC99487B52802DFFC5565D53 /* CelebrationKeyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CelebrationKeyTests.swift; sourceTree = "<group>"; };
 		DD835FB00F1AF06532EDE493 /* FocusStacks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusStacks.swift; sourceTree = "<group>"; };
@@ -192,6 +198,7 @@
 			children = (
 				DD835FB00F1AF06532EDE493 /* FocusStacks.swift */,
 				2BF4DC072922A0B682818F2F /* SessionDetailView.swift */,
+				0501A6AEBEA3F0AF2A52EFA2 /* SleepFocusStack.swift */,
 				BE4BBD5C5AFE5577DC86DC65 /* StatsView.swift */,
 			);
 			path = Stats;
@@ -207,6 +214,7 @@
 				07219609E206CC7A93F8A565 /* DebugFlags.swift */,
 				FC9195982E45EC9E7722A502 /* GoalSuggestions.swift */,
 				4227DC49F977982AD8CF3C3B /* PeriodComparison.swift */,
+				6D6F0E16E58973BD480C0E62 /* SleepNight.swift */,
 				A07E086300864A0CC3537BB9 /* WorkoutStats.swift */,
 			);
 			path = Models;
@@ -288,6 +296,7 @@
 				DC99487B52802DFFC5565D53 /* CelebrationKeyTests.swift */,
 				5C4565BB03AF074962D34B89 /* GoalDefaultsTests.swift */,
 				38F0828706B2488DF3289800 /* PeriodComparisonTests.swift */,
+				D029FD552BA2A846E2D8CC3A /* SleepNightTests.swift */,
 				B881C3BDC713F5ABB9E1C0F7 /* WhatsNewTests.swift */,
 				BA78077F1641DBDC8614A1B2 /* WidgetSnapshotTests.swift */,
 			);
@@ -492,6 +501,8 @@
 				6CD3031461808147FB0D894E /* SessionDetailView.swift in Sources */,
 				521DBE47030E5FB23087B93A /* SettingsView.swift in Sources */,
 				5AF3D6C799A4907880A0C6FD /* ShareCard.swift in Sources */,
+				F9223E16ABA9D94C66BCD484 /* SleepFocusStack.swift in Sources */,
+				17FDB9A2872147844F2756EA /* SleepNight.swift in Sources */,
 				16129560EB2A7D7824E6BE1C /* StatsView.swift in Sources */,
 				80E343F367431CC16594DDAF /* StepRingView.swift in Sources */,
 				2C12FAF78ACBCFF05263684B /* StrideApp.swift in Sources */,
@@ -513,6 +524,7 @@
 				3411F727B52699B43B6A909F /* CelebrationKeyTests.swift in Sources */,
 				E823674B1C2D5835BE0853A2 /* GoalDefaultsTests.swift in Sources */,
 				F8548FD06CB43C5B1BDEDB5A /* PeriodComparisonTests.swift in Sources */,
+				A4BA6E7144184893AE5BF7BE /* SleepNightTests.swift in Sources */,
 				34DFEAFA10B89C98C12FEB37 /* WhatsNewTests.swift in Sources */,
 				721BA1123B709D3DCC586BDB /* WidgetSnapshotTests.swift in Sources */,
 			);
@@ -604,7 +616,7 @@
 				CODE_SIGN_ENTITLEMENTS = Stride/Stride.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -616,7 +628,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.4.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mujassir.runcheck;
 				PRODUCT_NAME = Stride;
 				SDKROOT = iphoneos;
@@ -744,13 +756,13 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = RunCheckWidgets/RunCheckWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = RunCheckWidgets/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.4.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mujassir.runcheck.widgets;
 				PRODUCT_NAME = RunCheckWidgets;
 				SDKROOT = iphoneos;
@@ -765,13 +777,13 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = RunCheckWidgets/RunCheckWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = RunCheckWidgets/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.4.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mujassir.runcheck.widgets;
 				PRODUCT_NAME = RunCheckWidgets;
 				SDKROOT = iphoneos;
@@ -789,7 +801,7 @@
 				CODE_SIGN_ENTITLEMENTS = Stride/Stride.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -801,7 +813,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.4.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mujassir.runcheck;
 				PRODUCT_NAME = Stride;
 				SDKROOT = iphoneos;

@@ -49,6 +49,7 @@ struct MoveView: View {
             }
             .background(Color(.systemGroupedBackground))
             .navigationTitle("Move")
+            .tint(Palette.accent)
             .alert(
                 "Location needed",
                 isPresented: Binding(
@@ -60,6 +61,7 @@ struct MoveView: View {
             } message: {
                 Text(model.session.errorMessage ?? "")
             }
+            .neutralAlertTint()
         }
     }
 }

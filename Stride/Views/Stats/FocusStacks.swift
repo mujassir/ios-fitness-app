@@ -381,17 +381,16 @@ struct SummaryRings: View {
     private var metric: Bool { model.settings.usesMetric }
 
     private var rings: [Ring] {
-        let enabled = model.settings.orderedEnabledTabs
-        // With no activity tabs on, the ring still shows steps.
-        let shown = enabled.isEmpty ? [ActivityTab.stepper] : enabled
-        return shown
+        return Self.shownTabs(model.settings)
             .map { Self.ring(for: $0, settings: model.settings, breakdown: breakdown, goalPeriod: goalPeriod) }
             .filter(\.hasValue)
     }
 
     /// The modes shown as rings: the tabs that are on, or Steps when none are.
     static func shownTabs(_ settings: AppSettings) -> [ActivityTab] {
-        let enabled = settings.orderedEnabledTabs
+        // Sleep has its own tab but no ring; with no activity tab on, the
+        // ring still shows steps.
+        let enabled = settings.orderedEnabledTabs.filter(\.isActivity)
         return enabled.isEmpty ? [ActivityTab.stepper] : enabled
     }
 
@@ -430,6 +429,18 @@ struct SummaryRings: View {
                 detail: String(localized: "\(Formatters.calories(kcal)) of \(Formatters.steps(goal)) kcal"),
                 value: String(localized: "\(Formatters.calories(kcal)) kcal"),
                 hasValue: kcal >= 0.5
+            )
+        case .sleep:
+            // Sleep isn't a ring; `shownTabs` leaves it out.
+            return Ring(
+                id: tab,
+                title: tab.title,
+                symbol: tab.symbol,
+                color: Palette.sleep,
+                progress: 0,
+                detail: "",
+                value: "",
+                hasValue: false
             )
         case .steps, .summary:
             let steps = breakdown.totals.steps

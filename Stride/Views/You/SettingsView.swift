@@ -5,6 +5,8 @@ struct SettingsView: View {
     @State private var goalPeriod: GoalPeriod = .daily
     @State private var isReorderingTabs = false
     @State private var showsWhatsNew = false
+    @State private var showsNoSleepAlert = false
+    @State private var isCheckingSleep = false
 
     var body: some View {
         NavigationStack {
@@ -19,7 +21,7 @@ struct SettingsView: View {
                     ForEach(model.settings.tabOrder) { tab in
                         Toggle(isOn: Binding(
                             get: { model.settings.isTabEnabled(tab) },
-                            set: { model.settings.setTab(tab, enabled: $0) }
+                            set: { setTab(tab, enabled: $0) }
                         )) {
                             Label {
                                 Text(tab.title)
@@ -199,6 +201,15 @@ struct SettingsView: View {
                     showsWhatsNew = false
                 }
             }
+            .tint(Palette.accent)
+            .alert("No sleep data", isPresented: $showsNoSleepAlert) {
+                Button("Add Anyway") { model.settings.setTab(.sleep, enabled: true) }
+                Button("Open Health") { model.health.openHealthApp() }
+                Button("Not Now", role: .cancel) {}
+            } message: {
+                Text("RunCheck can't find any sleep in Apple Health from the last 90 days. Sleep is recorded by an Apple Watch worn to bed, the iPhone Sleep Focus schedule, or another sleep app. If it's there, check that Sleep is turned on in Health → your profile → Apps → RunCheck. Add the Sleep tab anyway?")
+            }
+            .neutralAlertTint()
             .toolbar(.hidden, for: .navigationBar)
             .contentMargins(.top, 8, for: .scrollContent)
             .clearsTabBar()
@@ -214,11 +225,37 @@ struct SettingsView: View {
         }
     }
 
+    /// Turning Sleep on first checks Health has some sleep, and asks
+    /// before adding an empty tab.
+    private func setTab(_ tab: ActivityTab, enabled: Bool) {
+        guard tab == .sleep, enabled else {
+            model.settings.setTab(tab, enabled: enabled)
+            return
+        }
+        guard !isCheckingSleep else { return }
+        isCheckingSleep = true
+        Task {
+            // Ask for Sleep access first if it was never answered.
+            await model.health.requestAuthorizationIfNeeded()
+            let hasSleep = await model.health.hasRecentSleep()
+            isCheckingSleep = false
+            if hasSleep {
+                model.settings.setTab(.sleep, enabled: true)
+                await model.health.refreshSleep()
+            } else {
+                showsNoSleepAlert = true
+            }
+        }
+    }
+
     /// Goals follow the tabs that are turned on, in their order. Steps shows
     /// when no tab is on, because Summary then falls back to a steps ring.
     private var goalTabs: [ActivityTab] {
-        let tabs = model.settings.orderedEnabledTabs
-        return tabs.isEmpty ? [.stepper] : tabs
+        let settings = model.settings
+        let rings = SummaryRings.shownTabs(settings)
+        return settings.tabOrder.filter {
+            rings.contains($0) || ($0 == .sleep && settings.isTabEnabled(.sleep))
+        }
     }
 
     @ViewBuilder
@@ -261,6 +298,18 @@ struct SettingsView: View {
                     String(localized: "Energy"),
                     String(localized: "\(Formatters.steps(model.settings.energyGoal(goalPeriod))) kcal"),
                     color: SummaryRings.energyColor
+                )
+            }
+        case .sleep:
+            Stepper(
+                value: Bindable(model.settings).sleepGoalHours,
+                in: GoalDefaults.sleepHoursRange,
+                step: GoalDefaults.sleepHoursIncrement
+            ) {
+                goalLabel(
+                    String(localized: "Sleep per night"),
+                    Formatters.sleepDuration(model.settings.sleepGoalHours * 3600),
+                    color: Palette.sleep
                 )
             }
         case .steps, .summary:

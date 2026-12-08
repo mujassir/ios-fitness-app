@@ -85,6 +85,16 @@
         }
       }
     },
+    "%@ – %@, %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ – %2$@، %3$@"
+          }
+        }
+      }
+    },
     "%@, %@": {
       "localizations": {
         "ar": {
@@ -191,6 +201,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld رطل"
+          }
+        }
+      }
+    },
+    "%lld of %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld من %2$lld"
           }
         }
       }
@@ -365,6 +385,16 @@
         }
       }
     },
+    "A sleep goal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هدف للنوم"
+          }
+        }
+      }
+    },
     "About": {
       "localizations": {
         "ar": {
@@ -411,6 +441,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "النشاط"
+          }
+        }
+      }
+    },
+    "Add Anyway": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضفه على كل حال"
           }
         }
       }
@@ -505,6 +545,17 @@
         }
       }
     },
+    "Asleep": {
+      "comment": "Sleep without stages",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نايم"
+          }
+        }
+      }
+    },
     "Available": {
       "localizations": {
         "ar": {
@@ -545,12 +596,72 @@
         }
       }
     },
+    "Average night": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معدل الليلة"
+          }
+        }
+      }
+    },
+    "Average stages": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معدل المراحل"
+          }
+        }
+      }
+    },
     "Avg": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "المعدل"
+          }
+        }
+      }
+    },
+    "Avg Bedtime": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معدل موعد النوم"
+          }
+        }
+      }
+    },
+    "Avg In Bed": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معدل وقتك بالسرير"
+          }
+        }
+      }
+    },
+    "Avg Wake Up": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معدل موعد الصحيان"
+          }
+        }
+      }
+    },
+    "Avg bedtime": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معدل موعد النوم"
           }
         }
       }
@@ -571,6 +682,37 @@
           "stringUnit": {
             "state": "translated",
             "value": "معدل السرعة"
+          }
+        }
+      }
+    },
+    "Avg wake up": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معدل موعد الصحيان"
+          }
+        }
+      }
+    },
+    "Awake": {
+      "comment": "Sleep stage",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صاحي"
+          }
+        }
+      }
+    },
+    "Bedtime": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موعد النوم"
           }
         }
       }
@@ -611,6 +753,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "كل يوم لحاله"
+          }
+        }
+      }
+    },
+    "By each night": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل ليلة لحالها"
           }
         }
       }
@@ -685,12 +837,33 @@
         }
       }
     },
+    "Consistency": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الانتظام"
+          }
+        }
+      }
+    },
     "Continue": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "كمّل"
+          }
+        }
+      }
+    },
+    "Core": {
+      "comment": "Sleep stage",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أساسي"
           }
         }
       }
@@ -771,6 +944,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "داكن"
+          }
+        }
+      }
+    },
+    "Deep": {
+      "comment": "Sleep stage",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عميق"
           }
         }
       }
@@ -865,12 +1049,52 @@
         }
       }
     },
+    "Efficiency": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كفاءة النوم"
+          }
+        }
+      }
+    },
+    "End": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النهاية"
+          }
+        }
+      }
+    },
     "Energy": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "الطاقة"
+          }
+        }
+      }
+    },
+    "Goal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الهدف"
+          }
+        }
+      }
+    },
+    "Goal Met": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حققت الهدف"
           }
         }
       }
@@ -925,12 +1149,33 @@
         }
       }
     },
+    "Hours": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الساعات"
+          }
+        }
+      }
+    },
     "How fast you move before RunCheck counts it as a jog or a run.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "السرعة اللي بعدها يحسب RunCheck حركتك هرولة أو جري."
+          }
+        }
+      }
+    },
+    "In Bed": {
+      "comment": "Sleep stage",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بالسرير"
           }
         }
       }
@@ -1125,12 +1370,32 @@
         }
       }
     },
+    "New Sleep tab": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبويب النوم الجديد"
+          }
+        }
+      }
+    },
     "New goals start at 4,000 steps a day, with walk and energy goals to match. Running and jogging goals start from your last 30 days when you set them.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "الأهداف الجديدة تبدأ من ٤٬٠٠٠ خطوة باليوم، ومعها أهداف مشي وطاقة تناسبها. وأهداف الجري والهرولة تبدأ من آخر ٣٠ يوم لما تحطها."
+          }
+        }
+      }
+    },
+    "Night": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الليلة"
           }
         }
       }
@@ -1241,6 +1506,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "ما فيه جري بهالفترة."
+          }
+        }
+      }
+    },
+    "No sleep data": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما فيه بيانات نوم"
+          }
+        }
+      }
+    },
+    "No sleep recorded for this month.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما فيه نوم مسجّل هالشهر."
+          }
+        }
+      }
+    },
+    "No sleep recorded for this night.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما فيه نوم مسجّل لهالليلة."
+          }
+        }
+      }
+    },
+    "No sleep recorded for this week.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما فيه نوم مسجّل لهالأسبوع."
           }
         }
       }
@@ -1395,6 +1700,17 @@
         }
       }
     },
+    "REM": {
+      "comment": "Sleep stage",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حركة العين السريعة"
+          }
+        }
+      }
+    },
     "Raise Goal": {
       "localizations": {
         "ar": {
@@ -1495,6 +1811,16 @@
         }
       }
     },
+    "RunCheck can't find any sleep in Apple Health from the last 90 days. Sleep is recorded by an Apple Watch worn to bed, the iPhone Sleep Focus schedule, or another sleep app. If it's there, check that Sleep is turned on in Health → your profile → Apps → RunCheck. Add the Sleep tab anyway?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيق RunCheck ما لقى أي نوم في تطبيق الصحة خلال آخر ٩٠ يوم. النوم يتسجّل من ساعة Apple Watch تلبسها وقت النوم، أو جدول تركيز النوم في الآيفون، أو أي تطبيق نوم ثاني. إذا عندك بيانات نوم، تأكد إن النوم مفعّل في تطبيق الصحة ← ملفك ← التطبيقات ← RunCheck. تبي تضيف تبويب النوم على كل حال؟"
+          }
+        }
+      }
+    },
     "RunCheck can't read any steps or workouts. In Health, tap your profile, then Apps → RunCheck, and turn on all categories.": {
       "localizations": {
         "ar": {
@@ -1545,6 +1871,16 @@
         }
       }
     },
+    "See each night’s sleep stages, bedtime, wake-up and time awake. Turn it on in You → Tabs.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شوف مراحل نومك كل ليلة، وموعد نومك وصحيانك، وكم صحيت. شغّله من إعداداتي ← التبويبات."
+          }
+        }
+      }
+    },
     "Series": {
       "localizations": {
         "ar": {
@@ -1571,6 +1907,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "حط هدف"
+          }
+        }
+      }
+    },
+    "Set the hours you want each night in You → Goals, and see how many nights you reached it.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدد كم ساعة تبي تنام كل ليلة من إعداداتي ← الأهداف، وشوف كم ليلة حققته."
           }
         }
       }
@@ -1625,6 +1971,66 @@
         }
       }
     },
+    "Sleep": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النوم"
+          }
+        }
+      }
+    },
+    "Sleep by week and month": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نومك بالأسبوع والشهر"
+          }
+        }
+      }
+    },
+    "Sleep comes from Apple Health: an Apple Watch worn to bed, the iPhone Sleep Focus schedule, or another sleep app.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بيانات النوم تجي من تطبيق الصحة: من ساعة Apple Watch تلبسها وقت النوم، أو جدول تركيز النوم في الآيفون، أو أي تطبيق نوم ثاني."
+          }
+        }
+      }
+    },
+    "Sleep per night": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النوم بالليلة"
+          }
+        }
+      }
+    },
+    "Sleep schedule": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مواعيد النوم"
+          }
+        }
+      }
+    },
+    "Sleep stages": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مراحل النوم"
+          }
+        }
+      }
+    },
     "Small and medium widgets show a ring for each mode, with today’s, this week’s or this month’s progress.": {
       "localizations": {
         "ar": {
@@ -1661,6 +2067,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "السرعة"
+          }
+        }
+      }
+    },
+    "Stage": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المرحلة"
+          }
+        }
+      }
+    },
+    "Stages": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المراحل"
+          }
+        }
+      }
+    },
+    "Start": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البداية"
           }
         }
       }
@@ -1875,6 +2311,36 @@
         }
       }
     },
+    "Time asleep": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدة النوم"
+          }
+        }
+      }
+    },
+    "Time asleep each night": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدة النوم كل ليلة"
+          }
+        }
+      }
+    },
+    "Time asleep, sleep stages and bedtimes": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدة النوم ومراحله ومواعيده"
+          }
+        }
+      }
+    },
     "To add one, touch and hold the Home Screen, tap Edit, then Add Widget, and choose RunCheck.": {
       "localizations": {
         "ar": {
@@ -2025,6 +2491,26 @@
         }
       }
     },
+    "Wake Up": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "موعد الصحيان"
+          }
+        }
+      }
+    },
+    "Wake up": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصحيان"
+          }
+        }
+      }
+    },
     "Walk": {
       "localizations": {
         "ar": {
@@ -2095,6 +2581,16 @@
         }
       }
     },
+    "Week and Month chart your time asleep each night, with your average bedtime, wake-up and how steady your schedule is.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض الأسبوع والشهر يرسم لك مدة نومك كل ليلة، مع معدل موعد نومك وصحيانك ومدى انتظام مواعيدك."
+          }
+        }
+      }
+    },
     "Week of %@": {
       "localizations": {
         "ar": {
@@ -2131,6 +2627,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "وش الجديد في RunCheck"
+          }
+        }
+      }
+    },
+    "Woke Up": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صحيت"
           }
         }
       }
@@ -2191,6 +2697,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "مشيك وهرولتك وجريك — من تطبيق الصحة."
+          }
+        }
+      }
+    },
+    "asleep of %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نوم من أصل %@"
+          }
+        }
+      }
+    },
+    "average night of %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معدل الليلة من أصل %@"
           }
         }
       }
@@ -2261,6 +2787,16 @@
         }
       }
     },
+    "min": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دقيقة"
+          }
+        }
+      }
+    },
     "min/km": {
       "localizations": {
         "ar": {
@@ -2288,6 +2824,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ميل/س"
+          }
+        }
+      }
+    },
+    "nights": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليالي"
           }
         }
       }
@@ -2339,6 +2885,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "خطوة"
+          }
+        }
+      }
+    },
+    "times": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مرات"
           }
         }
       }

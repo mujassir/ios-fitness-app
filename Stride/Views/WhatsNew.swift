@@ -12,6 +12,23 @@ enum WhatsNew {
 
     /// Features to show per version. A version with no entry shows nothing.
     static let releases: [String: [Feature]] = [
+        "1.4.1": [
+            Feature(
+                symbol: "bed.double.fill",
+                title: String(localized: "New Sleep tab"),
+                detail: String(localized: "See each night\u{2019}s sleep stages, bedtime, wake-up and time awake. Turn it on in You \u{2192} Tabs.")
+            ),
+            Feature(
+                symbol: "chart.bar.fill",
+                title: String(localized: "Sleep by week and month"),
+                detail: String(localized: "Week and Month chart your time asleep each night, with your average bedtime, wake-up and how steady your schedule is.")
+            ),
+            Feature(
+                symbol: "target",
+                title: String(localized: "A sleep goal"),
+                detail: String(localized: "Set the hours you want each night in You \u{2192} Goals, and see how many nights you reached it.")
+            )
+        ],
         "1.4.0": [
             Feature(
                 symbol: "globe",
@@ -55,6 +72,7 @@ enum WhatsNew {
 
     /// Shown under the features, so people know where the new things live.
     static let footnote: [String: String] = [
+        "1.4.1": String(localized: "Sleep comes from Apple Health: an Apple Watch worn to bed, the iPhone Sleep Focus schedule, or another sleep app."),
         String(localized: "1.3.0"): String(localized: "To add one, touch and hold the Home Screen, tap Edit, then Add Widget, and choose RunCheck.")
     ]
 

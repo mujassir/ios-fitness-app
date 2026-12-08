@@ -2,6 +2,21 @@
 
 What's entered in App Store Connect (app ID 6838771772), so it can be reused for later versions.
 
+## Version 1.4.1
+
+### What's New
+
+New Sleep tab: see each night's sleep stages, bedtime, wake-up and time awake. Turn it on in You → Tabs.
+
+• Sleep by week and month: your time asleep each night, average bedtime and wake-up, and how steady your schedule is
+• A sleep goal: set the hours you want each night in You → Goals and see how many nights you reached it
+• Sleep comes from Apple Health: an Apple Watch worn to bed, the iPhone Sleep Focus schedule, or another sleep app
+
+### Build and release
+
+- Build **1.4.1 (2)** (issue #29, Sleep tab from #28) submitted for review on 7 December 2026. 1.4.0 (1) was released on 6 December. 1.4.1 (1) had a fourth "Clearer alerts" item in the in-app What's New; don't use it.
+- Arabic What's New: `metadata-ar.md`. Review notes: `review-notes.md` (1.4.1).
+
 ## Version 1.4.0
 
 ### What's New
