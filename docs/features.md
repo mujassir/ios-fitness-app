@@ -17,6 +17,7 @@ This page lists everything in the app as of November 2026, including the changes
 - [Session detail](#session-detail)
 - [You (settings)](#you-settings)
 - [Health access](#health-access)
+- [Siri and Shortcuts](#siri-and-shortcuts)
 - [App updates](#app-updates)
 - [Speed and loading](#speed-and-loading)
 - [Colours](#colours)
@@ -185,6 +186,25 @@ Tap a session to open it:
 - On first launch, RunCheck explains what it reads and asks for Health access.
 - If access is missing later (for example the categories were turned off, or the sheet was dismissed), RunCheck asks again on launch. If Health still returns no data at all, it shows **No Health data** with **Open Health**, **Try Again** and **Not Now**. iOS doesn't tell apps which read permissions were denied, so "no data at all" is the signal.
 - Stats refresh when the app comes back from the background, and when you pull down to refresh. HealthKit background delivery refreshes step totals when Health gets new data.
+
+## Siri and Shortcuts
+
+RunCheck answers fitness questions in Siri, Spotlight and the Shortcuts app with no setup. The numbers are the same ones the Summary tab and the widgets show.
+
+| Action | Returns | Try saying |
+|---|---|---|
+| Steps Today | Steps today (number) | "How many steps have I taken in RunCheck" |
+| Distance | Walking, jogging or running distance today, this week or this month (km or mi, from You → Units) | "RunCheck walking distance" |
+| Goal Progress | Percent of the steps, walk, jog, run or energy goal for Daily, Weekly or Monthly | "RunCheck goal progress" |
+| Energy Today | Active energy today (kcal) | "RunCheck energy today" |
+| Open Tab | Opens a tab on today, this week or this month (a tab that's off opens Summary) | "Open Walk in RunCheck" |
+
+- Siri speaks the answer and shows a card with a ring, for example "You've taken 6,240 steps today, 62% of your goal." A distance with no goal for that period says "No goal set."
+- Each action returns its value, so Shortcuts automations can use it.
+- Health data needs the iPhone unlocked, so Siri asks to unlock first.
+- If RunCheck hasn't been set up, or Health access is missing or returns no data, the action asks to open RunCheck instead of answering zero.
+- A load from the last two minutes is reused, and so are the Week and Month results the app has already worked out, so answers are quick.
+- The phrases and answers are in English and Arabic.
 
 ## App updates
 

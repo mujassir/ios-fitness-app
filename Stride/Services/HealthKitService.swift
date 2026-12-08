@@ -42,6 +42,9 @@ final class HealthKitService {
     var lastError: String?
     /// True once stats have been read from Health at least once this launch.
     private(set) var hasLoadedStats = false
+    /// When stats were last read from Health, so Siri and Shortcuts can reuse
+    /// a recent load instead of reading everything again.
+    @ObservationIgnored private(set) var statsLoadedAt: Date?
     private var loadedFrom: Date = .distantFuture
 
     var isAvailable: Bool {
@@ -122,7 +125,7 @@ final class HealthKitService {
 
     /// HealthKit never reveals whether read access was granted, so "authorized"
     /// here means the person has already answered the Health permission sheet.
-    private func updateAuthorizationStatus() async {
+    func updateAuthorizationStatus() async {
         guard isAvailable else {
             isAuthorized = false
             return
@@ -185,6 +188,7 @@ final class HealthKitService {
         preparedVersion += 1
         loadedFrom = origin
         hasLoadedStats = true
+        statsLoadedAt = .now
         if dailyMetrics.contains(where: { $0.hasActivity }) || !rawBins.isEmpty || !rawWorkouts.isEmpty {
             lastError = nil
         }

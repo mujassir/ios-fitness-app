@@ -1,0 +1,146 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "${applicationName} ${activity} distance": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسافة ${activity} في ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName} ${goal} goal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هدف ${goal} في ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName} energy today": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طاقة اليوم في ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName} goal progress": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقدّم هدفي في ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName} goal progress ${period}": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقدّم هدفي ${period} في ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName} steps today": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطوات اليوم في ${applicationName}"
+          }
+        }
+      }
+    },
+    "How close am I to my goal in ${applicationName}": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كم باقي على هدفي في ${applicationName}"
+          }
+        }
+      }
+    },
+    "How far have I been ${activity} in ${applicationName}": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كم مسافة ${activity} في ${applicationName}"
+          }
+        }
+      }
+    },
+    "How many calories have I burned in ${applicationName}": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كم سعرة حرقت في ${applicationName}"
+          }
+        }
+      }
+    },
+    "How many steps have I taken in ${applicationName}": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كم خطوة مشيت في ${applicationName}"
+          }
+        }
+      }
+    },
+    "My steps in ${applicationName}": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطواتي في ${applicationName}"
+          }
+        }
+      }
+    },
+    "Open ${tab} in ${applicationName}": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح ${tab} في ${applicationName}"
+          }
+        }
+      }
+    },
+    "Show ${tab} in ${applicationName}": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وريني ${tab} في ${applicationName}"
+          }
+        }
+      }
+    },
+    "Steps today in ${applicationName}": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كم خطوة اليوم في ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

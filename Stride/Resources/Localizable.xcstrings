@@ -4,6 +4,36 @@
     "": {
       "shouldTranslate": false
     },
+    "${activity} distance ${period}": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسافة ${activity} ${period}"
+          }
+        }
+      }
+    },
+    "${goal} goal progress ${period}": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقدّم هدف ${goal} ${period}"
+          }
+        }
+      }
+    },
+    "%@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@"
+          }
+        }
+      }
+    },
     "%@ %@": {
       "comment": "A value and its unit, e.g. 3.20 km",
       "localizations": {
@@ -21,6 +51,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ %2$@: %3$@ %4$@. المعدل: %5$@ %6$@."
+          }
+        }
+      }
+    },
+    "%@ %@: %@, %lld%% of your goal.": {
+      "comment": "Siri answer: mode, period, amount of goal, percent",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@: %3$@، يعني %4$lld%% من هدفك."
+          }
+        }
+      }
+    },
+    "%@ %@: %@. No goal set.": {
+      "comment": "Siri answer when the mode has no goal for the period",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@: %3$@. ما حطيت هدف لها."
           }
         }
       }
@@ -71,6 +123,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ خطوة"
+          }
+        }
+      }
+    },
+    "%@ · %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ · %lld%%": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$lld%%"
           }
         }
       }
@@ -777,6 +849,16 @@
         }
       }
     },
+    "Calories": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السعرات"
+          }
+        }
+      }
+    },
     "Chart": {
       "localizations": {
         "ar": {
@@ -1079,6 +1161,16 @@
         }
       }
     },
+    "Energy Today": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طاقة اليوم"
+          }
+        }
+      }
+    },
     "Goal": {
       "localizations": {
         "ar": {
@@ -1095,6 +1187,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "حققت الهدف"
+          }
+        }
+      }
+    },
+    "Goal Progress": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقدّم الهدف"
           }
         }
       }
@@ -1180,12 +1282,32 @@
         }
       }
     },
+    "Jog": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هرولة"
+          }
+        }
+      }
+    },
     "Jog starts at": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "الهرولة تبدأ من"
+          }
+        }
+      }
+    },
+    "Jogged": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هرولت"
           }
         }
       }
@@ -1480,6 +1602,16 @@
         }
       }
     },
+    "No goal set": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما فيه هدف"
+          }
+        }
+      }
+    },
     "No jogs in this period.": {
       "localizations": {
         "ar": {
@@ -1590,6 +1722,16 @@
         }
       }
     },
+    "Open ${tab} for ${period}": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح ${tab} لـ ${period}"
+          }
+        }
+      }
+    },
     "Open Health": {
       "localizations": {
         "ar": {
@@ -1600,12 +1742,42 @@
         }
       }
     },
+    "Open RunCheck to set it up and allow Apple Health.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح تطبيق RunCheck عشان تجهزه وتسمح له يقرأ من تطبيق الصحة."
+          }
+        }
+      }
+    },
+    "Open Tab": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح تبويب"
+          }
+        }
+      }
+    },
     "Opens RunCheck in iPhone Settings. Tap Language there to pick English or Arabic.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "يفتح لك إعدادات RunCheck في الجوال. اضغط على «اللغة» هناك واختر العربية أو الإنجليزية."
+          }
+        }
+      }
+    },
+    "Opens RunCheck on a tab, showing today, this week or this month.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفتح تطبيق RunCheck على تبويب، ويعرض اليوم أو هالأسبوع أو هالشهر."
           }
         }
       }
@@ -1721,6 +1893,16 @@
         }
       }
     },
+    "Ran": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جريت"
+          }
+        }
+      }
+    },
     "Read today’s steps and walking distance from Apple Health.": {
       "localizations": {
         "ar": {
@@ -1771,12 +1953,62 @@
         }
       }
     },
+    "Returns how far along you are with a daily, weekly or monthly goal, as a percentage.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعطيك وين وصلت في هدفك اليومي أو الأسبوعي أو الشهري، كنسبة مئوية."
+          }
+        }
+      }
+    },
+    "Returns how far you walked, jogged or ran today, this week or this month.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعطيك كم مشيت أو هرولت أو جريت اليوم أو هالأسبوع أو هالشهر."
+          }
+        }
+      }
+    },
+    "Returns how many steps you've taken today, from Apple Health.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعطيك كم خطوة مشيت اليوم، من تطبيق الصحة."
+          }
+        }
+      }
+    },
+    "Returns the active energy you've burned today, in kilocalories.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعطيك الطاقة النشطة اللي حرقتها اليوم، بالسعرات."
+          }
+        }
+      }
+    },
     "Rings at a glance": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "الحلقات بنظرة وحدة"
+          }
+        }
+      }
+    },
+    "Run": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جري"
           }
         }
       }
@@ -1821,6 +2053,16 @@
         }
       }
     },
+    "RunCheck can't read any steps or workouts from Apple Health. Open RunCheck to turn on access.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيق RunCheck ما يقدر يقرأ أي خطوات أو تمارين من تطبيق الصحة. افتحه وشغّل الوصول."
+          }
+        }
+      }
+    },
     "RunCheck can't read any steps or workouts. In Health, tap your profile, then Apps → RunCheck, and turn on all categories.": {
       "localizations": {
         "ar": {
@@ -1837,6 +2079,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "صار RunCheck بالعربي"
+          }
+        }
+      }
+    },
+    "RunCheck needs access to Apple Health. Open RunCheck to allow it.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيق RunCheck يحتاج يوصل لتطبيق الصحة. افتحه واسمح له."
           }
         }
       }
@@ -2121,12 +2373,32 @@
         }
       }
     },
+    "Step": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطوة"
+          }
+        }
+      }
+    },
     "Steps": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "الخطوات"
+          }
+        }
+      }
+    },
+    "Steps Today": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطوات اليوم"
           }
         }
       }
@@ -2221,6 +2493,16 @@
         }
       }
     },
+    "Tab": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التبويب"
+          }
+        }
+      }
+    },
     "Tabs": {
       "localizations": {
         "ar": {
@@ -2247,6 +2529,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "التطبيق كله صار بالعربي ومن اليمين لليسار، والأرقام حسب إعدادات جوالك. عشان تغيّر اللغة، روح إعداداتي ← اللغة."
+          }
+        }
+      }
+    },
+    "This Month": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هالشهر"
+          }
+        }
+      }
+    },
+    "This Week": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هالأسبوع"
           }
         }
       }
@@ -2561,6 +2863,26 @@
         }
       }
     },
+    "Walked": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشيت"
+          }
+        }
+      }
+    },
+    "Walking": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشي"
+          }
+        }
+      }
+    },
     "Week": {
       "localizations": {
         "ar": {
@@ -2687,6 +3009,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "حققت هدف %1$@ في %2$lld من آخر %3$lld يوم. وش رايك تخليه %4$@ باليوم بدل %5$@؟"
+          }
+        }
+      }
+    },
+    "You've burned %@ today, %lld%% of your goal.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حرقت اليوم %1$@، يعني %2$lld%% من هدفك."
+          }
+        }
+      }
+    },
+    "You've taken %@ steps today, %lld%% of your goal.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشيت اليوم %1$@ خطوة، يعني %2$lld%% من هدفك."
           }
         }
       }
@@ -2889,12 +3231,45 @@
         }
       }
     },
+    "this month": {
+      "comment": "Siri: period in a sentence",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هالشهر"
+          }
+        }
+      }
+    },
+    "this week": {
+      "comment": "Siri: period in a sentence",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هالأسبوع"
+          }
+        }
+      }
+    },
     "times": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "مرات"
+          }
+        }
+      }
+    },
+    "today": {
+      "comment": "Siri: period in a sentence",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم"
           }
         }
       }

@@ -4,6 +4,10 @@ import WidgetKit
 @Observable
 @MainActor
 final class AppModel {
+    /// The one model for the app and for Siri and Shortcuts, which can run
+    /// while the app is in the background.
+    static let shared = AppModel()
+
     let health: HealthKitService
     let settings: AppSettings
     let updates = UpdateChecker()
@@ -34,6 +38,19 @@ final class AppModel {
         await prewarm()
         publishWidgetSnapshot()
         considerAppReview()
+    }
+
+    /// Makes sure Health data is loaded for a Siri or Shortcuts question.
+    /// A load from the last two minutes is reused, along with any Week and
+    /// Month results already worked out; `ranges` are prepared off the main
+    /// thread when they aren't.
+    func loadForIntent(_ ranges: [HealthKitService.DateRange]) async {
+        let recent = health.statsLoadedAt.map { Date.now.timeIntervalSince($0) < 120 } ?? false
+        if !health.hasLoadedStats || !recent {
+            await health.refreshToday()
+            await health.refreshWorkouts(weightKilograms: settings.weightKilograms)
+        }
+        await health.prepare(ranges, detection: settings.detection, weightKilograms: settings.weightKilograms)
     }
 
     /// Records today's open (once) and asks for a rating when the rules say so.
