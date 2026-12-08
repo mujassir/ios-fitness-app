@@ -168,7 +168,14 @@ final class HealthKitService {
     func refreshWeek() async {
         guard isAvailable else { return }
         // One daily-total query covers the streak's year and the last week.
-        let history = await dailySteps(days: Self.stepHistoryDays)
+        var history = await dailySteps(days: Self.stepHistoryDays)
+        #if DEBUG
+        // Launch with -RunCheckDemoSteps to see the step streak without data.
+        if !history.contains(where: { $0.steps > 0 }),
+           ProcessInfo.processInfo.arguments.contains("-RunCheckDemoSteps") {
+            history = Self.demoStepHistory()
+        }
+        #endif
         stepHistory = history
         weeklySteps = Array(history.suffix(7))
     }
@@ -824,6 +831,26 @@ final class HealthKitService {
             store.execute(query)
         }
     }
+
+    #if DEBUG
+    /// A year of made-up daily steps: a 9-day streak running into today
+    /// (today not yet met) and a longer best run earlier on.
+    static func demoStepHistory(now: Date = .now) -> [DailyStepCount] {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: now)
+        return (0..<stepHistoryDays).reversed().compactMap { daysAgo in
+            guard let day = calendar.date(byAdding: .day, value: -daysAgo, to: today) else { return nil }
+            let steps: Int = switch daysAgo {
+            case 0: 6_480
+            case 1...9: 10_400 + (daysAgo * 437) % 2_600
+            case 10: 3_900
+            case 40...55: 11_200 + (daysAgo * 311) % 1_900
+            default: daysAgo % 3 == 0 ? 10_900 : 4_000 + (daysAgo * 173) % 5_000
+            }
+            return DailyStepCount(date: day, steps: steps)
+        }
+    }
+    #endif
 
     /// Average walking step length over the last 30 days, in meters, and
     /// the latest body weight, in kilograms. Nil when Health has none.
