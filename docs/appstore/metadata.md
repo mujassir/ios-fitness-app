@@ -2,6 +2,19 @@
 
 What's entered in App Store Connect (app ID 6838771772), so it can be reused for later versions.
 
+## Version 1.5.0
+
+### What's New
+
+Ask Siri for your steps, distance, energy or goal progress. Try "How many steps have I taken in RunCheck", or use RunCheck in Shortcuts.
+
+• Step streaks: Summary counts the days in a row you reach your step goal, and shows your best streak. Widgets can show it too
+• Your step length and weight: distance from steps now uses your walking step length from Apple Health, and energy uses your latest weight. Change it in You → Body
+
+### Build and release
+
+- Build **1.5.0 (1)** (issue #31: Siri #15, step streaks #22, step length and weight #20). Arabic What's New: `metadata-ar.md`. Review notes: `review-notes.md` (1.5.0).
+
 ## Version 1.4.1
 
 ### What's New
