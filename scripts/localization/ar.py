@@ -502,6 +502,12 @@ PLURALS.update({
     },
 })
 
+# Sleep in the Home Screen widget (issue #32)
+AR.update({
+    "No sleep recorded": "ما فيه نوم مسجّل",
+    "%@ a night of %@": "%1$@ بالليلة من %2$@",
+})
+
 # Step length and weight from Health (issue #20) and What's New 1.5.0
 AR.update({
     "%lld cm": "%lld سم",

@@ -58,6 +58,9 @@ struct RunCheckWidgetIntent: WidgetConfigurationIntent {
     @Parameter(title: "Energy")
     var showEnergy: Bool?
 
+    @Parameter(title: "Sleep")
+    var showSleep: Bool?
+
     /// Days in a row at the daily step goal, shown beside the period.
     @Parameter(title: "Step Streak")
     var showStreak: Bool?
@@ -70,10 +73,11 @@ struct RunCheckWidgetIntent: WidgetConfigurationIntent {
         showWalk = enabled.contains("walk")
         showSteps = enabled.contains("stepper")
         showEnergy = enabled.contains("energy")
+        showSleep = enabled.contains("sleep")
         showStreak = false
         // At least Steps if nothing is on in the app yet.
         if !(showRunning == true || showJogging == true || showWalk == true
-                || showSteps == true || showEnergy == true) {
+                || showSteps == true || showEnergy == true || showSleep == true) {
             showSteps = true
         }
     }
@@ -85,6 +89,7 @@ struct RunCheckWidgetIntent: WidgetConfigurationIntent {
         showWalk: Bool?,
         showSteps: Bool?,
         showEnergy: Bool?,
+        showSleep: Bool? = false,
         showStreak: Bool? = false
     ) {
         self.period = period
@@ -93,6 +98,7 @@ struct RunCheckWidgetIntent: WidgetConfigurationIntent {
         self.showWalk = showWalk
         self.showSteps = showSteps
         self.showEnergy = showEnergy
+        self.showSleep = showSleep
         self.showStreak = showStreak
     }
 
@@ -105,6 +111,7 @@ struct RunCheckWidgetIntent: WidgetConfigurationIntent {
             \.$showWalk
             \.$showSteps
             \.$showEnergy
+            \.$showSleep
             \.$showStreak
         }
     }
@@ -119,7 +126,8 @@ struct RunCheckWidgetIntent: WidgetConfigurationIntent {
             ("jog", showJogging),
             ("walk", showWalk),
             ("stepper", showSteps),
-            ("energy", showEnergy)
+            ("energy", showEnergy),
+            ("sleep", showSleep)
         ]
         let explicit = flags.compactMap { raw, flag -> String? in
             flag == true ? raw : nil

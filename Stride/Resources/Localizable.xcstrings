@@ -77,6 +77,16 @@
         }
       }
     },
+    "%@ a night of %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ بالليلة من %2$@"
+          }
+        }
+      }
+    },
     "%@ kcal": {
       "localizations": {
         "ar": {
@@ -1996,6 +2006,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ما فيه بيانات نوم"
+          }
+        }
+      }
+    },
+    "No sleep recorded": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما فيه نوم مسجّل"
           }
         }
       }

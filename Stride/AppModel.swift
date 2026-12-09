@@ -257,13 +257,27 @@ final class AppModel {
                 monthlyCompare: monthlyCompare
             )
         }
+        // Sleep isn't an activity ring, so it's built from the nights.
+        let sleepMode = SleepWidget.mode(
+            nights: health.sleepNights,
+            goalHours: settings.sleepGoalHours,
+            today: today,
+            weekStart: weekStart,
+            monthStart: monthStart,
+            weekDays: weekDays,
+            title: ActivityTab.sleep.title,
+            symbol: ActivityTab.sleep.symbol,
+            weekdayLabel: { weekday.string(from: $0) },
+            dayKey: { dayKey.string(from: $0) },
+            calendar: calendar
+        )
         var streak = stepStreak
         streak.best = settings.bestStepStreak(for: streak)
         let snapshot = WidgetSnapshot(
             updatedAt: .now,
             usesMetric: settings.usesMetric,
-            enabledTabRaws: settings.orderedEnabledTabs.filter(\.isActivity).map(\.rawValue),
-            modes: modes,
+            enabledTabRaws: settings.orderedEnabledTabs.map(\.rawValue),
+            modes: modes + [sleepMode],
             stepStreak: health.stepHistory.isEmpty ? nil : WidgetStreak(asOf: today, streak: streak)
         )
         WidgetSnapshotStore.save(snapshot)

@@ -132,7 +132,7 @@ struct WidgetSnapshot: Codable, Equatable, Sendable {
     static func appTabOrderRaws() -> [String] {
         let defaults = UserDefaults(suiteName: RunCheckAppGroup.id)
         let order = defaults?.stringArray(forKey: RunCheckAppGroup.tabOrderKey) ?? []
-        let known = ["run", "jog", "walk", "stepper", "energy"]
+        let known = ["run", "jog", "walk", "stepper", "energy", "sleep"]
         var result = order.filter(known.contains)
         for raw in known where !result.contains(raw) {
             result.append(raw)

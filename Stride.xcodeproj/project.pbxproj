@@ -10,6 +10,7 @@
 		0219A16E1D16BAAEDD71B44F /* RunCheckWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8FF7FC109F85DE60F66530D6 /* RunCheckWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		0851FAC8328640E0057505F7 /* ModePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A42FB9B382DC7305CA8402F /* ModePickerView.swift */; };
 		0870D472B07E2BCD8B4ED4D3 /* ActivityKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28B78881879076EE09607942 /* ActivityKind.swift */; };
+		09DAE58970769366035546E9 /* SleepWidgetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 734C58BF53BCDABC72E9AD56 /* SleepWidgetTests.swift */; };
 		0C52FE4FFC11E292C5024C7B /* CapsuleBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = F245BAB45E7DC0650B2EFD27 /* CapsuleBar.swift */; };
 		106C2BF906FA3AD4E4BEAE2B /* SleepInsights.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DBB6071FEC447590CF0E947 /* SleepInsights.swift */; };
 		155965A3EDD5D9A299337DF9 /* StepStreak.swift in Sources */ = {isa = PBXBuildFile; fileRef = D53185633C8A8A07FE972E56 /* StepStreak.swift */; };
@@ -52,6 +53,7 @@
 		A4BF0D267FE35B72F6281104 /* FocusStacks.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD835FB00F1AF06532EDE493 /* FocusStacks.swift */; };
 		A80226ACEBF4CAF8BF2DCF4A /* SleepStreakTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23007B941E24EDEE65605CBE /* SleepStreakTests.swift */; };
 		AD7DB59F90047B1433DD828E /* WhatsNew.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC64D86258CF6209AE2A58BA /* WhatsNew.swift */; };
+		B12B8D910E55527B7BC2A0B5 /* SleepWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 600D077187A8ADCF03FFB9F2 /* SleepWidget.swift */; };
 		B1D749469515054F2CBD8BB9 /* HealthKitService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F733AD61B8F83C217FF32944 /* HealthKitService.swift */; };
 		B21BC2A0BDE1C6C5D9CDD2CE /* RunCheckProgressWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77A92C822DED61B75A478C3E /* RunCheckProgressWidget.swift */; };
 		B443A8314D9150404400AB84 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F63D44E644A901368F1F48EB /* InfoPlist.xcstrings */; };
@@ -135,10 +137,12 @@
 		5D4A7A672B85527344ADD7FB /* BodyMeasurementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BodyMeasurementTests.swift; sourceTree = "<group>"; };
 		5D84279877DF6A2FA68965BB /* AppReviewPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppReviewPrompt.swift; sourceTree = "<group>"; };
 		5DCFC11C36223C229066E1A8 /* RunCheckWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunCheckWidgetsBundle.swift; sourceTree = "<group>"; };
+		600D077187A8ADCF03FFB9F2 /* SleepWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepWidget.swift; sourceTree = "<group>"; };
 		65E2049D41158E40E45ED5FF /* ActivitySessionBuilderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivitySessionBuilderTests.swift; sourceTree = "<group>"; };
 		676FACF6ED69088CE79E8F7E /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		6D6F0E16E58973BD480C0E62 /* SleepNight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepNight.swift; sourceTree = "<group>"; };
 		71CE0863509C08E4A0AAFF77 /* StepStreakTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepStreakTests.swift; sourceTree = "<group>"; };
+		734C58BF53BCDABC72E9AD56 /* SleepWidgetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepWidgetTests.swift; sourceTree = "<group>"; };
 		75C14026A45848BF0A981338 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		778E7FCE30F8D509E6A768F2 /* DailyStepCount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyStepCount.swift; sourceTree = "<group>"; };
 		77A92C822DED61B75A478C3E /* RunCheckProgressWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunCheckProgressWidget.swift; sourceTree = "<group>"; };
@@ -240,6 +244,7 @@
 				4DBB6071FEC447590CF0E947 /* SleepInsights.swift */,
 				6D6F0E16E58973BD480C0E62 /* SleepNight.swift */,
 				AE35037A16F19409B5EB6748 /* SleepStreak.swift */,
+				600D077187A8ADCF03FFB9F2 /* SleepWidget.swift */,
 				A07E086300864A0CC3537BB9 /* WorkoutStats.swift */,
 			);
 			path = Models;
@@ -335,6 +340,7 @@
 				A197B4CB97D1753BF245B81E /* RunCheckIntentsTests.swift */,
 				D029FD552BA2A846E2D8CC3A /* SleepNightTests.swift */,
 				23007B941E24EDEE65605CBE /* SleepStreakTests.swift */,
+				734C58BF53BCDABC72E9AD56 /* SleepWidgetTests.swift */,
 				71CE0863509C08E4A0AAFF77 /* StepStreakTests.swift */,
 				B881C3BDC713F5ABB9E1C0F7 /* WhatsNewTests.swift */,
 				BA78077F1641DBDC8614A1B2 /* WidgetSnapshotTests.swift */,
@@ -551,6 +557,7 @@
 				17FDB9A2872147844F2756EA /* SleepNight.swift in Sources */,
 				DDC11F0F194E0B065544E50A /* SleepStreak.swift in Sources */,
 				DF9D01F76F2B2EE9FE248BE2 /* SleepStreakCard.swift in Sources */,
+				B12B8D910E55527B7BC2A0B5 /* SleepWidget.swift in Sources */,
 				16129560EB2A7D7824E6BE1C /* StatsView.swift in Sources */,
 				80E343F367431CC16594DDAF /* StepRingView.swift in Sources */,
 				866777E582455BAD457FAD45 /* StepStreak.swift in Sources */,
@@ -578,6 +585,7 @@
 				C2F98EF11C58973985F67CFB /* RunCheckIntentsTests.swift in Sources */,
 				A4BA6E7144184893AE5BF7BE /* SleepNightTests.swift in Sources */,
 				A80226ACEBF4CAF8BF2DCF4A /* SleepStreakTests.swift in Sources */,
+				09DAE58970769366035546E9 /* SleepWidgetTests.swift in Sources */,
 				88816B806BC25250E01F7ABA /* StepStreakTests.swift in Sources */,
 				34DFEAFA10B89C98C12FEB37 /* WhatsNewTests.swift in Sources */,
 				721BA1123B709D3DCC586BDB /* WidgetSnapshotTests.swift in Sources */,

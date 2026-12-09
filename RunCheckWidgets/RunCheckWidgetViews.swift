@@ -594,6 +594,7 @@ enum WidgetPalette {
         case "walk": .blue
         case "steps": .cyan
         case "energy": .purple
+        case "sleep": .indigo
         default: .accentColor
         }
     }

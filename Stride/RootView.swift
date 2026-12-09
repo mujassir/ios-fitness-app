@@ -36,6 +36,11 @@ struct RootView: View {
             guard model.settings.hasChosenPreferredTabs else { return }
             model.publishWidgetSnapshot()
         }
+        .onChange(of: model.health.sleepNights) { _, _ in
+            // New sleep from Health: last night's widget figure changes.
+            guard model.settings.hasChosenPreferredTabs else { return }
+            model.publishWidgetSnapshot()
+        }
         .onChange(of: model.health.preparedVersion) { _, _ in
             guard model.settings.hasChosenPreferredTabs else { return }
             model.publishWidgetSnapshot()

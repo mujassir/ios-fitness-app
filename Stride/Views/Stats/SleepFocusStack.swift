@@ -32,7 +32,7 @@ struct SleepFocusStack: View {
             CaptionShareRow(caption: caption, content: nil)
 
             if period == .daily, Calendar.current.isDateInToday(selectedDay),
-               !model.health.sleepNights.isEmpty {
+               model.sleepStreak.current > 1 {
                 SleepStreakCard()
             }
 

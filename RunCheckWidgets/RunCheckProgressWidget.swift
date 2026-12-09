@@ -54,8 +54,11 @@ struct RunCheckEntry: TimelineEntry {
     /// The step streak, when the widget is set to show it.
     var streak: WidgetStreak? = nil
 
-    /// Days in a row on this entry's date, or nil when not shown.
-    var streakDays: Int? { streak?.current(on: date) }
+    /// Days in a row on this entry's date, or nil when not shown or under 2.
+    var streakDays: Int? {
+        guard let days = streak?.current(on: date), days > 1 else { return nil }
+        return days
+    }
 
     var modes: [WidgetDisplayMode] {
         // Non-zero counts first, zeros after — keep relative tab order inside each group.
