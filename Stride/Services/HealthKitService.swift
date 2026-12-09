@@ -651,7 +651,15 @@ final class HealthKitService {
             ) { _, samples, _ in
                 let result: [SleepSample] = (samples as? [HKCategorySample] ?? []).compactMap { sample in
                     guard let stage = Self.sleepStage(sample.value) else { return nil }
-                    return SleepSample(start: sample.startDate, end: sample.endDate, stage: stage)
+                    let revision = sample.sourceRevision
+                    let isWatch = revision.productType?.hasPrefix("Watch") == true
+                        || sample.device?.model == "Watch"
+                    return SleepSample(
+                        start: sample.startDate,
+                        end: sample.endDate,
+                        stage: stage,
+                        source: SleepSource(id: revision.source.bundleIdentifier, isWatch: isWatch)
+                    )
                 }
                 continuation.resume(returning: result)
             }

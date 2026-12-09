@@ -509,6 +509,16 @@
         }
       }
     },
+    "%lld wake-ups": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مرات الصحيان: %lld"
+          }
+        }
+      }
+    },
     "/km": {
       "comment": "Pace unit: per kilometre",
       "localizations": {
@@ -567,6 +577,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الصلاحية"
+          }
+        }
+      }
+    },
+    "Active day": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يوم نشيط"
           }
         }
       }
@@ -818,6 +838,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "المعدل"
+          }
+        }
+      }
+    },
+    "Avg %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المعدل %@"
           }
         }
       }
@@ -1185,6 +1215,16 @@
         }
       }
     },
+    "Deep and REM together": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العميق وحركة العين السريعة مع بعض"
+          }
+        }
+      }
+    },
     "Distance": {
       "localizations": {
         "ar": {
@@ -1425,6 +1465,16 @@
         }
       }
     },
+    "Hours vs. needed": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نومك مقابل احتياجك"
+          }
+        }
+      }
+    },
     "How fast you move before RunCheck counts it as a jog or a run.": {
       "localizations": {
         "ar": {
@@ -1652,6 +1702,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "شهري"
+          }
+        }
+      }
+    },
+    "Naps": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القيلولة"
+          }
+        }
+      }
+    },
+    "Naps count toward sleep debt, not toward the night's time asleep.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القيلولة تنحسب من دين النوم، بس ما تنحسب من مدة نوم الليلة."
           }
         }
       }
@@ -2137,6 +2207,26 @@
         }
       }
     },
+    "Restorative sleep": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النوم المريح"
+          }
+        }
+      }
+    },
+    "Restorative sleep each night": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النوم المريح كل ليلة"
+          }
+        }
+      }
+    },
     "Returns how far along you are with a daily, weekly or monthly goal, as a percentage.": {
       "localizations": {
         "ar": {
@@ -2443,6 +2533,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "بيانات النوم تجي من تطبيق الصحة: من ساعة Apple Watch تلبسها وقت النوم، أو جدول تركيز النوم في الآيفون، أو أي تطبيق نوم ثاني."
+          }
+        }
+      }
+    },
+    "Sleep debt": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دين النوم"
+          }
+        }
+      }
+    },
+    "Sleep goal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هدف النوم"
+          }
+        }
+      }
+    },
+    "Sleep needed": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النوم اللي تحتاجه"
           }
         }
       }
@@ -2877,6 +2997,16 @@
         }
       }
     },
+    "Time short of your goal over the past week, less any extra sleep.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوقت اللي نقص عن هدفك خلال الأسبوع اللي فات، بعد ما ننقص منه أي نوم زيادة."
+          }
+        }
+      }
+    },
     "To add one, touch and hold the Home Screen, tap Edit, then Add Widget, and choose RunCheck.": {
       "localizations": {
         "ar": {
@@ -3013,6 +3143,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "استخدم وزنك من تطبيق الصحة"
+          }
+        }
+      }
+    },
+    "Usual %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المعتاد %@"
           }
         }
       }
@@ -3317,6 +3457,16 @@
         }
       }
     },
+    "Your usual range": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معدلك المعتاد"
+          }
+        }
+      }
+    },
     "Your walks, jogs, and runs — from Apple Health.": {
       "localizations": {
         "ar": {
@@ -3554,6 +3704,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "اليوم"
+          }
+        }
+      }
+    },
+    "usually %@ to %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عادةً من %1$@ إلى %2$@"
           }
         }
       }

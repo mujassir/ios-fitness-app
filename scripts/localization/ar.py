@@ -323,6 +323,25 @@ AR = {
     "No sleep recorded for this month.": "ما فيه نوم مسجّل هالشهر.",
     "Sleep comes from Apple Health: an Apple Watch worn to bed, the iPhone Sleep Focus schedule, or another sleep app.":
         "بيانات النوم تجي من تطبيق الصحة: من ساعة Apple Watch تلبسها وقت النوم، أو جدول تركيز النوم في الآيفون، أو أي تطبيق نوم ثاني.",
+    # Sleep tab, issue #32
+    "%lld wake-ups": "مرات الصحيان: %lld",
+    "Hours vs. needed": "نومك مقابل احتياجك",
+    "Sleep needed": "النوم اللي تحتاجه",
+    "Sleep goal": "هدف النوم",
+    "Active day": "يوم نشيط",
+    "Sleep debt": "دين النوم",
+    "Usual %@": "المعتاد %@",
+    "Avg %@": "المعدل %@",
+    "Your usual range": "معدلك المعتاد",
+    "usually %@ to %@": "عادةً من %1$@ إلى %2$@",
+    "Restorative sleep": "النوم المريح",
+    "Deep and REM together": "العميق وحركة العين السريعة مع بعض",
+    "Restorative sleep each night": "النوم المريح كل ليلة",
+    "Naps": "القيلولة",
+    "Naps count toward sleep debt, not toward the night's time asleep.":
+        "القيلولة تنحسب من دين النوم، بس ما تنحسب من مدة نوم الليلة.",
+    "Time short of your goal over the past week, less any extra sleep.":
+        "الوقت اللي نقص عن هدفك خلال الأسبوع اللي فات، بعد ما ننقص منه أي نوم زيادة.",
     # What's New 1.4.1
     "New Sleep tab": "تبويب النوم الجديد",
     "See each night’s sleep stages, bedtime, wake-up and time awake. Turn it on in You → Tabs.":

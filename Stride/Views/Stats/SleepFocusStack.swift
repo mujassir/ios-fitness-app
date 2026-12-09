@@ -34,7 +34,18 @@ struct SleepFocusStack: View {
             switch period {
             case .daily:
                 if let night = model.health.sleepNight(on: selectedDay), night.hasSleep {
-                    NightDetail(night: night, goalHours: goalHours, goalText: goalText)
+                    NightDetail(
+                        night: night,
+                        need: SleepInsights.need(
+                            for: night.date,
+                            nights: model.health.sleepNights,
+                            days: model.health.dailyMetrics,
+                            goalHours: goalHours
+                        ),
+                        earlier: SleepInsights.earlierNights(before: night.date, nights: model.health.sleepNights),
+                        goalHours: goalHours,
+                        goalText: goalText
+                    )
                 } else {
                     HealthAccessBanner(isEmpty: true)
                     emptyCard(String(localized: "No sleep recorded for this night."))
@@ -52,6 +63,7 @@ struct SleepFocusStack: View {
                 } else {
                     PeriodDetail(
                         summary: summary,
+                        allNights: model.health.sleepNights,
                         days: days,
                         isMonth: period == .month,
                         goalHours: goalHours,
@@ -85,6 +97,9 @@ struct SleepFocusStack: View {
 
 private struct NightDetail: View {
     let night: SleepNight
+    let need: SleepNeed
+    /// Up to 30 nights before this one, for "usual" values.
+    let earlier: [SleepNight]
     let goalHours: Double
     let goalText: String
 
@@ -138,12 +153,26 @@ private struct NightDetail: View {
                 )
             }
 
+            SleepNeedCard(
+                asleep: night.asleep,
+                usualAsleep: SleepInsights.usual(\.asleep, in: earlier),
+                need: need
+            )
+
+            AsleepTimelineCard(night: night)
+
             StageTimelineCard(night: night)
 
             StageTotalsCard(
                 title: String(localized: "Stages"),
-                rows: stageRows
+                rows: stageRows,
+                restorative: night.hasStages ? night.restorative : nil,
+                usualRestorative: SleepInsights.usual(\.restorative, in: earlier.filter(\.hasStages))
             )
+
+            if !night.naps.isEmpty {
+                NapsCard(naps: night.naps)
+            }
         }
     }
 
@@ -153,7 +182,12 @@ private struct NightDetail: View {
         return stages.compactMap { stage in
             let seconds = night.duration(of: stage)
             guard seconds > 0 || night.hasStages else { return nil }
-            return .init(stage: stage, seconds: seconds, share: seconds / total)
+            return .init(
+                stage: stage,
+                seconds: seconds,
+                share: seconds / total,
+                typical: SleepInsights.typicalShare(of: stage, in: earlier)
+            )
         }
     }
 }
@@ -237,16 +271,37 @@ private struct StageTotalsCard: View {
         let stage: SleepStage
         let seconds: TimeInterval
         let share: Double
+        /// The usual share over earlier nights (middle half), if known.
+        var typical: ClosedRange<Double>? = nil
         var id: SleepStage { stage }
     }
 
     let title: String
     let rows: [Row]
+    /// Deep plus REM, shown under the stages when there are stages.
+    var restorative: TimeInterval? = nil
+    var usualRestorative: TimeInterval? = nil
+
+    private var showsTypical: Bool { rows.contains { $0.typical != nil } }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(title)
-                .font(.headline)
+            HStack(alignment: .firstTextBaseline) {
+                Text(title)
+                    .font(.headline)
+                Spacer()
+                if showsTypical {
+                    HStack(spacing: 4) {
+                        RoundedRectangle(cornerRadius: 2)
+                            .strokeBorder(Color.secondary, style: StrokeStyle(lineWidth: 1, dash: [2, 2]))
+                            .frame(width: 14, height: 10)
+                        Text("Your usual range")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    .accessibilityHidden(true)
+                }
+            }
 
             ForEach(rows) { row in
                 VStack(alignment: .leading, spacing: 6) {
@@ -270,19 +325,54 @@ private struct StageTotalsCard: View {
                             Capsule()
                                 .fill(row.stage.color)
                                 .frame(width: max(4, proxy.size.width * min(row.share, 1)))
+                            if let typical = row.typical {
+                                let low = proxy.size.width * min(typical.lowerBound, 1)
+                                let high = proxy.size.width * min(typical.upperBound, 1)
+                                RoundedRectangle(cornerRadius: 2)
+                                    .strokeBorder(Color.primary.opacity(0.7), style: StrokeStyle(lineWidth: 1, dash: [2, 2]))
+                                    .frame(width: max(4, high - low), height: 14)
+                                    .offset(x: low)
+                            }
                         }
                     }
-                    .frame(height: 8)
+                    .frame(height: row.typical == nil ? 8 : 14)
                 }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(row.stage.title)
-                .accessibilityValue(
-                    "\(Formatters.sleepDuration(row.seconds)), \(row.share.formatted(.percent.precision(.fractionLength(0))))"
-                )
+                .accessibilityValue(accessibilityValue(row))
+            }
+
+            if let restorative {
+                Divider()
+                HStack(alignment: .firstTextBaseline) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Restorative sleep")
+                            .font(.subheadline.weight(.semibold))
+                        Text("Deep and REM together")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    VStack(alignment: .trailing, spacing: 2) {
+                        Text(Formatters.sleepDuration(restorative))
+                            .font(.subheadline.weight(.semibold).monospacedDigit())
+                        if let usualRestorative {
+                            UsualLabel(value: restorative, usual: usualRestorative)
+                        }
+                    }
+                }
+                .accessibilityElement(children: .combine)
             }
         }
         .padding(16)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+
+    private func accessibilityValue(_ row: Row) -> String {
+        let percent = { (value: Double) in value.formatted(.percent.precision(.fractionLength(0))) }
+        let value = "\(Formatters.sleepDuration(row.seconds)), \(percent(row.share))"
+        guard let typical = row.typical else { return value }
+        return value + ", " + String(localized: "usually \(percent(typical.lowerBound)) to \(percent(typical.upperBound))")
     }
 }
 
@@ -290,6 +380,7 @@ private struct StageTotalsCard: View {
 
 private struct PeriodDetail: View {
     let summary: SleepPeriodSummary
+    let allNights: [Date: SleepNight]
     let days: [Date]
     let isMonth: Bool
     let goalHours: Double
@@ -353,6 +444,18 @@ private struct PeriodDetail: View {
             )
 
             ScheduleChartCard(summary: summary, days: days, isMonth: isMonth)
+
+            if summary.hasStages {
+                RestorativeChartCard(summary: summary, days: days, isMonth: isMonth)
+            }
+
+            SleepDebtChartCard(
+                summary: summary,
+                allNights: allNights,
+                days: days,
+                isMonth: isMonth,
+                goalHours: goalHours
+            )
 
             StageTotalsCard(
                 title: summary.hasStages ? String(localized: "Average stages") : String(localized: "Average night"),
@@ -632,6 +735,384 @@ private struct NightList: View {
                 .accessibilityLabel(night.date.formatted(.dateTime.weekday(.wide).month().day()))
                 .accessibilityValue(Formatters.sleepDuration(night.asleep))
             }
+        }
+        .padding(16)
+        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+}
+
+// MARK: - Issue #32: sleep need, timeline, naps, restorative and debt
+
+/// "Usual 6h 57m" with an arrow up or down, for comparing a night with
+/// the 30 nights before it.
+private struct UsualLabel: View {
+    let value: TimeInterval
+    let usual: TimeInterval
+
+    var body: some View {
+        let difference = value - usual
+        HStack(spacing: 3) {
+            if abs(difference) >= 60 {
+                Image(systemName: difference > 0 ? "arrowtriangle.up.fill" : "arrowtriangle.down.fill")
+                    .font(.system(size: 7))
+                    .foregroundStyle(difference > 0 ? Color.green : Color.orange)
+            }
+            Text("Usual \(Formatters.sleepDuration(usual))")
+                .font(.caption2.monospacedDigit())
+                .foregroundStyle(.secondary)
+        }
+    }
+}
+
+/// Time asleep against the sleep the night called for: the goal, plus
+/// extra after an active day, plus some of the sleep debt.
+private struct SleepNeedCard: View {
+    let asleep: TimeInterval
+    let usualAsleep: TimeInterval?
+    let need: SleepNeed
+
+    private var share: Double { asleep / max(need.total, 1) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Hours vs. needed")
+                    .font(.headline)
+                Spacer()
+                Text(share.formatted(.percent.precision(.fractionLength(0))))
+                    .font(.title2.weight(.bold).monospacedDigit())
+            }
+
+            let scale = max(asleep, need.total, 1)
+            bar(
+                title: String(localized: "Time asleep"),
+                value: asleep,
+                scale: scale,
+                parts: [(asleep, Palette.sleep)],
+                usual: usualAsleep
+            )
+            bar(
+                title: String(localized: "Sleep needed"),
+                value: need.total,
+                scale: scale,
+                parts: [
+                    (need.baseline, Color.secondary.opacity(0.55)),
+                    (need.activity, Color.green),
+                    (need.debt, Color.orange),
+                ],
+                usual: nil
+            )
+
+            VStack(spacing: 8) {
+                breakdownRow(String(localized: "Sleep goal"), need.baseline, color: Color.secondary.opacity(0.55), plus: false)
+                if need.activity > 0 {
+                    breakdownRow(String(localized: "Active day"), need.activity, color: .green, plus: true)
+                }
+                if need.debt > 0 {
+                    breakdownRow(String(localized: "Sleep debt"), need.debt, color: .orange, plus: true)
+                }
+            }
+            .padding(12)
+            .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        }
+        .padding(16)
+        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+
+    private func bar(
+        title: String,
+        value: TimeInterval,
+        scale: TimeInterval,
+        parts: [(TimeInterval, Color)],
+        usual: TimeInterval?
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(title)
+                    .font(.subheadline.weight(.semibold))
+                Spacer()
+                VStack(alignment: .trailing, spacing: 1) {
+                    Text(Formatters.sleepDuration(value))
+                        .font(.subheadline.weight(.semibold).monospacedDigit())
+                    if let usual {
+                        UsualLabel(value: value, usual: usual)
+                    }
+                }
+            }
+            GeometryReader { proxy in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Palette.ringTrack)
+                    HStack(spacing: 1.5) {
+                        ForEach(Array(parts.enumerated()), id: \.offset) { _, part in
+                            if part.0 > 0 {
+                                Rectangle()
+                                    .fill(part.1)
+                                    .frame(width: max(3, proxy.size.width * part.0 / scale))
+                            }
+                        }
+                    }
+                    .frame(width: proxy.size.width, alignment: .leading)
+                    .clipShape(Capsule())
+                }
+            }
+            .frame(height: 10)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(title)
+        .accessibilityValue(Formatters.sleepDuration(value))
+    }
+
+    private func breakdownRow(_ title: String, _ value: TimeInterval, color: Color, plus: Bool) -> some View {
+        HStack {
+            RoundedRectangle(cornerRadius: 3)
+                .fill(color)
+                .frame(width: 12, height: 12)
+            Text(title)
+                .font(.subheadline)
+            Spacer()
+            Text((plus ? "+" : "") + Formatters.sleepDuration(value))
+                .font(.subheadline.weight(.semibold).monospacedDigit())
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// The whole night as one bar: filled while asleep, cut where awake, so
+/// each wake-up shows.
+private struct AsleepTimelineCard: View {
+    let night: SleepNight
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Asleep")
+                    .font(.headline)
+                Spacer()
+                Text("\(night.wakeUps) wake-ups")
+                    .font(.subheadline.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(.secondary)
+            }
+
+            if let start = night.bedtime, let end = night.wakeTime, end > start {
+                let span = end.timeIntervalSince(start)
+                GeometryReader { proxy in
+                    ZStack(alignment: .leading) {
+                        RoundedRectangle(cornerRadius: 6).fill(Palette.ringTrack)
+                        ForEach(night.segments.filter(\.stage.isAsleep)) { segment in
+                            Rectangle()
+                                .fill(Palette.sleep)
+                                .frame(width: max(1, proxy.size.width * segment.duration / span))
+                                .offset(x: proxy.size.width * segment.start.timeIntervalSince(start) / span)
+                        }
+                    }
+                    .clipShape(RoundedRectangle(cornerRadius: 6))
+                }
+                .frame(height: 28)
+                .accessibilityHidden(true)
+
+                HStack {
+                    Text(Formatters.clock(start))
+                    Spacer()
+                    Text(Formatters.sleepDuration(night.asleep))
+                    Spacer()
+                    Text(Formatters.clock(end))
+                }
+                .font(.caption.weight(.semibold).monospacedDigit())
+                .foregroundStyle(.secondary)
+            }
+        }
+        .padding(16)
+        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Sleep outside the main sleep that day.
+private struct NapsCard: View {
+    let naps: [SleepNap]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Naps")
+                .font(.headline)
+            ForEach(naps) { nap in
+                HStack {
+                    Image(systemName: "powersleep")
+                        .foregroundStyle(Palette.sleep)
+                    Text("\(Formatters.clock(nap.start))–\(Formatters.clock(nap.end))")
+                        .font(.subheadline.monospacedDigit())
+                    Spacer()
+                    Text(Formatters.sleepDuration(nap.asleep))
+                        .font(.subheadline.weight(.semibold).monospacedDigit())
+                }
+                .accessibilityElement(children: .combine)
+            }
+            Text("Naps count toward sleep debt, not toward the night's time asleep.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .padding(16)
+        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+}
+
+/// Deep and REM sleep each night, stacked, with the total on top.
+private struct RestorativeChartCard: View {
+    let summary: SleepPeriodSummary
+    let days: [Date]
+    let isMonth: Bool
+
+    private struct Bar: Identifiable {
+        let night: Date
+        let stage: SleepStage
+        let hours: Double
+        var id: String { "\(night.timeIntervalSinceReferenceDate)-\(stage.rawValue)" }
+    }
+
+    private var staged: [SleepNight] { summary.nights.filter(\.hasStages) }
+
+    private var bars: [Bar] {
+        staged.flatMap { night in
+            [SleepStage.deep, .rem].map { Bar(night: night.date, stage: $0, hours: night.duration(of: $0) / 3600) }
+        }
+    }
+
+    private var average: TimeInterval {
+        guard !staged.isEmpty else { return 0 }
+        return staged.reduce(0) { $0 + $1.restorative } / Double(staged.count)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Restorative sleep")
+                    .font(.headline)
+                Spacer()
+                Text("Avg \(Formatters.sleepDuration(average))")
+                    .font(.subheadline.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(.secondary)
+            }
+
+            Chart {
+                ForEach(bars) { bar in
+                    BarMark(
+                        x: .value("Night", bar.night, unit: .day),
+                        y: .value("Hours", bar.hours),
+                        width: .ratio(isMonth ? 0.7 : 0.55)
+                    )
+                    .foregroundStyle(by: .value("Stage", bar.stage.title))
+                    .cornerRadius(isMonth ? 2 : 4)
+                }
+                if !isMonth {
+                    ForEach(staged) { night in
+                        PointMark(
+                            x: .value("Night", night.date, unit: .day),
+                            y: .value("Hours", night.restorative / 3600)
+                        )
+                        .opacity(0)
+                        .annotation(position: .top, spacing: 2) {
+                            Text(Formatters.sleepDuration(night.restorative))
+                                .font(.caption2.weight(.semibold).monospacedDigit())
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+            .chartForegroundStyleScale(
+                domain: [SleepStage.deep.title, SleepStage.rem.title],
+                range: [SleepStage.deep.color, SleepStage.rem.color]
+            )
+            .chartXScale(domain: NightAxis.domain(days, isMonth: isMonth))
+            .chartXAxis { NightAxis.marks(isMonth: isMonth) }
+            .chartYAxis {
+                AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { value in
+                    AxisGridLine()
+                    AxisValueLabel {
+                        if let hours = value.as(Double.self) {
+                            Text(Formatters.sleepDuration(hours * 3600))
+                        }
+                    }
+                }
+            }
+            .frame(height: 200)
+            .accessibilityLabel("Restorative sleep each night")
+        }
+        .padding(16)
+        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+}
+
+/// Sleep debt after each night: time short of the goal over the week
+/// before, less any time over it.
+private struct SleepDebtChartCard: View {
+    let summary: SleepPeriodSummary
+    let allNights: [Date: SleepNight]
+    let days: [Date]
+    let isMonth: Bool
+    let goalHours: Double
+
+    private struct Point: Identifiable {
+        let night: Date
+        let hours: Double
+        var id: Date { night }
+    }
+
+    private var points: [Point] {
+        summary.nights.map { night in
+            Point(
+                night: night.date,
+                hours: SleepInsights.debt(through: night.date, nights: allNights, goalHours: goalHours) / 3600
+            )
+        }
+    }
+
+    var body: some View {
+        let latest = points.last?.hours ?? 0
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Sleep debt")
+                    .font(.headline)
+                Spacer()
+                Text(Formatters.sleepDuration(latest * 3600))
+                    .font(.subheadline.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(.secondary)
+            }
+
+            Chart(points) { point in
+                BarMark(
+                    x: .value("Night", point.night, unit: .day),
+                    y: .value("Hours", point.hours),
+                    width: .ratio(isMonth ? 0.7 : 0.55)
+                )
+                .foregroundStyle(Color.orange.gradient)
+                .cornerRadius(isMonth ? 2 : 4)
+                .annotation(position: .top, spacing: 2) {
+                    if !isMonth, point.hours > 0 {
+                        Text(Formatters.sleepDuration(point.hours * 3600))
+                            .font(.caption2.weight(.semibold).monospacedDigit())
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .accessibilityLabel(point.night.formatted(.dateTime.weekday(.wide).month().day()))
+                .accessibilityValue(Formatters.sleepDuration(point.hours * 3600))
+            }
+            .chartXScale(domain: NightAxis.domain(days, isMonth: isMonth))
+            .chartXAxis { NightAxis.marks(isMonth: isMonth) }
+            .chartYAxis {
+                AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { value in
+                    AxisGridLine()
+                    AxisValueLabel {
+                        if let hours = value.as(Double.self) {
+                            Text(Formatters.sleepDuration(hours * 3600))
+                        }
+                    }
+                }
+            }
+            .frame(height: 180)
+
+            Text("Time short of your goal over the past week, less any extra sleep.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
         .padding(16)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))

@@ -49,11 +49,34 @@ enum SleepStage: Int, CaseIterable, Identifiable, Comparable, Sendable {
     static let chartOrder: [SleepStage] = [.awake, .rem, .core, .deep]
 }
 
+/// The app or device that recorded a sample.
+struct SleepSource: Hashable, Sendable {
+    /// The source's bundle identifier.
+    let id: String
+    /// Recorded by an Apple Watch.
+    let isWatch: Bool
+
+    static let unknown = SleepSource(id: "", isWatch: false)
+}
+
 /// One recorded stretch of a stage, as read from Health.
 struct SleepSample: Equatable, Sendable {
     let start: Date
     let end: Date
     let stage: SleepStage
+    var source: SleepSource = .unknown
+}
+
+/// Sleep outside the main sleep of a night, such as an afternoon nap.
+struct SleepNap: Identifiable, Equatable, Sendable {
+    let segments: [SleepSegment]
+
+    var id: Date { start }
+    var start: Date { segments.first?.start ?? .distantPast }
+    var end: Date { segments.last?.end ?? .distantPast }
+    var asleep: TimeInterval {
+        segments.filter(\.stage.isAsleep).reduce(0) { $0 + $1.duration }
+    }
 }
 
 /// A run of one stage in a night, after overlaps are resolved.
@@ -70,18 +93,33 @@ struct SleepSegment: Identifiable, Equatable, Sendable {
 struct SleepNight: Identifiable, Equatable, Sendable {
     /// Start of the day the night belongs to.
     let date: Date
+    /// The main sleep: the longest stretch of sleep in the night.
     let segments: [SleepSegment]
+    /// Other sleep filed under the same day, such as an afternoon nap.
+    var naps: [SleepNap] = []
 
     var id: Date { date }
 
-    /// Total time asleep (any sleep stage).
+    /// Time asleep in the main sleep (any sleep stage). Naps are not included.
     var asleep: TimeInterval {
         segments.filter(\.stage.isAsleep).reduce(0) { $0 + $1.duration }
     }
 
-    /// Time covered by any record: in bed, awake or asleep.
+    /// Time asleep including naps.
+    var totalAsleep: TimeInterval {
+        asleep + naps.reduce(0) { $0 + $1.asleep }
+    }
+
+    /// From getting into bed to getting up. Short stretches with no record
+    /// (a Watch that lost contact) count as time in bed.
     var inBed: TimeInterval {
-        segments.reduce(0) { $0 + $1.duration }
+        guard let bedtime, let wakeTime else { return 0 }
+        return wakeTime.timeIntervalSince(bedtime)
+    }
+
+    /// Deep and REM sleep together.
+    var restorative: TimeInterval {
+        duration(of: .deep) + duration(of: .rem)
     }
 
     var awake: TimeInterval { duration(of: .awake) }
@@ -115,10 +153,36 @@ struct SleepNight: Identifiable, Equatable, Sendable {
         segments.filter { $0.stage == stage }.reduce(0) { $0 + $1.duration }
     }
 
-    /// Number of times awake between falling asleep and waking for good.
+    /// Shortest time awake that counts as waking up.
+    static let minimumWakeUp: TimeInterval = 2 * 60
+
+    /// Number of times awake for at least two minutes between falling
+    /// asleep and waking for good. Awake, in bed and unrecorded time next
+    /// to each other count as one wake-up.
     var wakeUps: Int {
-        guard let first = sleepStart, let last = sleepEnd else { return 0 }
-        return segments.filter { $0.stage == .awake && $0.start > first && $0.end < last }.count
+        awakenings.count
+    }
+
+    /// Each time awake between falling asleep and waking for good, as
+    /// start and end, two minutes or longer.
+    var awakenings: [DateInterval] {
+        guard let first = sleepStart, let last = sleepEnd else { return [] }
+        var result: [DateInterval] = []
+        var runStart: Date?
+        var previousEnd = first
+        for segment in segments where segment.end > first && segment.start < last {
+            if segment.stage.isAsleep {
+                let start = runStart ?? previousEnd
+                if segment.start.timeIntervalSince(start) >= Self.minimumWakeUp {
+                    result.append(DateInterval(start: start, end: segment.start))
+                }
+                runStart = nil
+            } else if runStart == nil {
+                runStart = min(segment.start, previousEnd)
+            }
+            previousEnd = segment.end
+        }
+        return result
     }
 }
 
@@ -136,19 +200,75 @@ enum SleepNightBuilder {
         return calendar.date(byAdding: .day, value: 1, to: day) ?? day
     }
 
-    /// Groups samples into nights. Where sources overlap (an iPhone and a
-    /// Watch both recording), each minute takes the most detailed stage.
+    /// A break longer than this with no record splits the day into
+    /// separate sleeps (the main sleep and naps).
+    static let napGap: TimeInterval = 60 * 60
+
+    /// Groups samples into nights. Each night's sleep comes from one source
+    /// (see `primarySource`), so two apps recording the same night don't add
+    /// up. The longest stretch of sleep is the main sleep; any other sleep
+    /// that day is a nap.
     static func nights(from samples: [SleepSample], calendar: Calendar = .current) -> [Date: SleepNight] {
         let grouped = Dictionary(grouping: samples.filter { $0.end > $0.start }) {
             nightDate(forEnd: $0.end, calendar: calendar)
         }
         var result: [Date: SleepNight] = [:]
         for (date, daySamples) in grouped {
-            let segments = resolve(daySamples)
-            guard !segments.isEmpty else { continue }
-            result[date] = SleepNight(date: date, segments: segments)
+            if let night = night(on: date, from: daySamples) {
+                result[date] = night
+            }
         }
         return result
+    }
+
+    static func night(on date: Date, from samples: [SleepSample]) -> SleepNight? {
+        let segments = resolve(singleSource(samples))
+        let blocks = split(segments)
+        guard !blocks.isEmpty else { return nil }
+        let asleep = blocks.map { $0.filter(\.stage.isAsleep).reduce(0) { $0 + $1.duration } }
+        guard let mainIndex = asleep.indices.max(by: { asleep[$0] < asleep[$1] }) else { return nil }
+        let naps = blocks.indices
+            .filter { $0 != mainIndex && asleep[$0] >= 60 }
+            .map { SleepNap(segments: blocks[$0]) }
+        return SleepNight(date: date, segments: blocks[mainIndex], naps: naps)
+    }
+
+    /// The source whose sleep is used for a night: an Apple Watch first,
+    /// then a source with sleep stages, then the one with the most sleep.
+    static func primarySource(_ samples: [SleepSample]) -> SleepSource? {
+        let sleep = samples.filter { $0.stage != .inBed }
+        let bySource = Dictionary(grouping: sleep, by: \.source)
+        return bySource.max { a, b in
+            rank(a.value, source: a.key) < rank(b.value, source: b.key)
+        }?.key
+    }
+
+    private static func rank(_ samples: [SleepSample], source: SleepSource) -> (Int, Int, TimeInterval) {
+        let staged = samples.contains { [.rem, .core, .deep].contains($0.stage) }
+        let asleep = samples.filter(\.stage.isAsleep).reduce(0) { $0 + $1.end.timeIntervalSince($1.start) }
+        return (source.isWatch ? 1 : 0, staged ? 1 : 0, asleep)
+    }
+
+    /// Sleep and awake records from the primary source, with in-bed
+    /// records from every source.
+    static func singleSource(_ samples: [SleepSample]) -> [SleepSample] {
+        guard let primary = primarySource(samples) else { return samples }
+        return samples.filter { $0.stage == .inBed || $0.source == primary }
+    }
+
+    /// Splits back-to-back segments wherever more than `napGap` has no
+    /// record.
+    static func split(_ segments: [SleepSegment]) -> [[SleepSegment]] {
+        var blocks: [[SleepSegment]] = []
+        for segment in segments {
+            if let end = blocks.last?.last?.end, segment.start.timeIntervalSince(end) <= napGap {
+                blocks[blocks.count - 1].append(segment)
+            } else {
+                blocks.append([segment])
+            }
+        }
+        // In-bed time with no sleep next to it is not a separate sleep.
+        return blocks.filter { block in block.contains { $0.stage != .inBed } }
     }
 
     /// Turns overlapping samples into back-to-back segments, one stage at
@@ -258,8 +378,11 @@ struct SleepPeriodSummary: Equatable {
 #if DEBUG
 extension SleepNightBuilder {
     /// Made-up staged nights from `start` to today, for trying the Sleep
-    /// tab in the Simulator.
+    /// tab in the Simulator. Some days also have an afternoon nap, and some
+    /// nights a second app recording plain sleep over the same night.
     static func demoSamples(from start: Date, calendar: Calendar = .current) -> [SleepSample] {
+        let watch = SleepSource(id: "com.apple.health.demo-watch", isWatch: true)
+        let phoneApp = SleepSource(id: "com.example.demo-sleep-app", isWatch: false)
         var samples: [SleepSample] = []
         var day = calendar.startOfDay(for: start)
         let today = calendar.startOfDay(for: .now)
@@ -276,19 +399,35 @@ extension SleepNightBuilder {
                 var time = day.addingTimeInterval(bedMinutes * 60)
                 let inBedStart = time
                 time.addTimeInterval(Double.random(in: 5...20, using: &generator) * 60)
-                samples.append(SleepSample(start: inBedStart, end: time, stage: .awake))
+                samples.append(SleepSample(start: inBedStart, end: time, stage: .awake, source: watch))
                 let target = Double.random(in: 5.8...8.6, using: &generator) * 3600
                 let sleepStart = time
                 while time.timeIntervalSince(sleepStart) < target {
                     for (stage, minutes) in cycle {
                         let length = Double.random(in: minutes, using: &generator) * 60
                         let end = time.addingTimeInterval(length)
-                        samples.append(SleepSample(start: time, end: end, stage: stage))
+                        samples.append(SleepSample(start: time, end: end, stage: stage, source: watch))
                         time = end
                     }
                 }
-                samples.append(SleepSample(start: inBedStart, end: time, stage: .inBed))
-                if time > .now { samples.removeAll { $0.start > .now } }
+                samples.append(SleepSample(start: inBedStart, end: time, stage: .inBed, source: watch))
+                // A second app that sees the whole night as asleep. The
+                // Watch's stages should win.
+                if Int.random(in: 0..<3, using: &generator) == 0 {
+                    samples.append(SleepSample(start: inBedStart, end: time.addingTimeInterval(20 * 60), stage: .asleep, source: phoneApp))
+                }
+                // An afternoon nap now and then.
+                if Int.random(in: 0..<4, using: &generator) == 0 {
+                    let napStart = day.addingTimeInterval(Double.random(in: 13.5...15.5, using: &generator) * 3600)
+                    let napEnd = napStart.addingTimeInterval(Double.random(in: 20...50, using: &generator) * 60)
+                    samples.append(SleepSample(start: napStart, end: napEnd, stage: .core, source: watch))
+                }
+                samples.removeAll { $0.start > .now }
+                samples = samples.map { sample in
+                    sample.end > .now
+                        ? SleepSample(start: sample.start, end: .now, stage: sample.stage, source: sample.source)
+                        : sample
+                }
             }
             day = next
         }
