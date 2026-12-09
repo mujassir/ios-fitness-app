@@ -263,12 +263,45 @@ struct SettingsView: View {
 
     /// Goals follow the tabs that are turned on, in their order. Steps shows
     /// when no tab is on, because Summary then falls back to a steps ring.
+    /// Sleep has one goal per night, so it shows under Daily only.
     private var goalTabs: [ActivityTab] {
         let settings = model.settings
         let rings = SummaryRings.shownTabs(settings)
         return settings.tabOrder.filter {
-            rings.contains($0) || ($0 == .sleep && settings.isTabEnabled(.sleep))
+            rings.contains($0)
+                || ($0 == .sleep && settings.isTabEnabled(.sleep) && goalPeriod == .daily)
         }
+    }
+
+    /// What tonight's sleep calls for: the goal, plus extra after an active
+    /// day, plus some of the sleep debt. Tonight is filed under tomorrow.
+    private var tonightsNeed: SleepNeed {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: .now)
+        let tomorrow = calendar.date(byAdding: .day, value: 1, to: today) ?? today
+        return SleepInsights.need(
+            for: tomorrow,
+            nights: model.health.sleepNights,
+            days: model.health.dailyMetrics,
+            goalHours: model.settings.sleepGoalHours
+        )
+    }
+
+    /// "Sleep needed tonight: 9h (+1h sleep debt)".
+    private var sleepNeededText: String {
+        let need = tonightsNeed
+        let total = Formatters.sleepDuration(need.total)
+        var extras: [String] = []
+        if need.activity > 0 {
+            extras.append(String(localized: "+\(Formatters.sleepDuration(need.activity)) active day"))
+        }
+        if need.debt > 0 {
+            extras.append(String(localized: "+\(Formatters.sleepDuration(need.debt)) sleep debt"))
+        }
+        guard !extras.isEmpty else {
+            return String(localized: "Sleep needed tonight: \(total)")
+        }
+        return String(localized: "Sleep needed tonight: \(total) (\(extras.formatted(.list(type: .and))))")
     }
 
     @ViewBuilder
@@ -319,11 +352,16 @@ struct SettingsView: View {
                 in: GoalDefaults.sleepHoursRange,
                 step: GoalDefaults.sleepHoursIncrement
             ) {
-                goalLabel(
-                    String(localized: "Sleep per night"),
-                    Formatters.sleepDuration(model.settings.sleepGoalHours * 3600),
-                    color: Palette.sleep
-                )
+                VStack(alignment: .leading, spacing: 4) {
+                    goalLabel(
+                        String(localized: "Sleep per night"),
+                        Formatters.sleepDuration(model.settings.sleepGoalHours * 3600),
+                        color: Palette.sleep
+                    )
+                    Text(sleepNeededText)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
         case .steps, .summary:
             Stepper(

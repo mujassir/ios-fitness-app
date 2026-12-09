@@ -342,6 +342,11 @@ AR = {
         "القيلولة تنحسب من دين النوم، بس ما تنحسب من مدة نوم الليلة.",
     "Time short of your goal over the past week, less any extra sleep.":
         "الوقت اللي نقص عن هدفك خلال الأسبوع اللي فات، بعد ما ننقص منه أي نوم زيادة.",
+    # You → Goals, sleep needed tonight
+    "Sleep needed tonight: %@": "النوم اللي تحتاجه الليلة: %@",
+    "Sleep needed tonight: %@ (%@)": "النوم اللي تحتاجه الليلة: %1$@ (%2$@)",
+    "+%@ active day": "+%@ ليوم نشيط",
+    "+%@ sleep debt": "+%@ دين نوم",
     # What's New 1.4.1
     "New Sleep tab": "تبويب النوم الجديد",
     "See each night’s sleep stages, bedtime, wake-up and time awake. Turn it on in You → Tabs.":

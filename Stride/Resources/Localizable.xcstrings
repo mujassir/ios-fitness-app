@@ -519,6 +519,26 @@
         }
       }
     },
+    "+%@ active day": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%@ ليوم نشيط"
+          }
+        }
+      }
+    },
+    "+%@ sleep debt": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%@ دين نوم"
+          }
+        }
+      }
+    },
     "/km": {
       "comment": "Pace unit: per kilometre",
       "localizations": {
@@ -2563,6 +2583,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "النوم اللي تحتاجه"
+          }
+        }
+      }
+    },
+    "Sleep needed tonight: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النوم اللي تحتاجه الليلة: %@"
+          }
+        }
+      }
+    },
+    "Sleep needed tonight: %@ (%@)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النوم اللي تحتاجه الليلة: %1$@ (%2$@)"
           }
         }
       }
