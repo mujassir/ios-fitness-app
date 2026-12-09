@@ -361,6 +361,70 @@
         }
       }
     },
+    "%lld nights": {
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ليالي"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ليلة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ليلة وحدة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ليلة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ليلتين"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ليلة"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld night"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld nights"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld of %lld": {
       "localizations": {
         "ar": {
@@ -1586,6 +1650,36 @@
         }
       }
     },
+    "Last night isn't in Health yet. Your streak stands until it is.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نوم البارحة ما وصل تطبيق الصحة للحين. سلسلتك محفوظة لين يوصل."
+          }
+        }
+      }
+    },
+    "Last night met your goal. Keep it going tonight.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البارحة حققت هدفك. كمّل الليلة."
+          }
+        }
+      }
+    },
+    "Last night was short of %@. Sleep %@ tonight to start again.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البارحة نمت أقل من %1$@. نام %2$@ الليلة عشان تبدأ من جديد."
+          }
+        }
+      }
+    },
     "Light": {
       "localizations": {
         "ar": {
@@ -2537,6 +2631,16 @@
         }
       }
     },
+    "Sleep %@ tonight to start a streak.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نام %@ الليلة عشان تبدأ سلسلة."
+          }
+        }
+      }
+    },
     "Sleep by week and month": {
       "localizations": {
         "ar": {
@@ -2633,6 +2737,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "مراحل النوم"
+          }
+        }
+      }
+    },
+    "Sleep streak": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سلسلة النوم"
           }
         }
       }

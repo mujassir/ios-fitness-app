@@ -38,6 +38,9 @@ final class AppModel {
         await health.refreshWorkouts(weightKilograms: settings.weightKilograms)
         await prewarm()
         settings.recordStepStreak(stepStreak)
+        if !health.sleepNights.isEmpty {
+            settings.recordSleepStreak(sleepStreak)
+        }
         publishWidgetSnapshot()
         considerAppReview()
     }
@@ -51,6 +54,11 @@ final class AppModel {
             ),
             goal: settings.dailyStepGoal
         )
+    }
+
+    /// Nights in a row at the sleep goal, from the nights loaded.
+    var sleepStreak: SleepStreak {
+        SleepStreak.compute(nights: health.sleepNights, goalHours: settings.sleepGoalHours)
     }
 
     /// Makes sure Health data is loaded for a Siri or Shortcuts question.

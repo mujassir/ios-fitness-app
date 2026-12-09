@@ -64,6 +64,8 @@ final class AppSettings {
         static let healthWeight = "healthWeightKilograms"
         static let healthStepLength = "healthWalkingStepLengthMeters"
         static let bestStepStreakGoal = "bestStepStreakGoal"
+        static let bestSleepStreak = "bestSleepStreak"
+        static let bestSleepStreakGoalMinutes = "bestSleepStreakGoalMinutes"
     }
 
     /// App Group shared with the Home Screen widget extension.
@@ -318,6 +320,31 @@ final class AppSettings {
         if bestStepStreak != best { bestStepStreak = best }
     }
 
+    /// Longest sleep streak seen, kept past the weeks of sleep RunCheck
+    /// reads. Only valid for `bestSleepStreakGoalMinutes`; a new goal starts
+    /// over.
+    private(set) var bestSleepStreak: Int {
+        didSet { UserDefaults.standard.set(bestSleepStreak, forKey: Keys.bestSleepStreak) }
+    }
+
+    private(set) var bestSleepStreakGoalMinutes: Int {
+        didSet { UserDefaults.standard.set(bestSleepStreakGoalMinutes, forKey: Keys.bestSleepStreakGoalMinutes) }
+    }
+
+    private var sleepGoalMinutes: Int { Int((sleepGoalHours * 60).rounded()) }
+
+    /// The best sleep streak to show for `streak`, at today's sleep goal.
+    func bestSleepStreak(for streak: SleepStreak) -> Int {
+        bestSleepStreakGoalMinutes == sleepGoalMinutes ? max(bestSleepStreak, streak.best) : streak.best
+    }
+
+    /// Remembers `streak`'s best for the current sleep goal.
+    func recordSleepStreak(_ streak: SleepStreak) {
+        let best = bestSleepStreak(for: streak)
+        if bestSleepStreakGoalMinutes != sleepGoalMinutes { bestSleepStreakGoalMinutes = sleepGoalMinutes }
+        if bestSleepStreak != best { bestSleepStreak = best }
+    }
+
     var dailyStepGoal: Int {
         didSet { UserDefaults.standard.set(dailyStepGoal, forKey: Keys.stepGoal) }
     }
@@ -486,6 +513,8 @@ final class AppSettings {
         dailyStepGoal = (defaults.object(forKey: Keys.stepGoal) as? Int) ?? GoalDefaults.dailySteps
         bestStepStreak = defaults.integer(forKey: Keys.bestStepStreak)
         bestStepStreakGoal = defaults.integer(forKey: Keys.bestStepStreakGoal)
+        bestSleepStreak = defaults.integer(forKey: Keys.bestSleepStreak)
+        bestSleepStreakGoalMinutes = defaults.integer(forKey: Keys.bestSleepStreakGoalMinutes)
         unitSystem = UnitSystem(rawValue: defaults.string(forKey: Keys.units) ?? "") ?? .metric
         appearance = AppAppearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
         manualWeightKilograms = (defaults.object(forKey: Keys.weight) as? Double) ?? 70

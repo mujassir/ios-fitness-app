@@ -478,6 +478,30 @@ PLURALS.update({
     },
 })
 
+# Sleep streak (issue #32)
+AR.update({
+    "Sleep streak": "سلسلة النوم",
+    "Last night met your goal. Keep it going tonight.": "البارحة حققت هدفك. كمّل الليلة.",
+    "Last night was short of %@. Sleep %@ tonight to start again.":
+        "البارحة نمت أقل من %1$@. نام %2$@ الليلة عشان تبدأ من جديد.",
+    "Last night isn't in Health yet. Your streak stands until it is.":
+        "نوم البارحة ما وصل تطبيق الصحة للحين. سلسلتك محفوظة لين يوصل.",
+    "Sleep %@ tonight to start a streak.": "نام %@ الليلة عشان تبدأ سلسلة.",
+})
+PLURALS.update({
+    "%lld nights": {
+        "en": {"one": "%lld night", "other": "%lld nights"},
+        "ar": {
+            "zero": "%lld ليلة",
+            "one": "ليلة وحدة",
+            "two": "ليلتين",
+            "few": "%lld ليالي",
+            "many": "%lld ليلة",
+            "other": "%lld ليلة",
+        },
+    },
+})
+
 # Step length and weight from Health (issue #20) and What's New 1.5.0
 AR.update({
     "%lld cm": "%lld سم",

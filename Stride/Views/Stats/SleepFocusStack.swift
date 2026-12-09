@@ -31,6 +31,11 @@ struct SleepFocusStack: View {
         VStack(spacing: 20) {
             CaptionShareRow(caption: caption, content: nil)
 
+            if period == .daily, Calendar.current.isDateInToday(selectedDay),
+               !model.health.sleepNights.isEmpty {
+                SleepStreakCard()
+            }
+
             switch period {
             case .daily:
                 if let night = model.health.sleepNight(on: selectedDay), night.hasSleep {
@@ -694,10 +699,20 @@ private struct ScheduleChartCard: View {
     }
 }
 
-/// Every night in the period, newest first, as a bar against the goal.
+/// Every night in the period, newest first, as a bar against the goal,
+/// split by stage in the same order and colors as the Time asleep chart.
 private struct NightList: View {
     let summary: SleepPeriodSummary
     let goalHours: Double
+
+    /// Time in each sleep stage, Deep first. A night without stages is one
+    /// plain Asleep part.
+    private func stageParts(_ night: SleepNight) -> [(stage: SleepStage, seconds: TimeInterval)] {
+        let stages: [SleepStage] = night.hasStages ? [.deep, .core, .rem] : [.asleep]
+        return stages
+            .map { ($0, night.duration(of: $0)) }
+            .filter { $0.1 > 0 }
+    }
 
     var body: some View {
         let nights = summary.nights.sorted { $0.date > $1.date }
@@ -722,9 +737,17 @@ private struct NightList: View {
                     }
                     .frame(width: 96, alignment: .leading)
                     GeometryReader { proxy in
-                        Capsule()
-                            .fill(Palette.sleep.opacity(night.asleep >= goal - 60 ? 1 : 0.45))
-                            .frame(width: max(4, proxy.size.width * night.asleep / max(maxValue, 1)))
+                        let width = max(4, proxy.size.width * night.asleep / max(maxValue, 1))
+                        HStack(spacing: 1) {
+                            ForEach(stageParts(night), id: \.stage) { part in
+                                Rectangle()
+                                    .fill(part.stage.color)
+                                    .frame(width: max(1, width * part.seconds / max(night.asleep, 1)))
+                            }
+                        }
+                        .frame(width: width, alignment: .leading)
+                        .clipShape(Capsule())
+                        .opacity(night.asleep >= goal - 60 ? 1 : 0.55)
                     }
                     .frame(height: 10)
                     Text(Formatters.sleepDuration(night.asleep))
