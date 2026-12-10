@@ -66,6 +66,8 @@ final class AppSettings {
         static let bestStepStreakGoal = "bestStepStreakGoal"
         static let bestSleepStreak = "bestSleepStreak"
         static let bestSleepStreakGoalMinutes = "bestSleepStreakGoalMinutes"
+        static let personalBests = "personalBests"
+        static let yearReviewDismissed = "yearInReviewDismissedYear"
     }
 
     /// App Group shared with the Home Screen widget extension.
@@ -345,6 +347,21 @@ final class AppSettings {
         if bestSleepStreak != best { bestSleepStreak = best }
     }
 
+    /// Personal bests found so far (issue #35), kept past the year of
+    /// history RunCheck reads.
+    var personalBests: PersonalBests {
+        didSet {
+            guard personalBests != oldValue,
+                  let data = try? JSONEncoder().encode(personalBests) else { return }
+            UserDefaults.standard.set(data, forKey: Keys.personalBests)
+        }
+    }
+
+    /// The year whose Year in Review card was closed on Summary.
+    var dismissedYearInReview: Int {
+        didSet { UserDefaults.standard.set(dismissedYearInReview, forKey: Keys.yearReviewDismissed) }
+    }
+
     var dailyStepGoal: Int {
         didSet { UserDefaults.standard.set(dailyStepGoal, forKey: Keys.stepGoal) }
     }
@@ -515,6 +532,9 @@ final class AppSettings {
         bestStepStreakGoal = defaults.integer(forKey: Keys.bestStepStreakGoal)
         bestSleepStreak = defaults.integer(forKey: Keys.bestSleepStreak)
         bestSleepStreakGoalMinutes = defaults.integer(forKey: Keys.bestSleepStreakGoalMinutes)
+        personalBests = defaults.data(forKey: Keys.personalBests)
+            .flatMap { try? JSONDecoder().decode(PersonalBests.self, from: $0) } ?? PersonalBests()
+        dismissedYearInReview = defaults.integer(forKey: Keys.yearReviewDismissed)
         unitSystem = UnitSystem(rawValue: defaults.string(forKey: Keys.units) ?? "") ?? .metric
         appearance = AppAppearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
         manualWeightKilograms = (defaults.object(forKey: Keys.weight) as? Double) ?? 70

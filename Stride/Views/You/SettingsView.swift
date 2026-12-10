@@ -69,6 +69,31 @@ struct SettingsView: View {
                     Text("Goals are shown for the tabs turned on above. Daily goals fill the rings in Daily view, weekly goals in Week view, and monthly goals in Month view. With Suggest Higher Goals on, Summary offers a goal about 10% higher once you\u{2019}ve met a daily goal on \(GoalSuggestions.raiseDaysNeeded) of the last \(GoalSuggestions.raiseWindow) days. Running and jogging goals start from your last 30 days.")
                 }
 
+                Section {
+                    NavigationLink {
+                        PersonalBestsView()
+                    } label: {
+                        Label {
+                            Text("Personal bests")
+                        } icon: {
+                            Image(systemName: "trophy.fill")
+                                .foregroundStyle(.yellow)
+                        }
+                    }
+                    NavigationLink {
+                        YearInReviewView()
+                    } label: {
+                        Label {
+                            Text("Year in Review")
+                        } icon: {
+                            Image(systemName: "sparkles")
+                                .foregroundStyle(Palette.accent)
+                        }
+                    }
+                } header: {
+                    Text("Highlights")
+                }
+
                 Section("Appearance") {
                     CapsuleSegmentedPicker(
                         items: AppAppearance.allCases,

@@ -15,6 +15,7 @@ This page lists everything in the app as of November 2026, including the changes
 - [Sleep](#sleep)
 - [Sessions](#sessions)
 - [Session detail](#session-detail)
+- [Highlights](#highlights)
 - [You (settings)](#you-settings)
 - [Health access](#health-access)
 - [Siri and Shortcuts](#siri-and-shortcuts)
@@ -182,6 +183,12 @@ Tap a session to open it:
 - **Sessions**: for walk, jog and run, the minimum session length and the join window.
 - **Apple Health**: whether Health is available, whether access is set up, and a button to allow access or manage it in the Health app.
 - **About**: version, **Check for Updates** (or **Update to x.y** when a newer version is out), Privacy Policy and Support.
+
+## Highlights
+
+- **Personal bests** (You → Highlights): fastest km (or mile in miles), 5 km and 10 km from runs and jogs; longest run, jog and walk; most steps in a day and in a week; most distance in a day. Worked out from the last year of Health data at most once an hour, and kept on the iPhone so older records stay. A session that set one shows a trophy in its list and a **Personal best** card in its detail.
+- **Year in Review** (a Summary card in December and January, and You → Highlights): steps, distance, energy, active days, days at the step goal, each kind's sessions, distance and time, the longest run, best month, most active weekday, longest step streak, personal bests set that year, and sleep (average night, nights at the goal). Pick this year or last year, and share it as a card. Closing the Summary card hides it for that year.
+- **Sleep and activity** (Sleep tab): compares the last 90 days of sleep with movement: sleep after days at the step goal, steps the day after nights at the sleep goal, and run and jog speed after nights at the sleep goal. Each one shows only with at least 5 days (3 runs or jogs) on each side and a clear difference.
 
 ## Health access
 

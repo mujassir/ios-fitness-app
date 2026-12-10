@@ -528,3 +528,62 @@ AR.update({
     "Distance from steps now uses your step length from Apple Health, and energy uses your latest weight. Change it in You → Body.": "المسافة من الخطوات صارت تستخدم طول خطوتك من تطبيق الصحة، والطاقة تستخدم آخر وزن لك. غيّرها من إعداداتي ← الجسم.",
     "To show your streak on a widget, touch and hold the widget, tap Edit Widget, and turn on Step Streak.": "عشان تعرض السلسلة في الودجت، اضغط مطولاً على الودجت، واختر تعديل الودجت، وشغّل سلسلة الخطوات.",
 })
+
+# Personal bests (#35), Year in Review (#34), sleep and activity (#39)
+AR.update({
+    "Highlights": "أبرز الإنجازات",
+    "Personal best": "أفضل رقم لك",
+    "Personal bests": "أفضل أرقامك",
+    "Personal bests set": "أرقام قياسية جديدة",
+    "Days and weeks": "الأيام والأسابيع",
+    "Fastest km": "أسرع كيلو",
+    "Fastest mile": "أسرع ميل",
+    "Fastest 5 km": "أسرع ٥ كم",
+    "Fastest 10 km": "أسرع ١٠ كم",
+    "Longest run": "أطول جري",
+    "Longest jog": "أطول هرولة",
+    "Longest walk": "أطول مشي",
+    "Most steps in a day": "أكثر خطوات في يوم",
+    "Most steps in a week": "أكثر خطوات في أسبوع",
+    "Most distance in a day": "أطول مسافة في يوم",
+    "No personal bests yet. They appear here once Apple Health has walks, jogs or runs.":
+        "ما عندك أرقام قياسية للحين. بتطلع هنا أول ما يصير في تطبيق الصحة مشي أو هرولة أو جري.",
+    "From your sessions and daily totals in Apple Health over the last year. Records stay on this iPhone, so older ones are kept. Fastest times come from runs and jogs.":
+        "من جلساتك ومجاميعك اليومية في تطبيق الصحة خلال آخر سنة. الأرقام تنحفظ على هذا الآيفون، فالقديمة ما تضيع. أسرع الأوقات تنحسب من الجري والهرولة.",
+    "Reading a year of Health data…": "نقرأ بيانات سنة من تطبيق الصحة…",
+    "Year": "السنة",
+    "Year in Review": "ملخص السنة",
+    "Your %@": "سنتك %@",
+    "Your %@ in review": "ملخص سنتك %@",
+    "Steps, distance, best month and personal bests.": "خطواتك ومسافتك وأفضل شهر وأرقامك القياسية.",
+    "That's %@ steps a day on average.": "يعني معدلك %@ خطوة باليوم.",
+    "Active days": "أيام النشاط",
+    "Step goal met": "حققت هدف الخطوات",
+    "Sleep goal met": "حققت هدف النوم",
+    "days": "يوم",
+    "Walking, jogging and running": "المشي والهرولة والجري",
+    "Sessions: %lld": "الجلسات: %lld",
+    "Best month": "أفضل شهر",
+    "Most active day": "أنشط يوم",
+    "%@ steps on average": "معدل %@ خطوة",
+    "Longest step streak": "أطول سلسلة خطوات",
+    "No activity recorded in %@.": "ما فيه نشاط مسجّل في %@.",
+    "The Year in Review comes from steps, walks, jogs, runs and sleep in Apple Health.":
+        "ملخص السنة مأخوذ من خطواتك ومشيك وهرولتك وجريك ونومك في تطبيق الصحة.",
+    "Close": "سكّر",
+    "Sleep and activity": "النوم والنشاط",
+    "On days you reach your step goal, you sleep %@ longer that night.":
+        "في الأيام اللي توصل فيها هدف خطواتك، تنام %@ أكثر في ليلتها.",
+    "On days you reach your step goal, you sleep %@ less that night.":
+        "في الأيام اللي توصل فيها هدف خطواتك، تنام %@ أقل في ليلتها.",
+    "After nights at your sleep goal, you take %@ more steps the next day.":
+        "بعد الليالي اللي توصل فيها هدف نومك، تمشي %@ خطوة زيادة اليوم اللي بعده.",
+    "After nights at your sleep goal, you take %@ fewer steps the next day.":
+        "بعد الليالي اللي توصل فيها هدف نومك، تمشي %@ خطوة أقل اليوم اللي بعده.",
+    "Your runs and jogs are %@ faster after nights at your sleep goal.":
+        "جريك وهرولتك أسرع بـ %@ بعد الليالي اللي توصل فيها هدف نومك.",
+    "Your runs and jogs are %@ slower after nights at your sleep goal.":
+        "جريك وهرولتك أبطأ بـ %@ بعد الليالي اللي توصل فيها هدف نومك.",
+    "From the last %lld days in Apple Health. A link isn't always the cause.":
+        "من آخر %lld يوم في تطبيق الصحة. الارتباط مو دايم يعني إنه السبب.",
+})

@@ -15,6 +15,14 @@ final class AppModel {
     let selection = StatsSelection()
     /// Deep-link tab raw (`summary` or an `ActivityTab.rawValue`) waiting for MainTabView.
     var pendingOpenTabRaw: String?
+    /// Year in Review results by year, worked out when opened (issue #34).
+    private(set) var yearReviews: [Int: YearInReview] = [:]
+    private(set) var loadingYears: Set<Int> = []
+    /// True while a year of sessions is read for the personal bests.
+    private(set) var isScanningBests = false
+    @ObservationIgnored private var lastBestsScan: Date?
+    /// Links between sleep and movement over the last weeks (issue #39).
+    private(set) var sleepActivityInsights: [SleepActivityInsight] = []
 
     init() {
         let settings = AppSettings()
@@ -43,6 +51,110 @@ final class AppModel {
         }
         publishWidgetSnapshot()
         considerAppReview()
+        // A year of history is read on its own, so a refresh isn't held up.
+        Task {
+            await updatePersonalBests()
+            await updateSleepActivityInsights()
+        }
+    }
+
+    // MARK: Highlights (issues #34, #35, #39)
+
+    /// How far back the personal bests look each time; older records are kept.
+    static let bestsLookBackYears = 1
+    /// How far back sleep and movement are compared.
+    static let insightsLookBackDays = 90
+
+    /// Reads the last year of sessions and daily totals and updates the
+    /// personal bests. Runs at most once an hour unless `force` is set.
+    func updatePersonalBests(force: Bool = false) async {
+        guard !isScanningBests, health.isAvailable else { return }
+        if !force, let last = lastBestsScan, Date.now.timeIntervalSince(last) < 3600 { return }
+        isScanningBests = true
+        defer { isScanningBests = false }
+        let calendar = Calendar.current
+        let start = calendar.date(
+            byAdding: .year,
+            value: -Self.bestsLookBackYears,
+            to: calendar.startOfDay(for: .now)
+        ) ?? .now
+        let detection = settings.detection
+        let months = await health.historyMonths(
+            from: start,
+            detection: detection,
+            weightKilograms: settings.weightKilograms
+        )
+        let days = await health.historyDays(from: start)
+        guard !Task.isCancelled, detection == settings.detection else { return }
+        let sessions = months.flatMap(\.listedSessions).filter { $0.start >= start }
+        // No data at all (no access, or nothing recorded): keep what's saved.
+        guard !sessions.isEmpty || days.contains(where: \.hasActivity) else { return }
+        let fresh = PersonalBests.compute(sessions: sessions, days: days)
+        settings.personalBests = settings.personalBests.merged(with: fresh, scannedFrom: start)
+        lastBestsScan = .now
+    }
+
+    /// Works out the Year in Review for `year` from Health.
+    func loadYearInReview(_ year: Int, force: Bool = false) async {
+        guard health.isAvailable, !loadingYears.contains(year) else { return }
+        guard force || yearReviews[year] == nil else { return }
+        loadingYears.insert(year)
+        defer { loadingYears.remove(year) }
+        let range = YearInReview.range(of: year)
+        let months = await health.historyMonths(
+            from: range.start,
+            to: range.end,
+            detection: settings.detection,
+            weightKilograms: settings.weightKilograms
+        )
+        let days = await health.historyDays(from: range.start)
+        let nights = await health.historyNights(from: range.start)
+        guard !Task.isCancelled else { return }
+        var kindStats: [ActivityKind: ActivityKindStats] = [:]
+        for month in months {
+            for (kind, stats) in month.byKind {
+                kindStats[kind, default: ActivityKindStats()].merge(stats)
+            }
+        }
+        yearReviews[year] = YearInReview.compute(
+            year: year,
+            days: days,
+            sessions: months.flatMap(\.listedSessions),
+            kindStats: kindStats,
+            nights: nights,
+            stepGoal: settings.dailyStepGoal,
+            sleepGoalHours: settings.sleepGoalHours
+        )
+    }
+
+    /// Compares sleep with steps and run speed over the last weeks.
+    func updateSleepActivityInsights() async {
+        guard health.isAvailable else { return }
+        let calendar = Calendar.current
+        let start = calendar.date(
+            byAdding: .day,
+            value: -Self.insightsLookBackDays,
+            to: calendar.startOfDay(for: .now)
+        ) ?? .now
+        let nights = await health.historyNights(from: start)
+        guard !nights.isEmpty else {
+            sleepActivityInsights = []
+            return
+        }
+        let days = await health.historyDays(from: start)
+        let months = await health.historyMonths(
+            from: start,
+            detection: settings.detection,
+            weightKilograms: settings.weightKilograms
+        )
+        guard !Task.isCancelled else { return }
+        sleepActivityInsights = SleepActivityInsights.compute(
+            nights: nights,
+            days: days,
+            sessions: months.flatMap(\.listedSessions).filter { $0.start >= start },
+            stepGoal: settings.dailyStepGoal,
+            sleepGoalHours: settings.sleepGoalHours
+        )
     }
 
     /// Days in a row at the daily step goal, from the last year of steps.

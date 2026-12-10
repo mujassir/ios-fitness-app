@@ -114,6 +114,7 @@ struct StatsView: View {
                     if focus == .summary, period == .daily, isReady,
                        Calendar.current.isDateInToday(selectedDay) {
                         InsightCards()
+                        YearInReviewBanner()
                         // Only once there are 2 days in a row.
                         if model.stepStreak.current > 1 {
                             StepStreakCard()
@@ -1195,8 +1196,14 @@ private struct KindStatsCard: View {
 }
 
 struct HealthSessionRow: View {
+    @Environment(AppModel.self) private var model
     let session: HealthActivitySession
     let metric: Bool
+
+    private var isPersonalBest: Bool {
+        let shown = PersonalBestKind.shown(metric: metric)
+        return model.settings.personalBests.records(setBy: session).contains { shown.contains($0.kind) }
+    }
 
     var body: some View {
         HStack(spacing: 14) {
@@ -1209,8 +1216,16 @@ struct HealthSessionRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 // Lists show one kind at a time, so the date says more than
                 // repeating "Running" on every row.
-                Text(session.start.formatted(.dateTime.day().month(.abbreviated)))
-                    .font(.headline)
+                HStack(spacing: 6) {
+                    Text(session.start.formatted(.dateTime.day().month(.abbreviated)))
+                        .font(.headline)
+                    if isPersonalBest {
+                        Image(systemName: "trophy.fill")
+                            .font(.caption)
+                            .foregroundStyle(.yellow)
+                            .accessibilityLabel("Personal best")
+                    }
+                }
                 Text(session.start.formatted(date: .omitted, time: .shortened))
                     .font(.caption)
                     .foregroundStyle(.secondary)

@@ -76,6 +76,8 @@ struct SleepFocusStack: View {
                     )
                 }
             }
+
+            SleepActivityCard()
         }
     }
 

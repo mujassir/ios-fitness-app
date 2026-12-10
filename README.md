@@ -60,6 +60,11 @@ The full list, with screenshots of each screen, is in [docs/features.md](docs/fe
 - Walk sessions only count steady walks, so moving around at home or the office adds to Walk totals but isn't listed.
 - Session detail: **Distance**, **Avg speed**, **Energy** and **Steps** tiles; Speed, Pace and Tempo cards (average, minimum, maximum); a graph; and **Each km** (or mile) with the time and speed for each one.
 
+### Highlights
+- **Personal bests**: fastest km, 5 km and 10 km, longest run, jog and walk, and best step days and weeks. Sessions that set one get a trophy.
+- **Year in Review**: the year's steps, distance, sessions, best month, streaks and sleep, shared as a card. Summary offers it in December and January.
+- **Sleep and activity**: on the Sleep tab, how your sleep links to steps and run speed over the last 90 days.
+
 ### You
 - **Tabs**: turn the optional tabs on or off.
 - **Goals**: daily, weekly and monthly goals for steps, energy, and running, jogging and walking distance. Only the tabs that are on show their goals.

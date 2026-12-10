@@ -137,6 +137,16 @@
         }
       }
     },
+    "%@ steps on average": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معدل %@ خطوة"
+          }
+        }
+      }
+    },
     "%@ · %@": {
       "localizations": {
         "ar": {
@@ -685,6 +695,16 @@
         }
       }
     },
+    "Active days": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أيام النشاط"
+          }
+        }
+      }
+    },
     "Active energy against your kcal goal": {
       "localizations": {
         "ar": {
@@ -731,6 +751,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "إعدادات متقدمة"
+          }
+        }
+      }
+    },
+    "After nights at your sleep goal, you take %@ fewer steps the next day.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بعد الليالي اللي توصل فيها هدف نومك، تمشي %@ خطوة أقل اليوم اللي بعده."
+          }
+        }
+      }
+    },
+    "After nights at your sleep goal, you take %@ more steps the next day.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بعد الليالي اللي توصل فيها هدف نومك، تمشي %@ خطوة زيادة اليوم اللي بعده."
           }
         }
       }
@@ -1057,6 +1097,16 @@
         }
       }
     },
+    "Best month": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أفضل شهر"
+          }
+        }
+      }
+    },
     "Best pace": {
       "localizations": {
         "ar": {
@@ -1163,6 +1213,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "اختر تبويباتك"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سكّر"
           }
         }
       }
@@ -1294,6 +1354,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "داكن"
+          }
+        }
+      }
+    },
+    "Days and weeks": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأيام والأسابيع"
           }
         }
       }
@@ -1459,6 +1529,66 @@
         }
       }
     },
+    "Fastest 10 km": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسرع ١٠ كم"
+          }
+        }
+      }
+    },
+    "Fastest 5 km": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسرع ٥ كم"
+          }
+        }
+      }
+    },
+    "Fastest km": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسرع كيلو"
+          }
+        }
+      }
+    },
+    "Fastest mile": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسرع ميل"
+          }
+        }
+      }
+    },
+    "From the last %lld days in Apple Health. A link isn't always the cause.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من آخر %lld يوم في تطبيق الصحة. الارتباط مو دايم يعني إنه السبب."
+          }
+        }
+      }
+    },
+    "From your sessions and daily totals in Apple Health over the last year. Records stay on this iPhone, so older ones are kept. Fastest times come from runs and jogs.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من جلساتك ومجاميعك اليومية في تطبيق الصحة خلال آخر سنة. الأرقام تنحفظ على هذا الآيفون، فالقديمة ما تضيع. أسرع الأوقات تنحسب من الجري والهرولة."
+          }
+        }
+      }
+    },
     "Goal": {
       "localizations": {
         "ar": {
@@ -1545,6 +1675,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الرسم"
+          }
+        }
+      }
+    },
+    "Highlights": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أبرز الإنجازات"
           }
         }
       }
@@ -1740,6 +1880,46 @@
         }
       }
     },
+    "Longest jog": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أطول هرولة"
+          }
+        }
+      }
+    },
+    "Longest run": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أطول جري"
+          }
+        }
+      }
+    },
+    "Longest step streak": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أطول سلسلة خطوات"
+          }
+        }
+      }
+    },
+    "Longest walk": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أطول مشي"
+          }
+        }
+      }
+    },
     "Look back by month": {
       "localizations": {
         "ar": {
@@ -1826,6 +2006,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "شهري"
+          }
+        }
+      }
+    },
+    "Most active day": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنشط يوم"
+          }
+        }
+      }
+    },
+    "Most distance in a day": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أطول مسافة في يوم"
+          }
+        }
+      }
+    },
+    "Most steps in a day": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكثر خطوات في يوم"
+          }
+        }
+      }
+    },
+    "Most steps in a week": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكثر خطوات في أسبوع"
           }
         }
       }
@@ -1920,6 +2140,16 @@
         }
       }
     },
+    "No activity recorded in %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما فيه نشاط مسجّل في %@."
+          }
+        }
+      }
+    },
     "No activity yet for this day.": {
       "localizations": {
         "ar": {
@@ -1986,6 +2216,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ما فيه بيانات بالدقيقة"
+          }
+        }
+      }
+    },
+    "No personal bests yet. They appear here once Apple Health has walks, jogs or runs.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما عندك أرقام قياسية للحين. بتطلع هنا أول ما يصير في تطبيق الصحة مشي أو هرولة أو جري."
           }
         }
       }
@@ -2090,6 +2330,26 @@
         }
       }
     },
+    "On days you reach your step goal, you sleep %@ less that night.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في الأيام اللي توصل فيها هدف خطواتك، تنام %@ أقل في ليلتها."
+          }
+        }
+      }
+    },
+    "On days you reach your step goal, you sleep %@ longer that night.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "في الأيام اللي توصل فيها هدف خطواتك، تنام %@ أكثر في ليلتها."
+          }
+        }
+      }
+    },
     "Open ${tab} for ${period}": {
       "localizations": {
         "ar": {
@@ -2176,6 +2436,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "الفترة"
+          }
+        }
+      }
+    },
+    "Personal best": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أفضل رقم لك"
+          }
+        }
+      }
+    },
+    "Personal bests": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أفضل أرقامك"
+          }
+        }
+      }
+    },
+    "Personal bests set": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرقام قياسية جديدة"
           }
         }
       }
@@ -2307,6 +2597,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "نقرأ بيانات الصحة…"
+          }
+        }
+      }
+    },
+    "Reading a year of Health data…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقرأ بيانات سنة من تطبيق الصحة…"
           }
         }
       }
@@ -2571,6 +2871,16 @@
         }
       }
     },
+    "Sessions: %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجلسات: %lld"
+          }
+        }
+      }
+    },
     "Set Goal": {
       "localizations": {
         "ar": {
@@ -2661,6 +2971,16 @@
         }
       }
     },
+    "Sleep and activity": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النوم والنشاط"
+          }
+        }
+      }
+    },
     "Sleep by week and month": {
       "localizations": {
         "ar": {
@@ -2697,6 +3017,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "هدف النوم"
+          }
+        }
+      }
+    },
+    "Sleep goal met": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حققت هدف النوم"
           }
         }
       }
@@ -2871,6 +3201,16 @@
         }
       }
     },
+    "Step goal met": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حققت هدف الخطوات"
+          }
+        }
+      }
+    },
     "Step length is your 30-day average in Apple Health, used for distance from steps.": {
       "localizations": {
         "ar": {
@@ -2917,6 +3257,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "خطوات اليوم"
+          }
+        }
+      }
+    },
+    "Steps, distance, best month and personal bests.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطواتك ومسافتك وأفضل شهر وأرقامك القياسية."
           }
         }
       }
@@ -3047,6 +3397,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "الخطوات بالدقيقة"
+          }
+        }
+      }
+    },
+    "That's %@ steps a day on average.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعني معدلك %@ خطوة باليوم."
+          }
+        }
+      }
+    },
+    "The Year in Review comes from steps, walks, jogs, runs and sleep in Apple Health.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملخص السنة مأخوذ من خطواتك ومشيك وهرولتك وجريك ونومك في تطبيق الصحة."
           }
         }
       }
@@ -3461,6 +3831,16 @@
         }
       }
     },
+    "Walking, jogging and running": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشي والهرولة والجري"
+          }
+        }
+      }
+    },
     "Week": {
       "localizations": {
         "ar": {
@@ -3551,6 +3931,26 @@
         }
       }
     },
+    "Year": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السنة"
+          }
+        }
+      }
+    },
+    "Year in Review": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملخص السنة"
+          }
+        }
+      }
+    },
     "Yes": {
       "localizations": {
         "ar": {
@@ -3621,6 +4021,46 @@
         }
       }
     },
+    "Your %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سنتك %@"
+          }
+        }
+      }
+    },
+    "Your %@ in review": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملخص سنتك %@"
+          }
+        }
+      }
+    },
+    "Your runs and jogs are %@ faster after nights at your sleep goal.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جريك وهرولتك أسرع بـ %@ بعد الليالي اللي توصل فيها هدف نومك."
+          }
+        }
+      }
+    },
+    "Your runs and jogs are %@ slower after nights at your sleep goal.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جريك وهرولتك أبطأ بـ %@ بعد الليالي اللي توصل فيها هدف نومك."
+          }
+        }
+      }
+    },
     "Your step length and weight": {
       "localizations": {
         "ar": {
@@ -3667,6 +4107,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "معدل الليلة من أصل %@"
+          }
+        }
+      }
+    },
+    "days": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يوم"
           }
         }
       }
