@@ -2,6 +2,23 @@
 
 What's entered in App Store Connect (app ID 6838771772), so it can be reused for later versions.
 
+## Version 1.5.1
+
+### What's New
+
+RunCheck now works out how much sleep you need tonight, and widgets can show your sleep.
+
+• More accurate nights: naps are kept apart from your main sleep, one source is used when your Apple Watch and another app both record a night, and only wake-ups of 2 minutes or more count
+• Sleep needed tonight: your sleep goal, plus a little more after an active day and half your sleep debt. See it in Sleep and in You → Goals
+• New sleep cards: your asleep timeline, naps, restorative sleep, sleep debt, and each stage against your usual range
+• Sleep streak: the nights in a row you reach your sleep goal, and your best
+• Week and Month: each night's bar shows Deep, Core and REM
+• Widgets: a new Sleep option shows last night against your goal, or your average night this week or month
+
+### Build and release
+
+- Build **1.5.1 (2)** (issue #33, sleep from #32), built at 1a264ef. Don't use 1.5.1 (1): it lacks the sleep widget and streaks from 2 in a row. Arabic What's New: `metadata-ar.md`. Review notes: `review-notes.md` (1.5.1).
+
 ## Version 1.5.0
 
 ### What's New

@@ -2,6 +2,48 @@
 
 Paste the text below into App Store Connect → App Review Information → Notes (plain text, under 4,000 characters).
 
+## 1.5.1 (build 2)
+
+3,774 characters. For issue #33 (sleep from #32), December 2026.
+
+```
+1. WALKTHROUGH
+No screen recording attached; available on request. From launch: Health permission, first-launch tab picker (Steps by default), Summary (Daily/Week/Month) with Step Streak and the optional Sleep tab, a Steps or Running tab with goal ring and "by this point" chart, and You (Tabs, Goals, Body, Language, Advanced, Appearance, Units, About). No accounts, UGC or paid content.
+
+2. PURPOSE AND TARGET AUDIENCE
+RunCheck is a private stats app for walkers, joggers and runners. It reads Apple Health on device, sorts movement by speed into walk, jog and run, and shows daily, weekly and monthly totals against goals, plus optional sleep stats. No account or subscription; works offline. Localized in English and Arabic (Saudi wording, RTL).
+
+3. SETUP AND MAIN FEATURES
+No login. Please test on an iPhone with some step history (or zeros if Health is empty).
+a) Launch → Continue → Turn On All and Allow on the Health sheet.
+b) Tab picker: keep Steps (optionally add Running) → Continue.
+c) Summary: Daily / Week / Month; swipe between days or weeks.
+d) Steps or Running: goal ring, by-each-day, comparison chart.
+e) You: Tabs (Sleep tab is optional, off by default); Goals; Body; Language; Advanced; Units; About.
+f) Widgets: Add Widget → RunCheck; edit Daily/Weekly/Monthly, modes and Sleep.
+
+NEW IN 1.5.1 (sleep; Sleep tab is optional: You → Tabs → Sleep):
+- More accurate nights: naps are kept apart from the main night; when an Apple Watch and another app both record sleep, one source is used; wake-ups count only awake stretches of 2 minutes or more.
+- Sleep needed tonight = sleep goal + a small amount for activity + half the sleep debt. Shown on Sleep → Daily and in You → Goals (Daily). New cards: asleep timeline, naps, restorative sleep, sleep debt, stage totals with the usual range, and a sleep streak.
+- Week and Month: each night's bar is split into Deep, Core and REM.
+- Widgets: edit widget → Sleep shows last night vs the goal (Today) or the average night (This Week / This Month). Step and sleep streaks show from 2 days or nights in a row.
+No new Health data types: sleep analysis was already read in 1.4.1. Sleep is read and computed on device only; nothing leaves the iPhone.
+Since 1.5.0, also: Siri and Shortcuts (App Intents), step streaks, and step length and weight from Health (You → Body).
+
+4. EXTERNAL SERVICES
+None except a daily App Store lookup (itunes.apple.com/lookup) for the latest version number (app ID and country only). No third-party SDKs, analytics, ads, auth, payments or AI. Siri and Shortcuts answers and sleep need are computed on device from Health. On-device: HealthKit, App Intents, SwiftUI, Swift Charts, WidgetKit.
+
+5. REGIONAL DIFFERENCES
+English and Arabic. Arabic is RTL with the iPhone's number/date formats. Stats week/month ranges stay Gregorian so they match Health history; streaks and sleep nights count local calendar days; display formatting follows the region. Otherwise the same everywhere offered.
+
+6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not applicable. Activity and sleep stats only; not a medical device; no medical advice; no third-party content.
+
+Permissions: Apple Health read only (steps, walking/running distance and speed, walking step length, body weight, active energy, exercise minutes, workouts, sleep analysis). Step length and weight are read only to make distance and energy estimates match the user. Never writes to Health; the update usage string is required by HealthKit and says so. Health data stays on device, not in iCloud, not for ads. App Group group.com.mujassir.runcheck shares an on-device widget snapshot only. No location, motion, camera, mic, contacts or notifications.
+Privacy: https://mujassir.com/runcheck/privacy
+Support: https://mujassir.com/runcheck/support
+```
+
 ## 1.5.0 (build 1)
 
 3,611 characters. Entered in App Store Connect for issue #31 on 9 December 2026.
