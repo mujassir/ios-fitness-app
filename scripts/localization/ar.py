@@ -588,7 +588,7 @@ AR.update({
         "من آخر %lld يوم في تطبيق الصحة. الارتباط مو دايم يعني إنه السبب.",
 })
 
-# What's New 1.6.0 and 1.5.1, and the What's New list in You
+# What’s New 1.5.5 and 1.5.1, and the What's New list in You
 AR.update({
     "Version %@ (this version)": "الإصدار %@ (هذا الإصدار)",
     "Your fastest km, 5 km and 10 km, longest run, jog and walk, and best step days and weeks. Sessions that set a record get a trophy.":

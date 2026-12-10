@@ -12,7 +12,7 @@ enum WhatsNew {
 
     /// Features to show per version. A version with no entry shows nothing.
     static let releases: [String: [Feature]] = [
-        "1.6.0": [
+        "1.5.5": [
             Feature(
                 symbol: "trophy.fill",
                 title: String(localized: "Personal bests"),
@@ -123,7 +123,7 @@ enum WhatsNew {
 
     /// Shown under the features, so people know where the new things live.
     static let footnote: [String: String] = [
-        "1.6.0": String(localized: "Find Personal bests and Year in Review in You \u{2192} Highlights. In December and January, Summary shows your year too."),
+        "1.5.5": String(localized: "Find Personal bests and Year in Review in You \u{2192} Highlights. In December and January, Summary shows your year too."),
         "1.5.0": String(localized: "To show your streak on a widget, touch and hold the widget, tap Edit Widget, and turn on Step Streak."),
         "1.4.1": String(localized: "Sleep comes from Apple Health: an Apple Watch worn to bed, the iPhone Sleep Focus schedule, or another sleep app."),
         String(localized: "1.3.0"): String(localized: "To add one, touch and hold the Home Screen, tap Edit, then Add Widget, and choose RunCheck.")

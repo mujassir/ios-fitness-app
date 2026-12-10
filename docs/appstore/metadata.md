@@ -2,6 +2,21 @@
 
 What's entered in App Store Connect (app ID 6838771772), so it can be reused for later versions.
 
+## Version 1.5.5
+
+### What's New
+
+See your personal bests, look back on your year, and find out how your sleep and movement are linked.
+
+• Personal bests: your fastest km, 5 km and 10 km, longest run, jog and walk, and best step days and weeks. Sessions that set a record get a trophy
+• Year in Review: your year in steps, distance, sessions, best month, streaks and sleep. Share it as a card, or look back at last year. Summary shows it in December and January
+• Sleep and activity: the Sleep tab shows how your sleep links to your steps and run speed over the last 90 days
+• What's New: see every version's new features any time in You → About
+
+### Build and release
+
+- Build **1.5.5 (1)** (issues #34, #35, #39). Arabic What's New: `metadata-ar.md`.
+
 ## Version 1.5.1
 
 ### What's New
