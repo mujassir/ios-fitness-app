@@ -16,8 +16,8 @@ final class AppModel {
     /// Deep-link tab raw (`summary` or an `ActivityTab.rawValue`) waiting for MainTabView.
     var pendingOpenTabRaw: String?
     /// Year in Review results by year, worked out when opened (issue #34).
-    private(set) var yearReviews: [Int: YearInReview] = [:]
-    private(set) var loadingYears: Set<Int> = []
+    private(set) var yearReviews: [YearInReview.Key: YearInReview] = [:]
+    private(set) var loadingYears: Set<YearInReview.Key> = []
     /// True while a year of sessions is read for the personal bests.
     private(set) var isScanningBests = false
     @ObservationIgnored private var lastBestsScan: Date?
@@ -94,16 +94,18 @@ final class AppModel {
         lastBestsScan = .now
     }
 
-    /// Works out the Year in Review for `year` from Health.
-    func loadYearInReview(_ year: Int, force: Bool = false) async {
-        guard health.isAvailable, !loadingYears.contains(year) else { return }
-        guard force || yearReviews[year] == nil else { return }
-        loadingYears.insert(year)
-        defer { loadingYears.remove(year) }
-        let range = YearInReview.range(of: year)
+    /// Works out the Year in Review for a year (Gregorian or Hijri) from Health.
+    func loadYearInReview(_ key: YearInReview.Key, force: Bool = false) async {
+        guard health.isAvailable, !loadingYears.contains(key) else { return }
+        guard force || yearReviews[key] == nil else { return }
+        loadingYears.insert(key)
+        defer { loadingYears.remove(key) }
+        let calendar = key.calendar.calendar()
+        let range = YearInReview.range(of: key.year, calendar: calendar)
         let months = await health.historyMonths(
             from: range.start,
             to: range.end,
+            calendar: calendar,
             detection: settings.detection,
             weightKilograms: settings.weightKilograms
         )
@@ -116,14 +118,16 @@ final class AppModel {
                 kindStats[kind, default: ActivityKindStats()].merge(stats)
             }
         }
-        yearReviews[year] = YearInReview.compute(
-            year: year,
+        yearReviews[key] = YearInReview.compute(
+            year: key.year,
             days: days,
             sessions: months.flatMap(\.listedSessions),
             kindStats: kindStats,
             nights: nights,
             stepGoal: settings.dailyStepGoal,
-            sleepGoalHours: settings.sleepGoalHours
+            sleepGoalHours: settings.sleepGoalHours,
+            yearCalendar: key.calendar,
+            calendar: calendar
         )
     }
 

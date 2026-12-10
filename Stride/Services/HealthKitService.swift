@@ -957,18 +957,26 @@ extension HealthKitService {
     /// inside the loaded data reuse its results; older ones are read from
     /// Health one month at a time, worked out off the main thread and kept
     /// for the launch. Stops early, with what it has, when cancelled.
+    /// Months follow `calendar`, so a Gregorian year on a Hijri phone is
+    /// read in Gregorian months and no month runs past the year's ends.
     func historyMonths(
         from start: Date,
         to end: Date = .now,
+        calendar: Calendar = .current,
         detection: ActivityDetectionSettings,
         weightKilograms: Double
     ) async -> [ActivityDetectionResult] {
         guard isAvailable else { return [] }
-        let calendar = Calendar.current
         guard var month = calendar.dateInterval(of: .month, for: start)?.start else { return [] }
         var results: [ActivityDetectionResult] = []
         while month < min(end, .now), !Task.isCancelled {
-            let range = Self.monthRange(containing: month)
+            let range: DateRange
+            if let interval = calendar.dateInterval(of: .month, for: month) {
+                // This month stays open-ended so sessions still in progress count.
+                range = (interval.start, interval.end > .now ? .distantFuture : interval.end)
+            } else {
+                range = Self.monthRange(containing: month)
+            }
             if hasLoadedStats, range.start >= loadedFrom {
                 await prepare([range], detection: detection, weightKilograms: weightKilograms)
                 results.append(detectRange(range, detection: detection, weightKilograms: weightKilograms))

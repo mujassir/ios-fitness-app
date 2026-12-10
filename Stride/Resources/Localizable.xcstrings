@@ -77,6 +77,16 @@
         }
       }
     },
+    "%@ AH": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ هـ"
+          }
+        }
+      }
+    },
     "%@ a night of %@": {
       "localizations": {
         "ar": {
@@ -1167,6 +1177,16 @@
         }
       }
     },
+    "Calendar": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقويم"
+          }
+        }
+      }
+    },
     "Calories": {
       "localizations": {
         "ar": {
@@ -1569,12 +1589,12 @@
         }
       }
     },
-    "Find Personal bests and Year in Review in You → Highlights. In December and January, Summary shows your year too.": {
+    "Find Personal bests and Year in Review in You → Highlights. In December and January, Summary shows your year too. With the Hijri calendar, it also shows your Hijri year as it ends.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تلقى أفضل أرقامك وملخص السنة في إعداداتي ← أبرز الإنجازات. وفي ديسمبر ويناير، الملخص يعرض لك سنتك بعد."
+            "value": "تلقى أفضل أرقامك وملخص السنة في إعداداتي ← أبرز الإنجازات. وفي ديسمبر ويناير، الملخص يعرض لك سنتك بعد. وإذا كان جوالك على التقويم الهجري، يعرض لك سنتك الهجرية بعد في آخرها."
           }
         }
       }
@@ -1689,12 +1709,32 @@
         }
       }
     },
+    "Gregorian": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ميلادي"
+          }
+        }
+      }
+    },
     "Highlights": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "أبرز الإنجازات"
+          }
+        }
+      }
+    },
+    "Hijri": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هجري"
           }
         }
       }

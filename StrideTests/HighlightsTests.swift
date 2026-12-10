@@ -183,6 +183,98 @@ final class HighlightsTests: XCTestCase {
         XCTAssertEqual(range.end, day(1, 1, year: 2026))
     }
 
+    // MARK: Year in Review on a Hijri phone
+
+    private var hijriPhone: Calendar {
+        var calendar = Calendar(identifier: .islamicUmmAlQura)
+        calendar.timeZone = TimeZone(identifier: "Asia/Riyadh")!
+        calendar.firstWeekday = 1
+        return calendar
+    }
+
+    private func hijriDay(_ month: Int, _ day: Int, year: Int) -> Date {
+        hijriPhone.date(from: DateComponents(year: year, month: month, day: day))!
+    }
+
+    func testHijriPhoneOffersBothCalendars() {
+        XCTAssertEqual(YearCalendar.available(hijriPhone), [.gregorian, .hijri])
+        XCTAssertEqual(YearCalendar.available(calendar), [.gregorian])
+        XCTAssertEqual(YearCalendar.hijri.calendar(hijriPhone).identifier, .islamicUmmAlQura)
+        XCTAssertEqual(YearCalendar.gregorian.calendar(hijriPhone).identifier, .gregorian)
+        // A Gregorian phone's Hijri calendar falls back to Umm al-Qura.
+        XCTAssertEqual(YearCalendar.hijri.calendar(calendar).identifier, .islamicUmmAlQura)
+    }
+
+    func testGregorianYearEndOnAHijriPhone() {
+        let december = day(12, 10, hour: 12)
+        let key = YearInReview.Key.default(on: december, phone: hijriPhone)
+        XCTAssertEqual(key, YearInReview.Key(calendar: .gregorian, year: 2026))
+        XCTAssertEqual(YearInReview.Key.inSeason(on: december, phone: hijriPhone), [key])
+        let range = YearInReview.range(
+            of: 2026,
+            today: december,
+            calendar: YearCalendar.gregorian.calendar(hijriPhone)
+        )
+        XCTAssertEqual(range.start, day(1, 1))
+        XCTAssertEqual(range.end, day(12, 11))
+    }
+
+    func testHijriYearEndOnAHijriPhone() {
+        // Dhu al-Hijjah 1448 (May 2027): the Hijri year is ending.
+        let dhuAlHijjah = hijriDay(12, 10, year: 1448)
+        XCTAssertEqual(
+            YearInReview.Key.default(on: dhuAlHijjah, phone: hijriPhone),
+            YearInReview.Key(calendar: .hijri, year: 1448)
+        )
+        XCTAssertEqual(
+            YearInReview.Key.inSeason(on: dhuAlHijjah, phone: hijriPhone),
+            [YearInReview.Key(calendar: .hijri, year: 1448)]
+        )
+        // Muharram 1449: last Hijri year is still offered.
+        XCTAssertEqual(
+            YearInReview.Key.default(on: hijriDay(1, 5, year: 1449), phone: hijriPhone),
+            YearInReview.Key(calendar: .hijri, year: 1448)
+        )
+        // Neither year is ending in Ramadan (February 2027).
+        XCTAssertTrue(YearInReview.Key.inSeason(on: hijriDay(9, 10, year: 1448), phone: hijriPhone).isEmpty)
+        // A Gregorian phone never gets the Hijri card.
+        XCTAssertTrue(YearInReview.Key.inSeason(on: dhuAlHijjah, phone: calendar).isEmpty)
+    }
+
+    func testHijriReviewCoversTheHijriYear() throws {
+        let hijri = YearCalendar.hijri.calendar(hijriPhone)
+        let today = hijriDay(12, 20, year: 1448)
+        var days = [
+            // The day before 1 Muharram 1448 is left out.
+            summary(hijriDay(12, 29, year: 1447), steps: 90_000),
+            summary(hijriDay(1, 1, year: 1448), steps: 12_000),
+            summary(hijriDay(9, 3, year: 1448), steps: 20_000),
+            summary(hijriDay(9, 4, year: 1448), steps: 20_000)
+        ]
+        days.sort { $0.date < $1.date }
+        let review = YearInReview.compute(
+            year: 1448,
+            days: days,
+            sessions: [],
+            kindStats: [:],
+            nights: [:],
+            stepGoal: 10_000,
+            sleepGoalHours: 8,
+            today: today,
+            yearCalendar: .hijri,
+            calendar: hijri
+        )
+        XCTAssertEqual(review.key, YearInReview.Key(calendar: .hijri, year: 1448))
+        XCTAssertEqual(review.firstDay, hijriDay(1, 1, year: 1448))
+        XCTAssertEqual(review.steps, 52_000)
+        // The best month is Ramadan, starting on 1 Ramadan.
+        XCTAssertEqual(review.bestMonth?.month, hijriDay(9, 1, year: 1448))
+        XCTAssertTrue(review.contains(hijriDay(5, 1, year: 1448)))
+        XCTAssertFalse(review.contains(hijriDay(12, 29, year: 1447)))
+        XCTAssertEqual(YearCalendar.gregorian.yearName(2026), "2026")
+        XCTAssertEqual(YearCalendar.hijri.yearName(1448), "1448 AH")
+    }
+
     // MARK: Sleep and activity
 
     /// A night ending on `date` with `hours` asleep.

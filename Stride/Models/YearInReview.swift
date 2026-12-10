@@ -1,7 +1,93 @@
 import Foundation
 
+/// Which calendar a Year in Review follows. Everyone gets the Gregorian
+/// year; a phone set to a Hijri calendar also gets the Hijri year.
+enum YearCalendar: String, CaseIterable, Identifiable, Hashable, Sendable {
+    case gregorian
+    case hijri
+
+    var id: String { rawValue }
+
+    static let hijriIdentifiers: Set<Calendar.Identifier> = [
+        .islamic, .islamicCivil, .islamicTabular, .islamicUmmAlQura
+    ]
+
+    /// True when the phone's calendar is a Hijri one.
+    static func phoneUsesHijri(_ phone: Calendar = .current) -> Bool {
+        hijriIdentifiers.contains(phone.identifier)
+    }
+
+    /// The calendars offered: Gregorian, plus Hijri on a Hijri phone.
+    static func available(_ phone: Calendar = .current) -> [YearCalendar] {
+        phoneUsesHijri(phone) ? [.gregorian, .hijri] : [.gregorian]
+    }
+
+    /// The calendar itself, with the phone's time zone, language and first
+    /// weekday. Hijri uses the phone's own Hijri calendar (Umm al-Qura when
+    /// the phone isn't set to one).
+    func calendar(_ phone: Calendar = .current) -> Calendar {
+        var calendar: Calendar
+        switch self {
+        case .gregorian:
+            calendar = Calendar(identifier: .gregorian)
+        case .hijri:
+            calendar = Calendar(identifier: Self.phoneUsesHijri(phone) ? phone.identifier : .islamicUmmAlQura)
+        }
+        calendar.timeZone = phone.timeZone
+        calendar.locale = phone.locale
+        calendar.firstWeekday = phone.firstWeekday
+        return calendar
+    }
+
+    var title: String {
+        switch self {
+        case .gregorian: String(localized: "Gregorian")
+        case .hijri: String(localized: "Hijri")
+        }
+    }
+
+    /// "2026", or "1448 AH" for a Hijri year.
+    func yearName(_ year: Int) -> String {
+        let number = year.formatted(.number.grouping(.never))
+        switch self {
+        case .gregorian: return number
+        case .hijri: return String(localized: "\(number) AH")
+        }
+    }
+}
+
 /// A year of movement and sleep, for the Year in Review (issue #34).
 struct YearInReview: Equatable, Sendable {
+    /// One year in one calendar.
+    struct Key: Hashable, Sendable {
+        var calendar: YearCalendar
+        var year: Int
+
+        /// The review a screen opens on: a Hijri year while it's ending or
+        /// just ended (and the Gregorian one isn't), otherwise the Gregorian one.
+        static func `default`(on date: Date = .now, phone: Calendar = .current) -> Key {
+            if YearCalendar.phoneUsesHijri(phone) {
+                let hijri = YearCalendar.hijri.calendar(phone)
+                let gregorian = YearCalendar.gregorian.calendar(phone)
+                if YearInReview.isSeason(date, calendar: hijri), !YearInReview.isSeason(date, calendar: gregorian) {
+                    return Key(calendar: .hijri, year: YearInReview.defaultYear(on: date, calendar: hijri))
+                }
+            }
+            return Key(calendar: .gregorian, year: YearInReview.defaultYear(on: date, calendar: YearCalendar.gregorian.calendar(phone)))
+        }
+
+        /// The reviews Summary offers on `date`: each calendar in its last or first month.
+        static func inSeason(on date: Date = .now, phone: Calendar = .current) -> [Key] {
+            YearCalendar.available(phone).compactMap { kind in
+                let calendar = kind.calendar(phone)
+                guard YearInReview.isSeason(date, calendar: calendar) else { return nil }
+                return Key(calendar: kind, year: YearInReview.defaultYear(on: date, calendar: calendar))
+            }
+        }
+
+        var name: String { calendar.yearName(year) }
+    }
+
     struct KindTotal: Equatable, Sendable {
         var sessions: Int
         var distanceMeters: Double
@@ -27,10 +113,13 @@ struct YearInReview: Equatable, Sendable {
     }
 
     let year: Int
+    let yearCalendar: YearCalendar
     /// The first and last day the review covers (the last is today while the
     /// year is still going).
     let firstDay: Date
     let lastDay: Date
+    /// The day after `lastDay`.
+    let end: Date
     let steps: Int
     let distanceMeters: Double
     let calories: Double
@@ -50,6 +139,10 @@ struct YearInReview: Equatable, Sendable {
     let nightsAtSleepGoal: Int
     let nightsWithSleep: Int
 
+    var key: Key { Key(calendar: yearCalendar, year: year) }
+
+    func contains(_ date: Date) -> Bool { date >= firstDay && date < end }
+
     var isEmpty: Bool { steps == 0 && distanceMeters < 1 && byKind.values.allSatisfy { $0.sessions == 0 } }
 
     /// The year the review offers on `date`: last year through January, so
@@ -60,7 +153,8 @@ struct YearInReview: Equatable, Sendable {
         return components.month == 1 ? year - 1 : year
     }
 
-    /// True in December and January, when Summary offers the review.
+    /// True in the year's last and first month (December and January, or
+    /// Dhu al-Hijjah and Muharram), when Summary offers the review.
     static func isSeason(_ date: Date = .now, calendar: Calendar = .current) -> Bool {
         let month = calendar.component(.month, from: date)
         return month == 12 || month == 1
@@ -89,6 +183,7 @@ struct YearInReview: Equatable, Sendable {
         stepGoal: Int,
         sleepGoalHours: Double,
         today: Date = .now,
+        yearCalendar: YearCalendar = .gregorian,
         calendar: Calendar = .current
     ) -> YearInReview {
         let range = range(of: year, today: today, calendar: calendar)
@@ -146,8 +241,10 @@ struct YearInReview: Equatable, Sendable {
 
         return YearInReview(
             year: year,
+            yearCalendar: yearCalendar,
             firstDay: range.start,
             lastDay: lastDay,
+            end: range.end,
             steps: yearDays.reduce(0) { $0 + $1.steps },
             distanceMeters: yearDays.reduce(0) { $0 + $1.distanceMeters },
             calories: yearDays.reduce(0) { $0 + $1.calories },

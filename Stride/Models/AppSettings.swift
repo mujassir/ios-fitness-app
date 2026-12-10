@@ -68,6 +68,7 @@ final class AppSettings {
         static let bestSleepStreakGoalMinutes = "bestSleepStreakGoalMinutes"
         static let personalBests = "personalBests"
         static let yearReviewDismissed = "yearInReviewDismissedYear"
+        static let hijriYearReviewDismissed = "yearInReviewDismissedHijriYear"
     }
 
     /// App Group shared with the Home Screen widget extension.
@@ -357,9 +358,28 @@ final class AppSettings {
         }
     }
 
-    /// The year whose Year in Review card was closed on Summary.
+    /// The Gregorian year whose Year in Review card was closed on Summary.
     var dismissedYearInReview: Int {
         didSet { UserDefaults.standard.set(dismissedYearInReview, forKey: Keys.yearReviewDismissed) }
+    }
+
+    /// The Hijri year whose Year in Review card was closed on Summary.
+    var dismissedHijriYearInReview: Int {
+        didSet { UserDefaults.standard.set(dismissedHijriYearInReview, forKey: Keys.hijriYearReviewDismissed) }
+    }
+
+    func isYearInReviewDismissed(_ key: YearInReview.Key) -> Bool {
+        switch key.calendar {
+        case .gregorian: dismissedYearInReview == key.year
+        case .hijri: dismissedHijriYearInReview == key.year
+        }
+    }
+
+    func dismissYearInReview(_ key: YearInReview.Key) {
+        switch key.calendar {
+        case .gregorian: dismissedYearInReview = key.year
+        case .hijri: dismissedHijriYearInReview = key.year
+        }
     }
 
     var dailyStepGoal: Int {
@@ -535,6 +555,7 @@ final class AppSettings {
         personalBests = defaults.data(forKey: Keys.personalBests)
             .flatMap { try? JSONDecoder().decode(PersonalBests.self, from: $0) } ?? PersonalBests()
         dismissedYearInReview = defaults.integer(forKey: Keys.yearReviewDismissed)
+        dismissedHijriYearInReview = defaults.integer(forKey: Keys.hijriYearReviewDismissed)
         unitSystem = UnitSystem(rawValue: defaults.string(forKey: Keys.units) ?? "") ?? .metric
         appearance = AppAppearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
         manualWeightKilograms = (defaults.object(forKey: Keys.weight) as? Double) ?? 70

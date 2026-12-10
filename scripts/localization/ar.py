@@ -597,8 +597,8 @@ AR.update({
         "سنتك بالخطوات والمسافة والجلسات وأفضل شهر والسلاسل والنوم. شاركها كبطاقة، أو ارجع وشوف السنة اللي قبل.",
     "The Sleep tab shows how your sleep links to your steps and run speed over the last 90 days.":
         "تبويب النوم يوريك كيف نومك مرتبط بخطواتك وسرعة جريك خلال آخر ٩٠ يوم.",
-    "Find Personal bests and Year in Review in You → Highlights. In December and January, Summary shows your year too.":
-        "تلقى أفضل أرقامك وملخص السنة في إعداداتي ← أبرز الإنجازات. وفي ديسمبر ويناير، الملخص يعرض لك سنتك بعد.",
+    "Find Personal bests and Year in Review in You → Highlights. In December and January, Summary shows your year too. With the Hijri calendar, it also shows your Hijri year as it ends.":
+        "تلقى أفضل أرقامك وملخص السنة في إعداداتي ← أبرز الإنجازات. وفي ديسمبر ويناير، الملخص يعرض لك سنتك بعد. وإذا كان جوالك على التقويم الهجري، يعرض لك سنتك الهجرية بعد في آخرها.",
     "Sleep needed tonight": "النوم اللي تحتاجه الليلة",
     "Your sleep goal, plus a little more after an active day and half your sleep debt. See it in Sleep and in You → Goals.":
         "هدف نومك، وزيادة بسيطة بعد يوم نشيط، ونص دين النوم. تلقاه في النوم وفي إعداداتي ← الأهداف.",
@@ -608,4 +608,12 @@ AR.update({
     "Sleep streaks and widgets": "سلاسل النوم والودجت",
     "See the nights in a row you reach your sleep goal, and add a Sleep widget with last night or your average night.":
         "شوف كم ليلة ورا بعض حققت هدف نومك، وأضف ودجت النوم يعرض ليلة أمس أو معدل ليلتك.",
+})
+
+# Year in Review in the Hijri calendar
+AR.update({
+    "Gregorian": "ميلادي",
+    "Hijri": "هجري",
+    "Calendar": "التقويم",
+    "%@ AH": "%@ هـ",
 })

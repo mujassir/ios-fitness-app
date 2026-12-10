@@ -1,32 +1,52 @@
 import SwiftUI
 
 /// A year of walking, jogging, running and sleep (issue #34). Opened from
-/// the Summary card in December and January, and from You.
+/// the Summary card at the end and start of a year, and from You. A phone
+/// set to a Hijri calendar can switch between the Gregorian and Hijri year.
 struct YearInReviewView: View {
     @Environment(AppModel.self) private var model
-    @State private var year: Int
+    @State private var key: YearInReview.Key
 
-    init(year: Int = YearInReview.defaultYear()) {
-        _year = State(initialValue: year)
+    init(key: YearInReview.Key = .default()) {
+        _key = State(initialValue: key)
     }
 
     private var metric: Bool { model.settings.usesMetric }
-    private var thisYear: Int { Calendar.current.component(.year, from: .now) }
-    private var review: YearInReview? { model.yearReviews[year] }
+    private var calendar: Calendar { key.calendar.calendar() }
+    private var thisYear: Int { calendar.component(.year, from: .now) }
+    private var review: YearInReview? { model.yearReviews[key] }
 
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
+                let calendars = YearCalendar.available()
+                if calendars.count > 1 {
+                    CapsuleSegmentedPicker(
+                        items: calendars,
+                        selection: Binding(
+                            get: { key.calendar },
+                            set: { kind in
+                                key = YearInReview.Key(
+                                    calendar: kind,
+                                    year: YearInReview.defaultYear(calendar: kind.calendar())
+                                )
+                            }
+                        ),
+                        title: \.title
+                    )
+                    .accessibilityLabel("Calendar")
+                }
+
                 CapsuleSegmentedPicker(
-                    items: [YearChoice(year: thisYear - 1), YearChoice(year: thisYear)],
-                    selection: Binding(get: { YearChoice(year: year) }, set: { year = $0.year }),
-                    title: { $0.year.formatted(.number.grouping(.never)) }
+                    items: [thisYear - 1, thisYear].map { YearInReview.Key(calendar: key.calendar, year: $0) },
+                    selection: $key,
+                    title: \.name
                 )
                 .accessibilityLabel("Year")
 
                 if let review, !review.isEmpty {
                     content(review)
-                } else if review == nil || model.loadingYears.contains(year) {
+                } else if review == nil || model.loadingYears.contains(key) {
                     loadingCard
                 } else {
                     emptyCard
@@ -49,9 +69,9 @@ struct YearInReviewView: View {
                 }
             }
         }
-        .refreshable { await model.loadYearInReview(year, force: true) }
-        .task(id: year) {
-            await model.loadYearInReview(year)
+        .refreshable { await model.loadYearInReview(key, force: true) }
+        .task(id: key) {
+            await model.loadYearInReview(key)
             await model.updatePersonalBests()
         }
     }
@@ -100,7 +120,7 @@ struct YearInReviewView: View {
     private func hero(_ review: YearInReview) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Label {
-                Text("Your \(review.year.formatted(.number.grouping(.never)))")
+                Text("Your \(review.key.name)")
             } icon: {
                 Image(systemName: "sparkles")
             }
@@ -173,7 +193,7 @@ struct YearInReviewView: View {
 
     private func highlightsCard(_ review: YearInReview) -> some View {
         let bestsThisYear = model.settings.personalBests.records.filter {
-            Calendar.current.component(.year, from: $0.date) == review.year
+            review.contains($0.date)
                 && PersonalBestKind.shown(metric: metric).contains($0.kind)
         }
         return VStack(alignment: .leading, spacing: 14) {
@@ -185,7 +205,7 @@ struct YearInReviewView: View {
                     tint: session.kind.color,
                     title: session.kind == .run ? String(localized: "Longest run") : String(localized: "Longest jog"),
                     value: Formatters.distance(session.distanceMeters, metric: metric),
-                    detail: session.date.formatted(.dateTime.day().month(.abbreviated))
+                    detail: session.date.formatted(Self.dayMonth(review))
                 )
             }
             if let month = review.bestMonth {
@@ -193,7 +213,7 @@ struct YearInReviewView: View {
                     symbol: "calendar",
                     tint: Palette.steps,
                     title: String(localized: "Best month"),
-                    value: month.month.formatted(.dateTime.month(.wide)),
+                    value: month.month.formatted(Self.monthName(review)),
                     detail: String(localized: "\(Formatters.steps(month.steps)) steps")
                 )
             }
@@ -319,7 +339,7 @@ struct YearInReviewView: View {
             Image(systemName: "sparkles")
                 .font(.system(size: 36, weight: .semibold))
                 .foregroundStyle(Palette.accent)
-            Text("No activity recorded in \(year.formatted(.number.grouping(.never))).")
+            Text("No activity recorded in \(key.name).")
                 .font(.headline)
                 .multilineTextAlignment(.center)
             Text("The Year in Review comes from steps, walks, jogs, runs and sleep in Apple Health.")
@@ -333,9 +353,24 @@ struct YearInReviewView: View {
     }
 
     private func rangeText(_ review: YearInReview) -> String {
-        let first = review.firstDay.formatted(.dateTime.day().month(.abbreviated))
-        let last = review.lastDay.formatted(.dateTime.day().month(.abbreviated))
+        let first = review.firstDay.formatted(Self.dayMonth(review))
+        let last = review.lastDay.formatted(Self.dayMonth(review))
         return String(localized: "\(first) – \(last)")
+    }
+
+    /// "3 Mar", in the review's own calendar, so a Gregorian year on a Hijri
+    /// phone shows Gregorian dates and a Hijri year shows Hijri ones.
+    static func dayMonth(_ review: YearInReview) -> Date.FormatStyle {
+        var style = Date.FormatStyle.dateTime.day().month(.abbreviated)
+        style.calendar = review.yearCalendar.calendar()
+        return style
+    }
+
+    /// The month's name in the review's own calendar.
+    static func monthName(_ review: YearInReview) -> Date.FormatStyle {
+        var style = Date.FormatStyle.dateTime.month(.wide)
+        style.calendar = review.yearCalendar.calendar()
+        return style
     }
 
     private func weekdayName(_ weekday: Int) -> String {
@@ -344,29 +379,39 @@ struct YearInReviewView: View {
     }
 }
 
-private struct YearChoice: Hashable, Identifiable {
-    let year: Int
-    var id: Int { year }
+extension YearInReview.Key: Identifiable {
+    var id: String { "\(calendar.rawValue)-\(year)" }
 }
 
-/// Summary card in December and January opening the Year in Review.
+/// Summary cards opening the Year in Review: the Gregorian year in December
+/// and January, and on a Hijri phone the Hijri year in Dhu al-Hijjah and Muharram.
 struct YearInReviewBanner: View {
     @Environment(AppModel.self) private var model
 
-    private var year: Int { YearInReview.defaultYear() }
+    var body: some View {
+        if model.health.hasLoadedStats, !model.health.accessLikelyMissing {
+            ForEach(YearInReview.Key.inSeason().filter { !model.settings.isYearInReviewDismissed($0) }) { key in
+                YearInReviewBannerCard(key: key)
+            }
+        }
+    }
+}
+
+private struct YearInReviewBannerCard: View {
+    @Environment(AppModel.self) private var model
+    let key: YearInReview.Key
 
     var body: some View {
-        if YearInReview.isSeason(), model.settings.dismissedYearInReview != year,
-           model.health.hasLoadedStats, !model.health.accessLikelyMissing {
+        VStack(spacing: 0) {
             NavigationLink {
-                YearInReviewView(year: year)
+                YearInReviewView(key: key)
             } label: {
                 HStack(spacing: 14) {
                     Image(systemName: "sparkles")
                         .font(.title2)
                         .foregroundStyle(Palette.accent)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Your \(year.formatted(.number.grouping(.never))) in review")
+                        Text("Your \(key.name) in review")
                             .font(.headline)
                         Text("Steps, distance, best month and personal bests.")
                             .font(.subheadline)
@@ -387,7 +432,7 @@ struct YearInReviewBanner: View {
             .buttonStyle(.plain)
             .overlay(alignment: .topTrailing) {
                 Button {
-                    withAnimation { model.settings.dismissedYearInReview = year }
+                    withAnimation { model.settings.dismissYearInReview(key) }
                 } label: {
                     Image(systemName: "xmark")
                         .font(.caption.weight(.bold))
@@ -432,7 +477,7 @@ extension ShareCards {
         if let month = review.bestMonth {
             stats.append(.init(
                 label: String(localized: "Best month"),
-                value: month.month.formatted(.dateTime.month(.wide)),
+                value: month.month.formatted(YearInReviewView.monthName(review)),
                 unit: ""
             ))
         }
@@ -444,7 +489,7 @@ extension ShareCards {
             return "\(kind.title) · \(Formatters.distance(total.distanceMeters, metric: metric)) · \(String(localized: "Sessions: \(total.sessions)"))"
         }
         return ShareCardContent(
-            title: String(localized: "Your \(review.year.formatted(.number.grouping(.never)))"),
+            title: String(localized: "Your \(review.key.name)"),
             subtitle: String(localized: "Year in Review"),
             symbol: "sparkles",
             tint: Palette.accent,

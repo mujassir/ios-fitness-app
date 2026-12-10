@@ -62,7 +62,7 @@ The full list, with screenshots of each screen, is in [docs/features.md](docs/fe
 
 ### Highlights
 - **Personal bests**: fastest km, 5 km and 10 km, longest run, jog and walk, and best step days and weeks. Sessions that set one get a trophy.
-- **Year in Review**: the year's steps, distance, sessions, best month, streaks and sleep, shared as a card. Summary offers it in December and January.
+- **Year in Review**: the year's steps, distance, sessions, best month, streaks and sleep, shared as a card. Summary offers it in December and January; with the Hijri calendar, also the Hijri year in Dhu al-Hijjah and Muharram.
 - **Sleep and activity**: on the Sleep tab, how your sleep links to steps and run speed over the last 90 days.
 
 ### You
