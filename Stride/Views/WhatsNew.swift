@@ -12,6 +12,40 @@ enum WhatsNew {
 
     /// Features to show per version. A version with no entry shows nothing.
     static let releases: [String: [Feature]] = [
+        "1.6.0": [
+            Feature(
+                symbol: "trophy.fill",
+                title: String(localized: "Personal bests"),
+                detail: String(localized: "Your fastest km, 5 km and 10 km, longest run, jog and walk, and best step days and weeks. Sessions that set a record get a trophy.")
+            ),
+            Feature(
+                symbol: "sparkles",
+                title: String(localized: "Year in Review"),
+                detail: String(localized: "Your year in steps, distance, sessions, best month, streaks and sleep. Share it as a card, or look back at last year.")
+            ),
+            Feature(
+                symbol: "link",
+                title: String(localized: "Sleep and activity"),
+                detail: String(localized: "The Sleep tab shows how your sleep links to your steps and run speed over the last 90 days.")
+            )
+        ],
+        "1.5.1": [
+            Feature(
+                symbol: "moon.zzz.fill",
+                title: String(localized: "Sleep needed tonight"),
+                detail: String(localized: "Your sleep goal, plus a little more after an active day and half your sleep debt. See it in Sleep and in You \u{2192} Goals.")
+            ),
+            Feature(
+                symbol: "bed.double.fill",
+                title: String(localized: "More accurate nights"),
+                detail: String(localized: "Naps are kept apart from your main sleep, one source is used when two record the same night, and new cards show naps, restorative sleep and sleep debt.")
+            ),
+            Feature(
+                symbol: "flame.fill",
+                title: String(localized: "Sleep streaks and widgets"),
+                detail: String(localized: "See the nights in a row you reach your sleep goal, and add a Sleep widget with last night or your average night.")
+            )
+        ],
         "1.5.0": [
             Feature(
                 symbol: "waveform",
@@ -89,6 +123,7 @@ enum WhatsNew {
 
     /// Shown under the features, so people know where the new things live.
     static let footnote: [String: String] = [
+        "1.6.0": String(localized: "Find Personal bests and Year in Review in You \u{2192} Highlights. In December and January, Summary shows your year too."),
         "1.5.0": String(localized: "To show your streak on a widget, touch and hold the widget, tap Edit Widget, and turn on Step Streak."),
         "1.4.1": String(localized: "Sleep comes from Apple Health: an Apple Watch worn to bed, the iPhone Sleep Focus schedule, or another sleep app."),
         String(localized: "1.3.0"): String(localized: "To add one, touch and hold the Home Screen, tap Edit, then Add Widget, and choose RunCheck.")
@@ -101,6 +136,11 @@ enum WhatsNew {
     }
 
     static var currentFeatures: [Feature] { releases[currentVersion] ?? [] }
+
+    /// Every version with features, newest first, for You \u{2192} What's New.
+    static var versions: [String] {
+        releases.keys.sorted { $0.compare($1, options: .numeric) == .orderedDescending }
+    }
     static var currentFootnote: String? { footnote[currentVersion] }
 
     /// Decides once per launch whether to show the sheet.
@@ -192,6 +232,48 @@ struct WhatsNewView: View {
         }
         .frame(maxWidth: 560)
         .interactiveDismissDisabled()
+    }
+}
+
+/// Every release's new features, newest first. Opened from You.
+struct WhatsNewHistoryView: View {
+    var body: some View {
+        List {
+            ForEach(WhatsNew.versions, id: \.self) { version in
+                Section {
+                    ForEach(WhatsNew.releases[version] ?? []) { feature in
+                        HStack(alignment: .top, spacing: 14) {
+                            Image(systemName: feature.symbol)
+                                .font(.title3)
+                                .foregroundStyle(Color.accentColor)
+                                .frame(width: 32)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(feature.title)
+                                    .font(.headline)
+                                Text(feature.detail)
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                        .padding(.vertical, 4)
+                        .accessibilityElement(children: .combine)
+                    }
+                } header: {
+                    Text(version == WhatsNew.currentVersion
+                         ? String(localized: "Version \(version) (this version)")
+                         : String(localized: "Version \(version)"))
+                } footer: {
+                    if let footnote = WhatsNew.footnote[version] {
+                        Text(footnote)
+                    }
+                }
+            }
+        }
+        .navigationTitle(String(localized: "What\u{2019}s New"))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.visible, for: .navigationBar)
+        .clearsTabBar()
     }
 }
 

@@ -587,3 +587,25 @@ AR.update({
     "From the last %lld days in Apple Health. A link isn't always the cause.":
         "من آخر %lld يوم في تطبيق الصحة. الارتباط مو دايم يعني إنه السبب.",
 })
+
+# What's New 1.6.0 and 1.5.1, and the What's New list in You
+AR.update({
+    "Version %@ (this version)": "الإصدار %@ (هذا الإصدار)",
+    "Your fastest km, 5 km and 10 km, longest run, jog and walk, and best step days and weeks. Sessions that set a record get a trophy.":
+        "أسرع كيلو و٥ كم و١٠ كم، وأطول جري وهرولة ومشي، وأفضل أيامك وأسابيعك بالخطوات. والجلسة اللي تسجّل رقم قياسي تاخذ كأس.",
+    "Your year in steps, distance, sessions, best month, streaks and sleep. Share it as a card, or look back at last year.":
+        "سنتك بالخطوات والمسافة والجلسات وأفضل شهر والسلاسل والنوم. شاركها كبطاقة، أو ارجع وشوف السنة اللي قبل.",
+    "The Sleep tab shows how your sleep links to your steps and run speed over the last 90 days.":
+        "تبويب النوم يوريك كيف نومك مرتبط بخطواتك وسرعة جريك خلال آخر ٩٠ يوم.",
+    "Find Personal bests and Year in Review in You → Highlights. In December and January, Summary shows your year too.":
+        "تلقى أفضل أرقامك وملخص السنة في إعداداتي ← أبرز الإنجازات. وفي ديسمبر ويناير، الملخص يعرض لك سنتك بعد.",
+    "Sleep needed tonight": "النوم اللي تحتاجه الليلة",
+    "Your sleep goal, plus a little more after an active day and half your sleep debt. See it in Sleep and in You → Goals.":
+        "هدف نومك، وزيادة بسيطة بعد يوم نشيط، ونص دين النوم. تلقاه في النوم وفي إعداداتي ← الأهداف.",
+    "More accurate nights": "ليالي أدق",
+    "Naps are kept apart from your main sleep, one source is used when two record the same night, and new cards show naps, restorative sleep and sleep debt.":
+        "القيلولة تنحسب بعيد عن نومك الأساسي، ولو مصدرين سجلوا نفس الليلة ناخذ من واحد بس، وفيه بطاقات جديدة للقيلولة والنوم المريح ودين النوم.",
+    "Sleep streaks and widgets": "سلاسل النوم والودجت",
+    "See the nights in a row you reach your sleep goal, and add a Sleep widget with last night or your average night.":
+        "شوف كم ليلة ورا بعض حققت هدف نومك، وأضف ودجت النوم يعرض ليلة أمس أو معدل ليلتك.",
+})

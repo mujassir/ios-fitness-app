@@ -4,7 +4,6 @@ struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @State private var goalPeriod: GoalPeriod = .daily
     @State private var isReorderingTabs = false
-    @State private var showsWhatsNew = false
     @State private var showsNoSleepAlert = false
     @State private var isCheckingSleep = false
 
@@ -195,8 +194,8 @@ struct SettingsView: View {
                     LabeledContent("App", value: "RunCheck")
                     LabeledContent("Platform", value: "iPhone")
                     LabeledContent("Version", value: model.updates.currentVersion)
-                    if !WhatsNew.currentFeatures.isEmpty {
-                        Button("What\u{2019}s New") { showsWhatsNew = true }
+                    NavigationLink("What\u{2019}s New") {
+                        WhatsNewHistoryView()
                     }
                     if let version = model.updates.availableVersion {
                         Button("Update to \(version)") { model.updates.openAppStore() }
@@ -231,14 +230,6 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("You")
-            .sheet(isPresented: $showsWhatsNew) {
-                WhatsNewView(
-                    features: WhatsNew.currentFeatures,
-                    footnote: WhatsNew.currentFootnote
-                ) {
-                    showsWhatsNew = false
-                }
-            }
             .tint(Palette.accent)
             .alert("No sleep data", isPresented: $showsNoSleepAlert) {
                 Button("Add Anyway") { model.settings.setTab(.sleep, enabled: true) }

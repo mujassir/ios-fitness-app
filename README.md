@@ -73,7 +73,7 @@ The full list, with screenshots of each screen, is in [docs/features.md](docs/fe
 - **Pace**: the speeds where jogging and running start.
 - **Sessions**: the minimum length and the join window for walks, jogs and runs.
 - **Apple Health**: access status, and a shortcut to allow or manage it.
-- **About**: version, Check for Updates, Privacy Policy and Support.
+- **About**: version, What’s New (every version’s new features), Check for Updates, Privacy Policy and Support.
 
 ### Behind the scenes
 - If Health access is missing, RunCheck asks again on launch, and offers to open Health when it still can't read anything.

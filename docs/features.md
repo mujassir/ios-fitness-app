@@ -182,7 +182,7 @@ Tap a session to open it:
 - **Pace**: the speeds where jogging and running start.
 - **Sessions**: for walk, jog and run, the minimum session length and the join window.
 - **Apple Health**: whether Health is available, whether access is set up, and a button to allow access or manage it in the Health app.
-- **About**: version, **Check for Updates** (or **Update to x.y** when a newer version is out), Privacy Policy and Support.
+- **About**: version, **What’s New** (the new features in every version, newest first), **Check for Updates** (or **Update to x.y** when a newer version is out), Privacy Policy and Support.
 
 ## Highlights
 

@@ -37,4 +37,14 @@ final class WhatsNewTests: XCTestCase {
         XCTAssertFalse(WhatsNew.shouldShow(existingUser: true, version: "9.9.9", defaults: defaults))
         XCTAssertEqual(defaults.string(forKey: WhatsNew.lastSeenKey), "9.9.9")
     }
+
+    func testVersionsAreNewestFirst() {
+        XCTAssertEqual(WhatsNew.versions.first, "1.6.0")
+        XCTAssertEqual(Array(WhatsNew.versions.prefix(3)), ["1.6.0", "1.5.1", "1.5.0"])
+        XCTAssertEqual(WhatsNew.versions.last, "1.3.0")
+    }
+
+    func testThisVersionHasFeatures() {
+        XCTAssertFalse(WhatsNew.currentFeatures.isEmpty, "Add What's New for \(WhatsNew.currentVersion)")
+    }
 }
