@@ -38,15 +38,15 @@ struct MoreAppsView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(verbatim: app.name)
                             .font(.body.weight(.semibold))
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(Color.primary)
                         Text(app.subtitle)
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.secondary)
                     }
                     Spacer()
                     Image(systemName: "arrow.up.forward")
                         .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(Color(uiColor: .tertiaryLabel))
                         .accessibilityHidden(true)
                 }
             }
