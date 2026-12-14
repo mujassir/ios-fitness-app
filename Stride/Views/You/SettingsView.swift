@@ -197,6 +197,9 @@ struct SettingsView: View {
                     NavigationLink("What\u{2019}s New") {
                         WhatsNewHistoryView()
                     }
+                    NavigationLink("More from Mujassir") {
+                        MoreAppsView()
+                    }
                     if let version = model.updates.availableVersion {
                         Button("Update to \(version)") { model.updates.openAppStore() }
                     } else {
