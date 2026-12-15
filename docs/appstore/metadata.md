@@ -2,6 +2,32 @@
 
 What's entered in App Store Connect (app ID 6838771772), so it can be reused for later versions.
 
+## Version 1.6.0
+
+### What's New
+
+Training for a race? Set it in RunCheck and follow your running up to race day.
+
+• Race goal: add your race in You → Goals with its date, distance and goal time. The Running tab counts down the days and shows your goal pace
+• Race times: Personal bests now include your fastest half marathon and marathon, with estimated 5 km, 10 km, half and marathon times from your last 8 weeks
+• Running each week: the Running tab's Week view shows your running each week and your long run, against your weekly goal
+• Control Center: add RunCheck to Control Center or the Action button to see today's steps or open a tab
+
+### Build and release
+
+- Not built yet. No new Health data types and no new permissions. Arabic What's New: `metadata-ar.md`.
+
+## Version 1.5.6
+
+### What's New
+
+• More from Mujassir: find my other apps, Cassette (offline music player) and Offload (move videos to the cloud), in You → About. Tap one to see it on the App Store without leaving RunCheck
+• Small fixes and improvements
+
+### Build and release
+
+- Build **1.5.6 (1)**, uploaded 14 December 2026 (commit 1e35bca). Arabic What's New: `metadata-ar.md`. Review notes: `review-notes.md` (1.5.6).
+
 ## Version 1.5.5
 
 ### What's New
