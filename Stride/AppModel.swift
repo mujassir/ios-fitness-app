@@ -398,6 +398,7 @@ final class AppModel {
         )
         WidgetSnapshotStore.save(snapshot)
         WidgetCenter.shared.reloadAllTimelines()
+        ControlCenter.shared.reloadControls(ofKind: "com.mujassir.runcheck.control.steps")
     }
 
     private static func periodStats(from ring: SummaryRings.Ring) -> WidgetPeriodStats {

@@ -8,24 +8,9 @@ import SwiftUI
 
 // MARK: - Parameters
 
-/// Today, this week or this month.
-enum RunCheckIntentPeriod: String, AppEnum {
-    case today
-    case week
-    case month
-
-    static var typeDisplayRepresentation: TypeDisplayRepresentation {
-        TypeDisplayRepresentation(name: "Period")
-    }
-
-    static var caseDisplayRepresentations: [RunCheckIntentPeriod: DisplayRepresentation] {
-        [
-            .today: DisplayRepresentation(title: "Today", synonyms: ["Daily"]),
-            .week: DisplayRepresentation(title: "This Week", synonyms: ["Week", "Weekly"]),
-            .month: DisplayRepresentation(title: "This Month", synonyms: ["Month", "Monthly"])
-        ]
-    }
-
+// `RunCheckIntentPeriod`, `RunCheckIntentTab` and `OpenRunCheckTabIntent`
+// are in Shared/RunCheckOpenIntent.swift, for the controls too (issue #44).
+extension RunCheckIntentPeriod {
     var goalPeriod: GoalPeriod {
         switch self {
         case .today: .daily
@@ -33,9 +18,6 @@ enum RunCheckIntentPeriod: String, AppEnum {
         case .month: .monthly
         }
     }
-
-    /// The period as the widget deep link spells it.
-    var widgetRaw: String { goalPeriod.rawValue }
 
     /// Lower case, for the middle of a sentence ("Walking this week: …").
     var inSentence: String {
@@ -111,46 +93,6 @@ enum RunCheckIntentGoal: String, AppEnum {
         case .jog: .jog
         case .run: .run
         case .energy: .energy
-        }
-    }
-}
-
-/// A screen of the app to open.
-enum RunCheckIntentTab: String, AppEnum {
-    case summary
-    case steps
-    case walk
-    case jog
-    case run
-    case energy
-    case sleep
-
-    static var typeDisplayRepresentation: TypeDisplayRepresentation {
-        TypeDisplayRepresentation(name: "Tab")
-    }
-
-    static var caseDisplayRepresentations: [RunCheckIntentTab: DisplayRepresentation] {
-        [
-            .summary: "Summary",
-            .steps: "Steps",
-            .walk: DisplayRepresentation(title: "Walk", synonyms: ["Walking"]),
-            .jog: DisplayRepresentation(title: "Jogging", synonyms: ["Jog"]),
-            .run: DisplayRepresentation(title: "Running", synonyms: ["Run"]),
-            .energy: "Energy",
-            .sleep: "Sleep"
-        ]
-    }
-
-    /// `summary` or an `ActivityTab.rawValue`, as the deep link takes it.
-    var deepLinkRaw: String {
-        switch self {
-        case .summary: "summary"
-        case .steps: ActivityTab.stepper.rawValue
-        case .walk: ActivityTab.walk.rawValue
-        case .jog: ActivityTab.jog.rawValue
-        case .run: ActivityTab.run.rawValue
-        case .energy: ActivityTab.energy.rawValue
-        case .sleep: ActivityTab.sleep.rawValue
         }
     }
 }
@@ -450,42 +392,6 @@ struct GoalProgressIntent: RunCheckHealthIntent {
             dialog: "\(answer.sentence(period: period))",
             view: RunCheckIntentSnippet(answer: answer, periodTitle: period.inSentence)
         )
-    }
-}
-
-// MARK: - Open intent
-
-struct OpenRunCheckTabIntent: AppIntent {
-    static var title: LocalizedStringResource { "Open Tab" }
-    static var description: IntentDescription {
-        IntentDescription("Opens RunCheck on a tab, showing today, this week or this month.")
-    }
-    static var openAppWhenRun: Bool { true }
-
-    @Parameter(title: "Tab", default: .summary)
-    var tab: RunCheckIntentTab
-
-    @Parameter(title: "Period", default: .today)
-    var period: RunCheckIntentPeriod
-
-    static var parameterSummary: some ParameterSummary {
-        Summary("Open \(\.$tab) for \(\.$period)")
-    }
-
-    init() {}
-
-    init(tab: RunCheckIntentTab, period: RunCheckIntentPeriod) {
-        self.tab = tab
-        self.period = period
-    }
-
-    @MainActor
-    func perform() async throws -> some IntentResult {
-        // The same link the widgets use; a tab that's turned off opens Summary.
-        AppModel.shared.handleOpenURL(
-            RunCheckURL.widgetURL(tabRaw: tab.deepLinkRaw, periodRaw: period.widgetRaw)
-        )
-        return .result()
     }
 }
 
