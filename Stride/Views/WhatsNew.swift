@@ -145,6 +145,7 @@ enum WhatsNew {
 
     /// Shown under the features, so people know where the new things live.
     static let footnote: [String: String] = [
+        "1.6.0": String(localized: "Add your race in You \u{2192} Goals \u{2192} Race. To add a RunCheck control, open Control Center, tap +, then Add a Control."),
         "1.5.5": String(localized: "Find Personal bests and Year in Review in You \u{2192} Highlights. In December and January, Summary shows your year too. With the Hijri calendar, it also shows your Hijri year as it ends."),
         "1.5.0": String(localized: "To show your streak on a widget, touch and hold the widget, tap Edit Widget, and turn on Step Streak."),
         "1.4.1": String(localized: "Sleep comes from Apple Health: an Apple Watch worn to bed, the iPhone Sleep Focus schedule, or another sleep app."),

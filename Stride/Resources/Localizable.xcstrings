@@ -5076,6 +5076,16 @@
           }
         }
       }
+    },
+    "Add your race in You → Goals → Race. To add a RunCheck control, open Control Center, tap +, then Add a Control.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف سباقك من إعداداتي ← الأهداف ← السباق. وعشان تضيف تحكم RunCheck، افتح مركز التحكم واضغط + ثم «إضافة عنصر تحكم»."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
