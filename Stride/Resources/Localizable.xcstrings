@@ -4544,6 +4544,538 @@
           }
         }
       }
+    },
+    "5 km": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "٥ كم"
+          }
+        }
+      }
+    },
+    "10 km": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "١٠ كم"
+          }
+        }
+      }
+    },
+    "half marathon": {
+      "comment": "Distance in a sentence",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نص ماراثون"
+          }
+        }
+      }
+    },
+    "marathon": {
+      "comment": "Distance in a sentence",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ماراثون"
+          }
+        }
+      }
+    },
+    "race": {
+      "comment": "Distance in a sentence",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سباق"
+          }
+        }
+      }
+    },
+    "Half marathon": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نص ماراثون"
+          }
+        }
+      }
+    },
+    "Marathon": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ماراثون"
+          }
+        }
+      }
+    },
+    "Custom": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسافة ثانية"
+          }
+        }
+      }
+    },
+    "Add a race": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف سباق"
+          }
+        }
+      }
+    },
+    "Race": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السباق"
+          }
+        }
+      }
+    },
+    "Race day": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يوم السباق"
+          }
+        }
+      }
+    },
+    "Name (optional)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاسم (اختياري)"
+          }
+        }
+      }
+    },
+    "Goal time": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوقت المستهدف"
+          }
+        }
+      }
+    },
+    "Goal pace": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإيقاع المستهدف"
+          }
+        }
+      }
+    },
+    "h": {
+      "comment": "Goal time: hours",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "س"
+          }
+        }
+      }
+    },
+    "s": {
+      "comment": "Goal time: seconds",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ث"
+          }
+        }
+      }
+    },
+    "RunCheck shows the days to go and your goal pace in the Running tab, and your running each week in its Week view. Your race stays on this iPhone.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RunCheck يعرض لك كم يوم باقي وإيقاعك المستهدف في تبويب الجري، وجريك كل أسبوع في عرض الأسبوع. سباقك ينحفظ على هذا الآيفون بس."
+          }
+        }
+      }
+    },
+    "Remove Race": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احذف السباق"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ"
+          }
+        }
+      }
+    },
+    "%@ is today": {
+      "comment": "Race countdown on race day",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ اليوم"
+          }
+        }
+      }
+    },
+    "How did your %@ go?": {
+      "comment": "Race card after race day",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كيف كان %@؟"
+          }
+        }
+      }
+    },
+    "No run at the race distance on race day. Tap to remove the race or add your next one.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما فيه جري بمسافة السباق يوم السباق. اضغط عشان تحذف السباق أو تضيف اللي بعده."
+          }
+        }
+      }
+    },
+    "Estimate": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التقدير"
+          }
+        }
+      }
+    },
+    "Your time": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وقتك"
+          }
+        }
+      }
+    },
+    "Running each week": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جريك كل أسبوع"
+          }
+        }
+      }
+    },
+    "Weekly goal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الهدف الأسبوعي"
+          }
+        }
+      }
+    },
+    "Long run": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أطول جري"
+          }
+        }
+      }
+    },
+    "Long run this week: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أطول جري هالأسبوع: %@"
+          }
+        }
+      }
+    },
+    "About the same as last week": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقريبًا مثل الأسبوع اللي فات"
+          }
+        }
+      }
+    },
+    "%@ more than last week": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكثر من الأسبوع اللي فات بـ %@"
+          }
+        }
+      }
+    },
+    "%@ less than last week": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أقل من الأسبوع اللي فات بـ %@"
+          }
+        }
+      }
+    },
+    "Estimated race times": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أوقات السباق المتوقعة"
+          }
+        }
+      }
+    },
+    "From your best 5 km or longer in the last 8 weeks. Estimates assume you train for the distance.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من أفضل جري لك ٥ كم أو أكثر خلال آخر ٨ أسابيع. التقدير يفترض إنك تتمرن للمسافة."
+          }
+        }
+      }
+    },
+    "From your best 5 km or longer in the last 8 weeks. Estimates assume you train for the distance. Run 10 km or more to see a marathon estimate.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من أفضل جري لك ٥ كم أو أكثر خلال آخر ٨ أسابيع. التقدير يفترض إنك تتمرن للمسافة. اجرِ ١٠ كم أو أكثر عشان تشوف تقدير الماراثون."
+          }
+        }
+      }
+    },
+    "From your best %@ on %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من أفضل %1$@ لك في %2$@"
+          }
+        }
+      }
+    },
+    "Fastest half marathon": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسرع نص ماراثون"
+          }
+        }
+      }
+    },
+    "Fastest marathon": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسرع ماراثون"
+          }
+        }
+      }
+    },
+    "%@ in %lld days": {
+      "comment": "Race countdown, e.g. Marathon in 42 days",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ بعد %#@days@"
+          },
+          "substitutions": {
+            "days": {
+              "formatSpecifier": "lld",
+              "argNum": 2,
+              "variations": {
+                "plural": {
+                  "zero": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg يوم"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "يوم واحد"
+                    }
+                  },
+                  "two": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "يومين"
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg أيام"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg يوم"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg يوم"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ in %#@days@"
+          },
+          "substitutions": {
+            "days": {
+              "formatSpecifier": "lld",
+              "argNum": 2,
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg day"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg days"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Race goal": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هدف السباق"
+          }
+        }
+      }
+    },
+    "Add your race in You → Goals. The Running tab counts down the days and shows your goal time and pace.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف سباقك من إعداداتي ← الأهداف. تبويب الجري يعد لك الأيام ويعرض وقتك وإيقاعك المستهدف."
+          }
+        }
+      }
+    },
+    "Race times": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أوقات السباق"
+          }
+        }
+      }
+    },
+    "Personal bests now include your fastest half marathon and marathon, with estimated race times from your last 8 weeks.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أفضل أرقامك صارت تشمل أسرع نص ماراثون وماراثون، مع أوقات سباق متوقعة من آخر ٨ أسابيع."
+          }
+        }
+      }
+    },
+    "The Running tab’s Week view shows your running each week and your long run, against your weekly goal.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض الأسبوع في تبويب الجري يوريك جريك كل أسبوع وأطول جري، مقارنة بهدفك الأسبوعي."
+          }
+        }
+      }
+    },
+    "Control Center": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مركز التحكم"
+          }
+        }
+      }
+    },
+    "Add RunCheck to Control Center or the Action button to see today’s steps or open a tab.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف RunCheck لمركز التحكم أو زر الإجراءات عشان تشوف خطوات اليوم أو تفتح تبويب."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

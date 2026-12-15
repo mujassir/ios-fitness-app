@@ -23,6 +23,10 @@ final class AppModel {
     @ObservationIgnored private var lastBestsScan: Date?
     /// Links between sleep and movement over the last weeks (issue #39).
     private(set) var sleepActivityInsights: [SleepActivityInsight] = []
+    /// Estimated race times from the last 8 weeks, worked out with the bests.
+    private(set) var racePredictions: [RacePrediction] = []
+    /// Weekly Running distance and long run for the Running tab's Week view.
+    private(set) var trainingWeeks: [TrainingWeek] = []
 
     init() {
         let settings = AppSettings()
@@ -53,6 +57,7 @@ final class AppModel {
         considerAppReview()
         // A year of history is read on its own, so a refresh isn't held up.
         Task {
+            await updateTrainingWeeks()
             await updatePersonalBests()
             await updateSleepActivityInsights()
         }
@@ -91,7 +96,23 @@ final class AppModel {
         guard !sessions.isEmpty || days.contains(where: \.hasActivity) else { return }
         let fresh = PersonalBests.compute(sessions: sessions, days: days)
         settings.personalBests = settings.personalBests.merged(with: fresh, scannedFrom: start)
+        racePredictions = RacePredictions.compute(sessions: sessions)
         lastBestsScan = .now
+    }
+
+    /// Weekly Running distance over the training block, from the same month
+    /// history the bests read (past months are cached for the launch).
+    func updateTrainingWeeks() async {
+        guard health.isAvailable else { return }
+        let weeks = TrainingWeeks.weekCount(race: settings.raceGoal)
+        let start = TrainingWeeks.firstWeekStart(weeks: weeks)
+        let months = await health.historyMonths(
+            from: start,
+            detection: settings.detection,
+            weightKilograms: settings.weightKilograms
+        )
+        guard !Task.isCancelled else { return }
+        trainingWeeks = TrainingWeeks.compute(sessions: months.flatMap(\.allSessions), weeks: weeks)
     }
 
     /// Works out the Year in Review for a year (Gregorian or Hijri) from Health.

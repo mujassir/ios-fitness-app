@@ -6,6 +6,8 @@ enum PersonalBestKind: String, Codable, CaseIterable, Identifiable, Sendable {
     case fastestMile
     case fastest5K
     case fastest10K
+    case fastestHalfMarathon
+    case fastestMarathon
     case longestRun
     case longestJog
     case longestWalk
@@ -18,7 +20,7 @@ enum PersonalBestKind: String, Codable, CaseIterable, Identifiable, Sendable {
     /// Fastest times are better when lower; everything else when higher.
     var lowerIsBetter: Bool {
         switch self {
-        case .fastestKm, .fastestMile, .fastest5K, .fastest10K: true
+        case .fastestKm, .fastestMile, .fastest5K, .fastest10K, .fastestHalfMarathon, .fastestMarathon: true
         default: false
         }
     }
@@ -30,6 +32,8 @@ enum PersonalBestKind: String, Codable, CaseIterable, Identifiable, Sendable {
         case .fastestMile: PersonalBests.mile
         case .fastest5K: 5000
         case .fastest10K: 10_000
+        case .fastestHalfMarathon: PersonalBests.halfMarathon
+        case .fastestMarathon: PersonalBests.marathon
         default: nil
         }
     }
@@ -48,6 +52,8 @@ enum PersonalBestKind: String, Codable, CaseIterable, Identifiable, Sendable {
         case .fastestMile: String(localized: "Fastest mile")
         case .fastest5K: String(localized: "Fastest 5 km")
         case .fastest10K: String(localized: "Fastest 10 km")
+        case .fastestHalfMarathon: String(localized: "Fastest half marathon")
+        case .fastestMarathon: String(localized: "Fastest marathon")
         case .longestRun: String(localized: "Longest run")
         case .longestJog: String(localized: "Longest jog")
         case .longestWalk: String(localized: "Longest walk")
@@ -59,7 +65,7 @@ enum PersonalBestKind: String, Codable, CaseIterable, Identifiable, Sendable {
 
     var symbol: String {
         switch self {
-        case .fastestKm, .fastestMile, .fastest5K, .fastest10K: "stopwatch.fill"
+        case .fastestKm, .fastestMile, .fastest5K, .fastest10K, .fastestHalfMarathon, .fastestMarathon: "stopwatch.fill"
         case .longestRun: ActivityKind.run.symbol
         case .longestJog: ActivityKind.jog.symbol
         case .longestWalk: ActivityKind.walk.symbol
@@ -104,6 +110,8 @@ struct PersonalBests: Codable, Equatable, Sendable {
     var records: [PersonalBest] = []
 
     static let mile = 1609.344
+    static let halfMarathon = 21_097.5
+    static let marathon = 42_195.0
     /// Faster than this (about 25 km/h over the distance) is a Health glitch,
     /// not a personal best.
     static let maxPlausibleSpeed = 25 / 3.6
@@ -139,7 +147,7 @@ struct PersonalBests: Codable, Equatable, Sendable {
             case .walk: offer(.init(kind: .longestWalk, value: session.distanceMeters, date: session.start, activity: .walk))
             }
             guard session.kind != .walk else { continue }
-            for kind in [PersonalBestKind.fastestKm, .fastestMile, .fastest5K, .fastest10K] {
+            for kind in PersonalBestKind.allCases where kind.distanceMeters != nil {
                 guard let meters = kind.distanceMeters,
                       let time = fastestTime(over: meters, in: session) else { continue }
                 offer(.init(kind: kind, value: time, date: session.start, activity: session.kind))
@@ -166,18 +174,37 @@ struct PersonalBests: Codable, Equatable, Sendable {
     }
 
     /// The shortest time to cover `meters` in one stretch of `session`, from
-    /// its whole splits: one split for 1 km or a mile, five 1 km splits in a
-    /// row for 5 km. Nil when the session is shorter or the time is too fast
-    /// to be real.
+    /// its splits: one split for 1 km or a mile, five 1 km splits in a row for
+    /// 5 km, and for a half marathon 21 splits plus the share of the next one
+    /// that makes up the last 97.5 m. Nil when the session is shorter or the
+    /// time is too fast to be real.
     static func fastestTime(over meters: Double, in session: HealthActivitySession) -> TimeInterval? {
         guard session.distanceMeters >= meters * 0.999 else { return nil }
         let unit = meters == mile ? mile : 1000
-        let count = max(1, Int((meters / unit).rounded()))
-        let splits = session.splits(unitMeters: unit).filter { !$0.isPartial }
-        guard splits.count >= count else { return nil }
+        var count = Int((meters / unit).rounded(.down))
+        var extra = meters - Double(count) * unit
+        // 5 km is five whole splits; floating point can leave a hair either way.
+        if extra < 1 {
+            extra = 0
+        } else if unit - extra < 1 {
+            count += 1
+            extra = 0
+        }
+        let splits = session.splits(unitMeters: unit)
+        let whole = splits.filter { !$0.isPartial }
+        guard count > 0 || extra > 0, whole.count >= count else { return nil }
+        // The session may be up to 0.1% short; the last bit is then timed at
+        // the pace of the split it falls in.
+        let shortfall = meters * 0.001 + 1
         var fastest: TimeInterval?
-        for start in 0...(splits.count - count) {
-            let time = splits[start..<(start + count)].reduce(0) { $0 + $1.duration }
+        for start in 0...(whole.count - count) {
+            var time = splits[start..<(start + count)].reduce(0) { $0 + $1.duration }
+            if extra > 0 {
+                guard start + count < splits.count else { continue }
+                let next = splits[start + count]
+                guard next.distanceMeters > 0, next.distanceMeters >= extra - shortfall else { continue }
+                time += next.duration * extra / next.distanceMeters
+            }
             guard time > 0, meters / time <= maxPlausibleSpeed else { continue }
             fastest = min(fastest ?? time, time)
         }

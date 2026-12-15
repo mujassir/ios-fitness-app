@@ -12,6 +12,28 @@ enum WhatsNew {
 
     /// Features to show per version. A version with no entry shows nothing.
     static let releases: [String: [Feature]] = [
+        "1.6.0": [
+            Feature(
+                symbol: "flag.checkered",
+                title: String(localized: "Race goal"),
+                detail: String(localized: "Add your race in You \u{2192} Goals. The Running tab counts down the days and shows your goal time and pace.")
+            ),
+            Feature(
+                symbol: "stopwatch.fill",
+                title: String(localized: "Race times"),
+                detail: String(localized: "Personal bests now include your fastest half marathon and marathon, with estimated race times from your last 8 weeks.")
+            ),
+            Feature(
+                symbol: "chart.bar.fill",
+                title: String(localized: "Running each week"),
+                detail: String(localized: "The Running tab\u{2019}s Week view shows your running each week and your long run, against your weekly goal.")
+            ),
+            Feature(
+                symbol: "switch.2",
+                title: String(localized: "Control Center"),
+                detail: String(localized: "Add RunCheck to Control Center or the Action button to see today\u{2019}s steps or open a tab.")
+            )
+        ],
         "1.5.5": [
             Feature(
                 symbol: "trophy.fill",

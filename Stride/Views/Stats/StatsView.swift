@@ -115,6 +115,10 @@ struct StatsView: View {
                        Calendar.current.isDateInToday(selectedDay) {
                         InsightCards()
                         YearInReviewBanner()
+                        // The race shows here when the Running tab is off.
+                        if !model.settings.enabledTabs.contains(.run) {
+                            RaceCountdownCard()
+                        }
                         // Only once there are 2 days in a row.
                         if model.stepStreak.current > 1 {
                             StepStreakCard()

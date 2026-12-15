@@ -44,6 +44,10 @@ struct KindFocusStack: View {
 
             HealthAccessBanner(isEmpty: breakdown.isEmpty)
 
+            if kind == .run, goalPeriod == .daily, isCurrentPeriod {
+                RaceCountdownCard()
+            }
+
             GoalRingView(
                 progress: goalMeters.map { $0 > 0 ? stats.distanceMeters / $0 : 0 } ?? 0,
                 value: Formatters.distance(stats.distanceMeters, metric: metric),
@@ -78,6 +82,14 @@ struct KindFocusStack: View {
                     value: Formatters.steps(stats.steps),
                     unit: String(localized: "steps"),
                     symbol: "shoeprints.fill"
+                )
+            }
+
+            if kind == .run, goalPeriod == .weekly, !model.trainingWeeks.isEmpty {
+                TrainingWeeksChart(
+                    weeks: model.trainingWeeks,
+                    goalMeters: model.settings.distanceGoalKm(for: .run, .weekly).map { $0 * 1000 },
+                    metric: metric
                 )
             }
 

@@ -24,7 +24,8 @@ struct PersonalBestsView: View {
                     }
                 }
             } else {
-                group(String(localized: "Speed"), [metric ? .fastestKm : .fastestMile, .fastest5K, .fastest10K])
+                group(String(localized: "Speed"), [metric ? .fastestKm : .fastestMile, .fastest5K, .fastest10K, .fastestHalfMarathon, .fastestMarathon])
+                predictions
                 group(String(localized: "Distance"), [.longestRun, .longestJog, .longestWalk])
                 group(String(localized: "Days and weeks"), [.mostStepsDay, .mostStepsWeek, .mostDistanceDay])
                 Section {
@@ -43,6 +44,27 @@ struct PersonalBestsView: View {
             if model.isScanningBests, !bests.isEmpty {
                 ProgressView()
                     .padding(8)
+            }
+        }
+    }
+
+    /// Estimated race times from the last 8 weeks.
+    @ViewBuilder
+    private var predictions: some View {
+        let predictions = model.racePredictions
+        if !predictions.isEmpty {
+            Section {
+                ForEach(predictions) { prediction in
+                    RacePredictionRow(prediction: prediction, metric: metric)
+                }
+            } header: {
+                Text("Estimated race times")
+            } footer: {
+                if predictions.contains(where: { $0.distance == .marathon }) {
+                    Text("From your best 5 km or longer in the last 8 weeks. Estimates assume you train for the distance.")
+                } else {
+                    Text("From your best 5 km or longer in the last 8 weeks. Estimates assume you train for the distance. Run 10 km or more to see a marathon estimate.")
+                }
             }
         }
     }
@@ -93,10 +115,43 @@ struct PersonalBestRow: View {
     }
 }
 
+struct RacePredictionRow: View {
+    let prediction: RacePrediction
+    let metric: Bool
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: "flag.checkered")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(ActivityKind.run.color)
+                .frame(width: 32, height: 32)
+                .background(ActivityKind.run.color.opacity(0.15), in: Circle())
+            VStack(alignment: .leading, spacing: 3) {
+                Text(prediction.distance.title)
+                    .font(.subheadline.weight(.semibold))
+                Text("From your best \(prediction.sourceDistance.inSentence) on \(prediction.sourceDate.formatted(.dateTime.day().month(.abbreviated)))")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 8)
+            VStack(alignment: .trailing, spacing: 3) {
+                Text(Formatters.duration(prediction.seconds))
+                    .font(.headline.monospacedDigit())
+                if let meters = prediction.distance.meters {
+                    Text(Formatters.pace(secondsPerMeter: prediction.seconds / meters, metric: metric))
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
 enum PersonalBestFormat {
     static func value(_ record: PersonalBest, metric: Bool) -> String {
         switch record.kind {
-        case .fastestKm, .fastestMile, .fastest5K, .fastest10K:
+        case .fastestKm, .fastestMile, .fastest5K, .fastest10K, .fastestHalfMarathon, .fastestMarathon:
             Formatters.duration(record.value)
         case .longestRun, .longestJog, .longestWalk, .mostDistanceDay:
             Formatters.distance(record.value, metric: metric)
@@ -105,9 +160,9 @@ enum PersonalBestFormat {
         }
     }
 
-    /// The pace of a fastest 5 or 10 km (for a km or a mile it's the time).
+    /// The pace of a fastest 5 km to marathon (for a km or a mile it's the time).
     static func detail(_ record: PersonalBest, metric: Bool) -> String? {
-        guard record.kind == .fastest5K || record.kind == .fastest10K,
+        guard record.kind != .fastestKm, record.kind != .fastestMile,
               let meters = record.kind.distanceMeters, record.value > 0 else { return nil }
         return Formatters.pace(secondsPerMeter: record.value / meters, metric: metric)
     }

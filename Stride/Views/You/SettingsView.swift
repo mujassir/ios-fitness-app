@@ -61,6 +61,8 @@ struct SettingsView: View {
                         goalRow(tab)
                     }
 
+                    RaceGoalRow()
+
                     Toggle("Suggest Higher Goals", isOn: Bindable(model.settings).suggestsGoalIncreases)
                 } header: {
                     Text("Goals")

@@ -67,6 +67,7 @@ final class AppSettings {
         static let bestSleepStreak = "bestSleepStreak"
         static let bestSleepStreakGoalMinutes = "bestSleepStreakGoalMinutes"
         static let personalBests = "personalBests"
+        static let raceGoal = "raceGoal"
         static let yearReviewDismissed = "yearInReviewDismissedYear"
         static let hijriYearReviewDismissed = "yearInReviewDismissedHijriYear"
     }
@@ -358,6 +359,18 @@ final class AppSettings {
         }
     }
 
+    /// The race being trained for, set in You → Goals → Race. One at a time.
+    var raceGoal: RaceGoal? {
+        didSet {
+            guard raceGoal != oldValue else { return }
+            if let raceGoal, let data = try? JSONEncoder().encode(raceGoal) {
+                UserDefaults.standard.set(data, forKey: Keys.raceGoal)
+            } else {
+                UserDefaults.standard.removeObject(forKey: Keys.raceGoal)
+            }
+        }
+    }
+
     /// The Gregorian year whose Year in Review card was closed on Summary.
     var dismissedYearInReview: Int {
         didSet { UserDefaults.standard.set(dismissedYearInReview, forKey: Keys.yearReviewDismissed) }
@@ -554,6 +567,8 @@ final class AppSettings {
         bestSleepStreakGoalMinutes = defaults.integer(forKey: Keys.bestSleepStreakGoalMinutes)
         personalBests = defaults.data(forKey: Keys.personalBests)
             .flatMap { try? JSONDecoder().decode(PersonalBests.self, from: $0) } ?? PersonalBests()
+        raceGoal = defaults.data(forKey: Keys.raceGoal)
+            .flatMap { try? JSONDecoder().decode(RaceGoal.self, from: $0) }
         dismissedYearInReview = defaults.integer(forKey: Keys.yearReviewDismissed)
         dismissedHijriYearInReview = defaults.integer(forKey: Keys.hijriYearReviewDismissed)
         unitSystem = UnitSystem(rawValue: defaults.string(forKey: Keys.units) ?? "") ?? .metric
