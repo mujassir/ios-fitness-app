@@ -170,7 +170,9 @@ struct ActivityBin: Hashable {
             return distanceMeters / Self.length
         }
         if steps > 0 {
-            return (steps * 0.76) / Self.length
+            // Only for telling walk, jog and run apart, so it stays on the
+            // standard stride; distances use the person's own (see `session`).
+            return (steps * ActivityKind.defaultWalkStrideMeters) / Self.length
         }
         return 0
     }
@@ -613,6 +615,7 @@ enum ActivitySessionBuilder {
                 if let session = session(
                     fromBins: group.map { classified[$0].bin },
                     kind: kind,
+                    strideMeters: detection.strideMeters(for: kind),
                     weightKilograms: weightKilograms
                 ) {
                     result.append(session)
@@ -653,6 +656,7 @@ enum ActivitySessionBuilder {
     private static func session(
         fromBins bins: [ActivityBin],
         kind: ActivityKind,
+        strideMeters: Double,
         weightKilograms: Double
     ) -> HealthActivitySession? {
         guard let first = bins.first, let last = bins.last else { return nil }
@@ -667,7 +671,7 @@ enum ActivitySessionBuilder {
                 duration: duration,
                 weightKilograms: weightKilograms
             )
-        let resolvedDistance = distance > 20 ? distance : steps * kind.strideMeters
+        let resolvedDistance = distance > 20 ? distance : steps * strideMeters
         return HealthActivitySession(
             id: UUID(),
             kind: kind,

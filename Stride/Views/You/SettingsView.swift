@@ -4,7 +4,6 @@ struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @State private var goalPeriod: GoalPeriod = .daily
     @State private var isReorderingTabs = false
-    @State private var showsWhatsNew = false
     @State private var showsNoSleepAlert = false
     @State private var isCheckingSleep = false
 
@@ -62,11 +61,38 @@ struct SettingsView: View {
                         goalRow(tab)
                     }
 
+                    RaceGoalRow()
+
                     Toggle("Suggest Higher Goals", isOn: Bindable(model.settings).suggestsGoalIncreases)
                 } header: {
                     Text("Goals")
                 } footer: {
                     Text("Goals are shown for the tabs turned on above. Daily goals fill the rings in Daily view, weekly goals in Week view, and monthly goals in Month view. With Suggest Higher Goals on, Summary offers a goal about 10% higher once you\u{2019}ve met a daily goal on \(GoalSuggestions.raiseDaysNeeded) of the last \(GoalSuggestions.raiseWindow) days. Running and jogging goals start from your last 30 days.")
+                }
+
+                Section {
+                    NavigationLink {
+                        PersonalBestsView()
+                    } label: {
+                        Label {
+                            Text("Personal bests")
+                        } icon: {
+                            Image(systemName: "trophy.fill")
+                                .foregroundStyle(.yellow)
+                        }
+                    }
+                    NavigationLink {
+                        YearInReviewView()
+                    } label: {
+                        Label {
+                            Text("Year in Review")
+                        } icon: {
+                            Image(systemName: "sparkles")
+                                .foregroundStyle(Palette.accent)
+                        }
+                    }
+                } header: {
+                    Text("Highlights")
                 }
 
                 Section("Appearance") {
@@ -103,13 +129,26 @@ struct SettingsView: View {
                     .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
                     .accessibilityLabel("Distance units")
 
-                    Stepper(value: Bindable(model.settings).weightKilograms, in: 30...200, step: 1) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Body weight")
-                            Text(weightLabel)
-                                .foregroundStyle(.secondary)
+                }
+
+                Section {
+                    Toggle("Use weight from Health", isOn: Bindable(model.settings).usesHealthWeight)
+                    if model.settings.weightIsFromHealth {
+                        LabeledContent("Body weight", value: weightLabel(model.settings.weightKilograms))
+                    } else {
+                        Stepper(value: Bindable(model.settings).manualWeightKilograms, in: 30...200, step: 1) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Body weight")
+                                Text(weightLabel(model.settings.manualWeightKilograms))
+                                    .foregroundStyle(.secondary)
+                            }
                         }
                     }
+                    LabeledContent("Walking step length", value: stepLengthLabel)
+                } header: {
+                    Text("Body")
+                } footer: {
+                    Text(bodyFooter)
                 }
 
                 Section {
@@ -157,8 +196,11 @@ struct SettingsView: View {
                     LabeledContent("App", value: "RunCheck")
                     LabeledContent("Platform", value: "iPhone")
                     LabeledContent("Version", value: model.updates.currentVersion)
-                    if !WhatsNew.currentFeatures.isEmpty {
-                        Button("What\u{2019}s New") { showsWhatsNew = true }
+                    NavigationLink("What\u{2019}s New") {
+                        WhatsNewHistoryView()
+                    }
+                    NavigationLink("More from Mujassir") {
+                        MoreAppsView()
                     }
                     if let version = model.updates.availableVersion {
                         Button("Update to \(version)") { model.updates.openAppStore() }
@@ -193,14 +235,6 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("You")
-            .sheet(isPresented: $showsWhatsNew) {
-                WhatsNewView(
-                    features: WhatsNew.currentFeatures,
-                    footnote: WhatsNew.currentFootnote
-                ) {
-                    showsWhatsNew = false
-                }
-            }
             .tint(Palette.accent)
             .alert("No sleep data", isPresented: $showsNoSleepAlert) {
                 Button("Add Anyway") { model.settings.setTab(.sleep, enabled: true) }
@@ -250,12 +284,45 @@ struct SettingsView: View {
 
     /// Goals follow the tabs that are turned on, in their order. Steps shows
     /// when no tab is on, because Summary then falls back to a steps ring.
+    /// Sleep has one goal per night, so it shows under Daily only.
     private var goalTabs: [ActivityTab] {
         let settings = model.settings
         let rings = SummaryRings.shownTabs(settings)
         return settings.tabOrder.filter {
-            rings.contains($0) || ($0 == .sleep && settings.isTabEnabled(.sleep))
+            rings.contains($0)
+                || ($0 == .sleep && settings.isTabEnabled(.sleep) && goalPeriod == .daily)
         }
+    }
+
+    /// What tonight's sleep calls for: the goal, plus extra after an active
+    /// day, plus some of the sleep debt. Tonight is filed under tomorrow.
+    private var tonightsNeed: SleepNeed {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: .now)
+        let tomorrow = calendar.date(byAdding: .day, value: 1, to: today) ?? today
+        return SleepInsights.need(
+            for: tomorrow,
+            nights: model.health.sleepNights,
+            days: model.health.dailyMetrics,
+            goalHours: model.settings.sleepGoalHours
+        )
+    }
+
+    /// "Sleep needed tonight: 9h (+1h sleep debt)".
+    private var sleepNeededText: String {
+        let need = tonightsNeed
+        let total = Formatters.sleepDuration(need.total)
+        var extras: [String] = []
+        if need.activity > 0 {
+            extras.append(String(localized: "+\(Formatters.sleepDuration(need.activity)) active day"))
+        }
+        if need.debt > 0 {
+            extras.append(String(localized: "+\(Formatters.sleepDuration(need.debt)) sleep debt"))
+        }
+        guard !extras.isEmpty else {
+            return String(localized: "Sleep needed tonight: \(total)")
+        }
+        return String(localized: "Sleep needed tonight: \(total) (\(extras.formatted(.list(type: .and))))")
     }
 
     @ViewBuilder
@@ -306,11 +373,16 @@ struct SettingsView: View {
                 in: GoalDefaults.sleepHoursRange,
                 step: GoalDefaults.sleepHoursIncrement
             ) {
-                goalLabel(
-                    String(localized: "Sleep per night"),
-                    Formatters.sleepDuration(model.settings.sleepGoalHours * 3600),
-                    color: Palette.sleep
-                )
+                VStack(alignment: .leading, spacing: 4) {
+                    goalLabel(
+                        String(localized: "Sleep per night"),
+                        Formatters.sleepDuration(model.settings.sleepGoalHours * 3600),
+                        color: Palette.sleep
+                    )
+                    Text(sleepNeededText)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
         case .steps, .summary:
             Stepper(
@@ -387,12 +459,35 @@ struct SettingsView: View {
         return model.health.isAuthorized ? String(localized: "Manage access in Health") : String(localized: "Allow Health access")
     }
 
-    private var weightLabel: String {
+    private func weightLabel(_ kilograms: Double) -> String {
         if model.settings.usesMetric {
-            return String(localized: "\(Int(model.settings.weightKilograms.rounded())) kg")
+            return String(localized: "\(Int(kilograms.rounded())) kg")
         }
-        let pounds = model.settings.weightKilograms * 2.20462
+        let pounds = kilograms * 2.20462
         return String(localized: "\(Int(pounds.rounded())) lb")
+    }
+
+    private var stepLengthLabel: String {
+        let meters = model.settings.walkStrideMeters
+        if model.settings.usesMetric {
+            return String(localized: "\(Int((meters * 100).rounded())) cm")
+        }
+        return String(localized: "\(Int((meters / 0.0254).rounded())) in")
+    }
+
+    private var bodyFooter: String {
+        let settings = model.settings
+        let weight: String = if settings.weightIsFromHealth {
+            String(localized: "Weight is the latest in Apple Health. Turn this off to enter your own.")
+        } else if settings.usesHealthWeight {
+            String(localized: "Apple Health has no weight, so RunCheck uses the one above.")
+        } else {
+            String(localized: "RunCheck uses the weight above for energy.")
+        }
+        let stride: String = settings.healthStepLengthMeters != nil
+            ? String(localized: "Step length is your 30-day average in Apple Health, used for distance from steps.")
+            : String(localized: "Apple Health has no step length yet, so RunCheck uses a standard one. iPhone records it as you walk.")
+        return weight + " " + stride
     }
 }
 

@@ -94,6 +94,16 @@
         }
       }
     },
+    "Jog": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هرولة"
+          }
+        }
+      }
+    },
     "Jogging": {
       "localizations": {
         "ar": {
@@ -124,6 +134,16 @@
         }
       }
     },
+    "Month": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشهر"
+          }
+        }
+      }
+    },
     "Monthly": {
       "localizations": {
         "ar": {
@@ -144,12 +164,62 @@
         }
       }
     },
+    "Open ${tab} for ${period}": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح ${tab} لـ ${period}"
+          }
+        }
+      }
+    },
+    "Open RunCheck": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح RunCheck"
+          }
+        }
+      }
+    },
+    "Open Tab": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح تبويب"
+          }
+        }
+      }
+    },
+    "Opens RunCheck on a tab, showing today, this week or this month.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفتح تطبيق RunCheck على تبويب، ويعرض اليوم أو هالأسبوع أو هالشهر."
+          }
+        }
+      }
+    },
     "Period": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "الفترة"
+          }
+        }
+      }
+    },
+    "Run": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جري"
           }
         }
       }
@@ -174,12 +244,136 @@
         }
       }
     },
+    "Shows today's steps. Tap to open Steps in RunCheck.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعرض خطواتك اليوم. اضغط عشان تفتح الخطوات في RunCheck."
+          }
+        }
+      }
+    },
+    "Sleep": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النوم"
+          }
+        }
+      }
+    },
+    "Step Streak": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سلسلة الخطوات"
+          }
+        }
+      }
+    },
+    "Step streak: %lld days": {
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سلسلة الخطوات: %lld أيام"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سلسلة الخطوات: %lld يوم"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سلسلة الخطوات: يوم واحد"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سلسلة الخطوات: %lld يوم"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سلسلة الخطوات: يومين"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "سلسلة الخطوات: %lld يوم"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Step streak: %lld day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Step streak: %lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Steps": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "الخطوات"
+          }
+        }
+      }
+    },
+    "Steps Today": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطوات اليوم"
+          }
+        }
+      }
+    },
+    "Summary": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الملخص"
+          }
+        }
+      }
+    },
+    "Tab": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التبويب"
           }
         }
       }
@@ -220,6 +414,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "المشي"
+          }
+        }
+      }
+    },
+    "Walking": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشي"
+          }
+        }
+      }
+    },
+    "Week": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأسبوع"
           }
         }
       }

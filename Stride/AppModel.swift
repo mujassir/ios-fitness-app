@@ -4,6 +4,10 @@ import WidgetKit
 @Observable
 @MainActor
 final class AppModel {
+    /// The one model for the app and for Siri and Shortcuts, which can run
+    /// while the app is in the background.
+    static let shared = AppModel()
+
     let health: HealthKitService
     let settings: AppSettings
     let updates = UpdateChecker()
@@ -11,6 +15,18 @@ final class AppModel {
     let selection = StatsSelection()
     /// Deep-link tab raw (`summary` or an `ActivityTab.rawValue`) waiting for MainTabView.
     var pendingOpenTabRaw: String?
+    /// Year in Review results by year, worked out when opened (issue #34).
+    private(set) var yearReviews: [YearInReview.Key: YearInReview] = [:]
+    private(set) var loadingYears: Set<YearInReview.Key> = []
+    /// True while a year of sessions is read for the personal bests.
+    private(set) var isScanningBests = false
+    @ObservationIgnored private var lastBestsScan: Date?
+    /// Links between sleep and movement over the last weeks (issue #39).
+    private(set) var sleepActivityInsights: [SleepActivityInsight] = []
+    /// Estimated race times from the last 8 weeks, worked out with the bests.
+    private(set) var racePredictions: [RacePrediction] = []
+    /// Weekly Running distance and long run for the Running tab's Week view.
+    private(set) var trainingWeeks: [TrainingWeek] = []
 
     init() {
         let settings = AppSettings()
@@ -30,10 +46,177 @@ final class AppModel {
     func refresh() async {
         await health.refreshToday()
         await health.refreshWeek()
+        await refreshBodyMeasurements()
         await health.refreshWorkouts(weightKilograms: settings.weightKilograms)
         await prewarm()
+        settings.recordStepStreak(stepStreak)
+        if !health.sleepNights.isEmpty {
+            settings.recordSleepStreak(sleepStreak)
+        }
         publishWidgetSnapshot()
         considerAppReview()
+        // A year of history is read on its own, so a refresh isn't held up.
+        Task {
+            await updateTrainingWeeks()
+            await updatePersonalBests()
+            await updateSleepActivityInsights()
+        }
+    }
+
+    // MARK: Highlights (issues #34, #35, #39)
+
+    /// How far back the personal bests look each time; older records are kept.
+    static let bestsLookBackYears = 1
+    /// How far back sleep and movement are compared.
+    static let insightsLookBackDays = 90
+
+    /// Reads the last year of sessions and daily totals and updates the
+    /// personal bests. Runs at most once an hour unless `force` is set.
+    func updatePersonalBests(force: Bool = false) async {
+        guard !isScanningBests, health.isAvailable else { return }
+        if !force, let last = lastBestsScan, Date.now.timeIntervalSince(last) < 3600 { return }
+        isScanningBests = true
+        defer { isScanningBests = false }
+        let calendar = Calendar.current
+        let start = calendar.date(
+            byAdding: .year,
+            value: -Self.bestsLookBackYears,
+            to: calendar.startOfDay(for: .now)
+        ) ?? .now
+        let detection = settings.detection
+        let months = await health.historyMonths(
+            from: start,
+            detection: detection,
+            weightKilograms: settings.weightKilograms
+        )
+        let days = await health.historyDays(from: start)
+        guard !Task.isCancelled, detection == settings.detection else { return }
+        let sessions = months.flatMap(\.listedSessions).filter { $0.start >= start }
+        // No data at all (no access, or nothing recorded): keep what's saved.
+        guard !sessions.isEmpty || days.contains(where: \.hasActivity) else { return }
+        let fresh = PersonalBests.compute(sessions: sessions, days: days)
+        settings.personalBests = settings.personalBests.merged(with: fresh, scannedFrom: start)
+        racePredictions = RacePredictions.compute(sessions: sessions)
+        lastBestsScan = .now
+    }
+
+    /// Weekly Running distance over the training block, from the same month
+    /// history the bests read (past months are cached for the launch).
+    func updateTrainingWeeks() async {
+        guard health.isAvailable else { return }
+        let weeks = TrainingWeeks.weekCount(race: settings.raceGoal)
+        let start = TrainingWeeks.firstWeekStart(weeks: weeks)
+        let months = await health.historyMonths(
+            from: start,
+            detection: settings.detection,
+            weightKilograms: settings.weightKilograms
+        )
+        guard !Task.isCancelled else { return }
+        trainingWeeks = TrainingWeeks.compute(sessions: months.flatMap(\.allSessions), weeks: weeks)
+    }
+
+    /// Works out the Year in Review for a year (Gregorian or Hijri) from Health.
+    func loadYearInReview(_ key: YearInReview.Key, force: Bool = false) async {
+        guard health.isAvailable, !loadingYears.contains(key) else { return }
+        guard force || yearReviews[key] == nil else { return }
+        loadingYears.insert(key)
+        defer { loadingYears.remove(key) }
+        let calendar = key.calendar.calendar()
+        let range = YearInReview.range(of: key.year, calendar: calendar)
+        let months = await health.historyMonths(
+            from: range.start,
+            to: range.end,
+            calendar: calendar,
+            detection: settings.detection,
+            weightKilograms: settings.weightKilograms
+        )
+        let days = await health.historyDays(from: range.start)
+        let nights = await health.historyNights(from: range.start)
+        guard !Task.isCancelled else { return }
+        var kindStats: [ActivityKind: ActivityKindStats] = [:]
+        for month in months {
+            for (kind, stats) in month.byKind {
+                kindStats[kind, default: ActivityKindStats()].merge(stats)
+            }
+        }
+        yearReviews[key] = YearInReview.compute(
+            year: key.year,
+            days: days,
+            sessions: months.flatMap(\.listedSessions),
+            kindStats: kindStats,
+            nights: nights,
+            stepGoal: settings.dailyStepGoal,
+            sleepGoalHours: settings.sleepGoalHours,
+            yearCalendar: key.calendar,
+            calendar: calendar
+        )
+    }
+
+    /// Compares sleep with steps and run speed over the last weeks.
+    func updateSleepActivityInsights() async {
+        guard health.isAvailable else { return }
+        let calendar = Calendar.current
+        let start = calendar.date(
+            byAdding: .day,
+            value: -Self.insightsLookBackDays,
+            to: calendar.startOfDay(for: .now)
+        ) ?? .now
+        let nights = await health.historyNights(from: start)
+        guard !nights.isEmpty else {
+            sleepActivityInsights = []
+            return
+        }
+        let days = await health.historyDays(from: start)
+        let months = await health.historyMonths(
+            from: start,
+            detection: settings.detection,
+            weightKilograms: settings.weightKilograms
+        )
+        guard !Task.isCancelled else { return }
+        sleepActivityInsights = SleepActivityInsights.compute(
+            nights: nights,
+            days: days,
+            sessions: months.flatMap(\.listedSessions).filter { $0.start >= start },
+            stepGoal: settings.dailyStepGoal,
+            sleepGoalHours: settings.sleepGoalHours
+        )
+    }
+
+    /// Days in a row at the daily step goal, from the last year of steps.
+    var stepStreak: StepStreak {
+        StepStreak.compute(
+            stepsByDay: Dictionary(
+                health.stepHistory.map { ($0.date, $0.steps) },
+                uniquingKeysWith: +
+            ),
+            goal: settings.dailyStepGoal
+        )
+    }
+
+    /// Nights in a row at the sleep goal, from the nights loaded.
+    var sleepStreak: SleepStreak {
+        SleepStreak.compute(nights: health.sleepNights, goalHours: settings.sleepGoalHours)
+    }
+
+    /// Makes sure Health data is loaded for a Siri or Shortcuts question.
+    /// A load from the last two minutes is reused, along with any Week and
+    /// Month results already worked out; `ranges` are prepared off the main
+    /// thread when they aren't.
+    func loadForIntent(_ ranges: [HealthKitService.DateRange]) async {
+        let recent = health.statsLoadedAt.map { Date.now.timeIntervalSince($0) < 120 } ?? false
+        if !health.hasLoadedStats || !recent {
+            await refreshBodyMeasurements()
+            await health.refreshToday()
+            await health.refreshWorkouts(weightKilograms: settings.weightKilograms)
+        }
+        await health.prepare(ranges, detection: settings.detection, weightKilograms: settings.weightKilograms)
+    }
+
+    /// Reads step length and weight from Health before stats are worked out,
+    /// since both change distances and energy (issue #20).
+    func refreshBodyMeasurements() async {
+        let body = await health.bodyMeasurements()
+        settings.applyHealthBody(stepLengthMeters: body.stepLengthMeters, weightKilograms: body.weightKilograms)
     }
 
     /// Records today's open (once) and asks for a rating when the rules say so.
@@ -211,14 +394,32 @@ final class AppModel {
                 monthlyCompare: monthlyCompare
             )
         }
+        // Sleep isn't an activity ring, so it's built from the nights.
+        let sleepMode = SleepWidget.mode(
+            nights: health.sleepNights,
+            goalHours: settings.sleepGoalHours,
+            today: today,
+            weekStart: weekStart,
+            monthStart: monthStart,
+            weekDays: weekDays,
+            title: ActivityTab.sleep.title,
+            symbol: ActivityTab.sleep.symbol,
+            weekdayLabel: { weekday.string(from: $0) },
+            dayKey: { dayKey.string(from: $0) },
+            calendar: calendar
+        )
+        var streak = stepStreak
+        streak.best = settings.bestStepStreak(for: streak)
         let snapshot = WidgetSnapshot(
             updatedAt: .now,
             usesMetric: settings.usesMetric,
-            enabledTabRaws: settings.orderedEnabledTabs.filter(\.isActivity).map(\.rawValue),
-            modes: modes
+            enabledTabRaws: settings.orderedEnabledTabs.map(\.rawValue),
+            modes: modes + [sleepMode],
+            stepStreak: health.stepHistory.isEmpty ? nil : WidgetStreak(asOf: today, streak: streak)
         )
         WidgetSnapshotStore.save(snapshot)
         WidgetCenter.shared.reloadAllTimelines()
+        ControlCenter.shared.reloadControls(ofKind: "com.mujassir.runcheck.control.steps")
     }
 
     private static func periodStats(from ring: SummaryRings.Ring) -> WidgetPeriodStats {

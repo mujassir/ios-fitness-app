@@ -51,6 +51,14 @@ struct RunCheckEntry: TimelineEntry {
     let snapshot: WidgetSnapshot
     let period: RunCheckWidgetPeriod
     let selectedTabRaws: [String]
+    /// The step streak, when the widget is set to show it.
+    var streak: WidgetStreak? = nil
+
+    /// Days in a row on this entry's date, or nil when not shown or under 2.
+    var streakDays: Int? {
+        guard let days = streak?.current(on: date), days > 1 else { return nil }
+        return days
+    }
 
     var modes: [WidgetDisplayMode] {
         // Non-zero counts first, zeros after — keep relative tab order inside each group.
@@ -95,11 +103,13 @@ struct RunCheckProgressProvider: AppIntentTimelineProvider {
     }
 
     private func entry(for configuration: RunCheckWidgetIntent) -> RunCheckEntry {
-        RunCheckEntry(
+        let snapshot = WidgetSnapshotStore.load() ?? .placeholder
+        return RunCheckEntry(
             date: .now,
-            snapshot: WidgetSnapshotStore.load() ?? .placeholder,
+            snapshot: snapshot,
             period: configuration.resolvedPeriod,
-            selectedTabRaws: configuration.selectedTabRaws
+            selectedTabRaws: configuration.selectedTabRaws,
+            streak: configuration.showStreak == true ? snapshot.stepStreak : nil
         )
     }
 }
@@ -148,14 +158,15 @@ struct RunCheckWidgetView: View {
             } else {
                 switch family {
                 case .systemSmall:
-                    SmallWidgetView(modes: modes, period: entry.period)
+                    SmallWidgetView(modes: modes, period: entry.period, streakDays: entry.streakDays)
                 case .systemMedium:
-                    MediumWidgetView(modes: modes, period: entry.period)
+                    MediumWidgetView(modes: modes, period: entry.period, streakDays: entry.streakDays)
                 case .systemLarge:
                     LargeWidgetView(
                         modes: modes,
                         period: entry.period,
-                        updatedAt: entry.snapshot.updatedAt
+                        updatedAt: entry.snapshot.updatedAt,
+                        streakDays: entry.streakDays
                     )
                 case .accessoryCircular:
                     CircularAccessoryView(mode: modes[0])
@@ -164,7 +175,7 @@ struct RunCheckWidgetView: View {
                 case .accessoryInline:
                     InlineAccessoryView(mode: modes[0])
                 default:
-                    SmallWidgetView(modes: modes, period: entry.period)
+                    SmallWidgetView(modes: modes, period: entry.period, streakDays: entry.streakDays)
                 }
             }
         }

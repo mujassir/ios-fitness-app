@@ -323,6 +323,30 @@ AR = {
     "No sleep recorded for this month.": "ما فيه نوم مسجّل هالشهر.",
     "Sleep comes from Apple Health: an Apple Watch worn to bed, the iPhone Sleep Focus schedule, or another sleep app.":
         "بيانات النوم تجي من تطبيق الصحة: من ساعة Apple Watch تلبسها وقت النوم، أو جدول تركيز النوم في الآيفون، أو أي تطبيق نوم ثاني.",
+    # Sleep tab, issue #32
+    "%lld wake-ups": "مرات الصحيان: %lld",
+    "Hours vs. needed": "نومك مقابل احتياجك",
+    "Sleep needed": "النوم اللي تحتاجه",
+    "Sleep goal": "هدف النوم",
+    "Active day": "يوم نشيط",
+    "Sleep debt": "دين النوم",
+    "Usual %@": "المعتاد %@",
+    "Avg %@": "المعدل %@",
+    "Your usual range": "معدلك المعتاد",
+    "usually %@ to %@": "عادةً من %1$@ إلى %2$@",
+    "Restorative sleep": "النوم المريح",
+    "Deep and REM together": "العميق وحركة العين السريعة مع بعض",
+    "Restorative sleep each night": "النوم المريح كل ليلة",
+    "Naps": "القيلولة",
+    "Naps count toward sleep debt, not toward the night's time asleep.":
+        "القيلولة تنحسب من دين النوم، بس ما تنحسب من مدة نوم الليلة.",
+    "Time short of your goal over the past week, less any extra sleep.":
+        "الوقت اللي نقص عن هدفك خلال الأسبوع اللي فات، بعد ما ننقص منه أي نوم زيادة.",
+    # You → Goals, sleep needed tonight
+    "Sleep needed tonight: %@": "النوم اللي تحتاجه الليلة: %@",
+    "Sleep needed tonight: %@ (%@)": "النوم اللي تحتاجه الليلة: %1$@ (%2$@)",
+    "+%@ active day": "+%@ ليوم نشيط",
+    "+%@ sleep debt": "+%@ دين نوم",
     # What's New 1.4.1
     "New Sleep tab": "تبويب النوم الجديد",
     "See each night’s sleep stages, bedtime, wake-up and time awake. Turn it on in You → Tabs.":
@@ -361,3 +385,235 @@ PLURALS = {
         },
     },
 }
+
+# Siri and Shortcuts (issue #15)
+AR.update({
+    "Steps Today": "خطوات اليوم",
+    "Energy Today": "طاقة اليوم",
+    "Goal Progress": "تقدّم الهدف",
+    "Open Tab": "افتح تبويب",
+    "Tab": "التبويب",
+    "Walking": "المشي",
+    "Walked": "مشيت",
+    "Jog": "هرولة",
+    "Jogged": "هرولت",
+    "Run": "جري",
+    "Ran": "جريت",
+    "Step": "خطوة",
+    "Calories": "السعرات",
+    "today": "اليوم",
+    "this week": "هالأسبوع",
+    "this month": "هالشهر",
+    "No goal set": "ما فيه هدف",
+    "%@": "%@",
+    "%@ · %@": "%1$@ · %2$@",
+    "%@ · %lld%%": "%1$@ · %2$lld%%",
+    "%@ %@: %@, %lld%% of your goal.": "%1$@ %2$@: %3$@، يعني %4$lld%% من هدفك.",
+    "%@ %@: %@. No goal set.": "%1$@ %2$@: %3$@. ما حطيت هدف لها.",
+    "You've taken %@ steps today, %lld%% of your goal.": "مشيت اليوم %1$@ خطوة، يعني %2$lld%% من هدفك.",
+    "You've burned %@ today, %lld%% of your goal.": "حرقت اليوم %1$@، يعني %2$lld%% من هدفك.",
+    "${activity} distance ${period}": "مسافة ${activity} ${period}",
+    "${goal} goal progress ${period}": "تقدّم هدف ${goal} ${period}",
+    "Open ${tab} for ${period}": "افتح ${tab} لـ ${period}",
+    "Open RunCheck to set it up and allow Apple Health.": "افتح تطبيق RunCheck عشان تجهزه وتسمح له يقرأ من تطبيق الصحة.",
+    "RunCheck needs access to Apple Health. Open RunCheck to allow it.": "تطبيق RunCheck يحتاج يوصل لتطبيق الصحة. افتحه واسمح له.",
+    "RunCheck can't read any steps or workouts from Apple Health. Open RunCheck to turn on access.": "تطبيق RunCheck ما يقدر يقرأ أي خطوات أو تمارين من تطبيق الصحة. افتحه وشغّل الوصول.",
+    "Opens RunCheck on a tab, showing today, this week or this month.": "يفتح تطبيق RunCheck على تبويب، ويعرض اليوم أو هالأسبوع أو هالشهر.",
+    "Returns how far along you are with a daily, weekly or monthly goal, as a percentage.": "يعطيك وين وصلت في هدفك اليومي أو الأسبوعي أو الشهري، كنسبة مئوية.",
+    "Returns how far you walked, jogged or ran today, this week or this month.": "يعطيك كم مشيت أو هرولت أو جريت اليوم أو هالأسبوع أو هالشهر.",
+    "Returns how many steps you've taken today, from Health.": "يعطيك كم خطوة مشيت اليوم، من تطبيق الصحة.",
+    "Returns the active energy you've burned today, in kilocalories.": "يعطيك الطاقة النشطة اللي حرقتها اليوم، بالسعرات.",
+})
+
+# Siri phrases, written to Stride/Resources/AppShortcuts.xcstrings. Every
+# phrase in RunCheckShortcuts needs one, with ${applicationName} kept.
+SHORTCUT_PHRASES = {
+    "How many steps have I taken in ${applicationName}": "كم خطوة مشيت في ${applicationName}",
+    "My steps in ${applicationName}": "خطواتي في ${applicationName}",
+    "${applicationName} steps today": "خطوات اليوم في ${applicationName}",
+    "Steps today in ${applicationName}": "كم خطوة اليوم في ${applicationName}",
+    "${applicationName} ${activity} distance": "مسافة ${activity} في ${applicationName}",
+    "How far have I been ${activity} in ${applicationName}": "كم مسافة ${activity} في ${applicationName}",
+    "${applicationName} goal progress": "تقدّم هدفي في ${applicationName}",
+    "How close am I to my goal in ${applicationName}": "كم باقي على هدفي في ${applicationName}",
+    "${applicationName} ${goal} goal": "هدف ${goal} في ${applicationName}",
+    "${applicationName} goal progress ${period}": "تقدّم هدفي ${period} في ${applicationName}",
+    "${applicationName} energy today": "طاقة اليوم في ${applicationName}",
+    "How many calories have I burned in ${applicationName}": "كم سعرة حرقت في ${applicationName}",
+    "Open ${tab} in ${applicationName}": "افتح ${tab} في ${applicationName}",
+    "Show ${tab} in ${applicationName}": "وريني ${tab} في ${applicationName}",
+}
+
+# Step streak (issue #22)
+AR.update({
+    "Best": "الأفضل",
+    "Step streak": "سلسلة الخطوات",
+    "Step Streak": "سلسلة الخطوات",
+    "Goal met today. Keep it going tomorrow.": "حققت هدفك اليوم. كمّل بكرة.",
+    "Reach %@ steps today to keep it going.": "امشِ %@ خطوة اليوم عشان تكمّل السلسلة.",
+    "Reach %@ steps today to start a streak.": "امشِ %@ خطوة اليوم عشان تبدأ سلسلة.",
+})
+PLURALS.update({
+    "%lld days": {
+        "en": {"one": "%lld day", "other": "%lld days"},
+        "ar": {
+            "zero": "%lld يوم",
+            "one": "يوم واحد",
+            "two": "يومين",
+            "few": "%lld أيام",
+            "many": "%lld يوم",
+            "other": "%lld يوم",
+        },
+    },
+    "Step streak: %lld days": {
+        "en": {"one": "Step streak: %lld day", "other": "Step streak: %lld days"},
+        "ar": {
+            "zero": "سلسلة الخطوات: %lld يوم",
+            "one": "سلسلة الخطوات: يوم واحد",
+            "two": "سلسلة الخطوات: يومين",
+            "few": "سلسلة الخطوات: %lld أيام",
+            "many": "سلسلة الخطوات: %lld يوم",
+            "other": "سلسلة الخطوات: %lld يوم",
+        },
+    },
+})
+
+# Sleep streak (issue #32)
+AR.update({
+    "Sleep streak": "سلسلة النوم",
+    "Last night met your goal. Keep it going tonight.": "البارحة حققت هدفك. كمّل الليلة.",
+    "Last night was short of %@. Sleep %@ tonight to start again.":
+        "البارحة نمت أقل من %1$@. نام %2$@ الليلة عشان تبدأ من جديد.",
+    "Last night isn't in Health yet. Your streak stands until it is.":
+        "نوم البارحة ما وصل تطبيق الصحة للحين. سلسلتك محفوظة لين يوصل.",
+    "Sleep %@ tonight to start a streak.": "نام %@ الليلة عشان تبدأ سلسلة.",
+})
+PLURALS.update({
+    "%lld nights": {
+        "en": {"one": "%lld night", "other": "%lld nights"},
+        "ar": {
+            "zero": "%lld ليلة",
+            "one": "ليلة وحدة",
+            "two": "ليلتين",
+            "few": "%lld ليالي",
+            "many": "%lld ليلة",
+            "other": "%lld ليلة",
+        },
+    },
+})
+
+# Sleep in the Home Screen widget (issue #32)
+AR.update({
+    "No sleep recorded": "ما فيه نوم مسجّل",
+    "%@ a night of %@": "%1$@ بالليلة من %2$@",
+})
+
+# Step length and weight from Health (issue #20) and What's New 1.5.0
+AR.update({
+    "%lld cm": "%lld سم",
+    "%lld in": "%lld إنش",
+    "Body": "الجسم",
+    "Use weight from Health": "استخدم وزنك من تطبيق الصحة",
+    "Walking step length": "طول خطوة المشي",
+    "Weight is the latest in Apple Health. Turn this off to enter your own.": "الوزن هو آخر وزن في تطبيق الصحة. طفّ هذا الخيار إذا تبي تدخل وزنك بنفسك.",
+    "Apple Health has no weight, so RunCheck uses the one above.": "ما فيه وزن في تطبيق الصحة، عشان كذا تطبيق RunCheck يستخدم الوزن اللي فوق.",
+    "RunCheck uses the weight above for energy.": "تطبيق RunCheck يستخدم الوزن اللي فوق لحساب الطاقة.",
+    "Step length is your 30-day average in Apple Health, used for distance from steps.": "طول الخطوة هو معدلك آخر 30 يوم في تطبيق الصحة، ونستخدمه نحسب المسافة من خطواتك.",
+    "Apple Health has no step length yet, so RunCheck uses a standard one. iPhone records it as you walk.": "ما فيه طول خطوة في تطبيق الصحة للحين، عشان كذا نستخدم طول عادي. الآيفون يسجّله وأنت تمشي.",
+    "Ask Siri": "اسأل Siri",
+    "Ask Siri for your steps, distance, energy or goal progress, or use them in Shortcuts. Try “How many steps have I taken in RunCheck”.": "اسأل Siri عن خطواتك أو مسافتك أو طاقتك أو وين وصلت في هدفك، أو استخدمها في الاختصارات. جرّب «كم خطوة مشيت في RunCheck».",
+    "Step streaks": "سلاسل الخطوات",
+    "Summary counts the days in a row you reach your step goal, and your best streak. Widgets can show it too.": "الملخص يحسب كم يوم ورا بعض وصلت فيه هدف خطواتك، وأفضل سلسلة لك. والودجت تقدر تعرضها بعد.",
+    "Your step length and weight": "طول خطوتك ووزنك",
+    "Distance from steps now uses your step length from Apple Health, and energy uses your latest weight. Change it in You → Body.": "المسافة من الخطوات صارت تستخدم طول خطوتك من تطبيق الصحة، والطاقة تستخدم آخر وزن لك. غيّرها من إعداداتي ← الجسم.",
+    "To show your streak on a widget, touch and hold the widget, tap Edit Widget, and turn on Step Streak.": "عشان تعرض السلسلة في الودجت، اضغط مطولاً على الودجت، واختر تعديل الودجت، وشغّل سلسلة الخطوات.",
+})
+
+# Personal bests (#35), Year in Review (#34), sleep and activity (#39)
+AR.update({
+    "Highlights": "أبرز الإنجازات",
+    "Personal best": "أفضل رقم لك",
+    "Personal bests": "أفضل أرقامك",
+    "Personal bests set": "أرقام قياسية جديدة",
+    "Days and weeks": "الأيام والأسابيع",
+    "Fastest km": "أسرع كيلو",
+    "Fastest mile": "أسرع ميل",
+    "Fastest 5 km": "أسرع ٥ كم",
+    "Fastest 10 km": "أسرع ١٠ كم",
+    "Longest run": "أطول جري",
+    "Longest jog": "أطول هرولة",
+    "Longest walk": "أطول مشي",
+    "Most steps in a day": "أكثر خطوات في يوم",
+    "Most steps in a week": "أكثر خطوات في أسبوع",
+    "Most distance in a day": "أطول مسافة في يوم",
+    "No personal bests yet. They appear here once Apple Health has walks, jogs or runs.":
+        "ما عندك أرقام قياسية للحين. بتطلع هنا أول ما يصير في تطبيق الصحة مشي أو هرولة أو جري.",
+    "From your sessions and daily totals in Apple Health over the last year. Records stay on this iPhone, so older ones are kept. Fastest times come from runs and jogs.":
+        "من جلساتك ومجاميعك اليومية في تطبيق الصحة خلال آخر سنة. الأرقام تنحفظ على هذا الآيفون، فالقديمة ما تضيع. أسرع الأوقات تنحسب من الجري والهرولة.",
+    "Reading a year of Health data…": "نقرأ بيانات سنة من تطبيق الصحة…",
+    "Year": "السنة",
+    "Year in Review": "ملخص السنة",
+    "Your %@": "سنتك %@",
+    "Your %@ in review": "ملخص سنتك %@",
+    "Steps, distance, best month and personal bests.": "خطواتك ومسافتك وأفضل شهر وأرقامك القياسية.",
+    "That's %@ steps a day on average.": "يعني معدلك %@ خطوة باليوم.",
+    "Active days": "أيام النشاط",
+    "Step goal met": "حققت هدف الخطوات",
+    "Sleep goal met": "حققت هدف النوم",
+    "days": "يوم",
+    "Walking, jogging and running": "المشي والهرولة والجري",
+    "Sessions: %lld": "الجلسات: %lld",
+    "Best month": "أفضل شهر",
+    "Most active day": "أنشط يوم",
+    "%@ steps on average": "معدل %@ خطوة",
+    "Longest step streak": "أطول سلسلة خطوات",
+    "No activity recorded in %@.": "ما فيه نشاط مسجّل في %@.",
+    "The Year in Review comes from steps, walks, jogs, runs and sleep in Apple Health.":
+        "ملخص السنة مأخوذ من خطواتك ومشيك وهرولتك وجريك ونومك في تطبيق الصحة.",
+    "Close": "سكّر",
+    "Sleep and activity": "النوم والنشاط",
+    "On days you reach your step goal, you sleep %@ longer that night.":
+        "في الأيام اللي توصل فيها هدف خطواتك، تنام %@ أكثر في ليلتها.",
+    "On days you reach your step goal, you sleep %@ less that night.":
+        "في الأيام اللي توصل فيها هدف خطواتك، تنام %@ أقل في ليلتها.",
+    "After nights at your sleep goal, you take %@ more steps the next day.":
+        "بعد الليالي اللي توصل فيها هدف نومك، تمشي %@ خطوة زيادة اليوم اللي بعده.",
+    "After nights at your sleep goal, you take %@ fewer steps the next day.":
+        "بعد الليالي اللي توصل فيها هدف نومك، تمشي %@ خطوة أقل اليوم اللي بعده.",
+    "Your runs and jogs are %@ faster after nights at your sleep goal.":
+        "جريك وهرولتك أسرع بـ %@ بعد الليالي اللي توصل فيها هدف نومك.",
+    "Your runs and jogs are %@ slower after nights at your sleep goal.":
+        "جريك وهرولتك أبطأ بـ %@ بعد الليالي اللي توصل فيها هدف نومك.",
+    "From the last %lld days in Apple Health. A link isn't always the cause.":
+        "من آخر %lld يوم في تطبيق الصحة. الارتباط مو دايم يعني إنه السبب.",
+})
+
+# What’s New 1.5.5 and 1.5.1, and the What's New list in You
+AR.update({
+    "Version %@ (this version)": "الإصدار %@ (هذا الإصدار)",
+    "Your fastest km, 5 km and 10 km, longest run, jog and walk, and best step days and weeks. Sessions that set a record get a trophy.":
+        "أسرع كيلو و٥ كم و١٠ كم، وأطول جري وهرولة ومشي، وأفضل أيامك وأسابيعك بالخطوات. والجلسة اللي تسجّل رقم قياسي تاخذ كأس.",
+    "Your year in steps, distance, sessions, best month, streaks and sleep. Share it as a card, or look back at last year.":
+        "سنتك بالخطوات والمسافة والجلسات وأفضل شهر والسلاسل والنوم. شاركها كبطاقة، أو ارجع وشوف السنة اللي قبل.",
+    "The Sleep tab shows how your sleep links to your steps and run speed over the last 90 days.":
+        "تبويب النوم يوريك كيف نومك مرتبط بخطواتك وسرعة جريك خلال آخر ٩٠ يوم.",
+    "Find Personal bests and Year in Review in You → Highlights. In December and January, Summary shows your year too. With the Hijri calendar, it also shows your Hijri year as it ends.":
+        "تلقى أفضل أرقامك وملخص السنة في إعداداتي ← أبرز الإنجازات. وفي ديسمبر ويناير، الملخص يعرض لك سنتك بعد. وإذا كان جوالك على التقويم الهجري، يعرض لك سنتك الهجرية بعد في آخرها.",
+    "Sleep needed tonight": "النوم اللي تحتاجه الليلة",
+    "Your sleep goal, plus a little more after an active day and half your sleep debt. See it in Sleep and in You → Goals.":
+        "هدف نومك، وزيادة بسيطة بعد يوم نشيط، ونص دين النوم. تلقاه في النوم وفي إعداداتي ← الأهداف.",
+    "More accurate nights": "ليالي أدق",
+    "Naps are kept apart from your main sleep, one source is used when two record the same night, and new cards show naps, restorative sleep and sleep debt.":
+        "القيلولة تنحسب بعيد عن نومك الأساسي، ولو مصدرين سجلوا نفس الليلة ناخذ من واحد بس، وفيه بطاقات جديدة للقيلولة والنوم المريح ودين النوم.",
+    "Sleep streaks and widgets": "سلاسل النوم والودجت",
+    "See the nights in a row you reach your sleep goal, and add a Sleep widget with last night or your average night.":
+        "شوف كم ليلة ورا بعض حققت هدف نومك، وأضف ودجت النوم يعرض ليلة أمس أو معدل ليلتك.",
+})
+
+# Year in Review in the Hijri calendar
+AR.update({
+    "Gregorian": "ميلادي",
+    "Hijri": "هجري",
+    "Calendar": "التقويم",
+    "%@ AH": "%@ هـ",
+})

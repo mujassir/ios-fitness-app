@@ -15,8 +15,10 @@ This page lists everything in the app as of November 2026, including the changes
 - [Sleep](#sleep)
 - [Sessions](#sessions)
 - [Session detail](#session-detail)
+- [Highlights](#highlights)
 - [You (settings)](#you-settings)
 - [Health access](#health-access)
+- [Siri and Shortcuts](#siri-and-shortcuts)
 - [App updates](#app-updates)
 - [Speed and loading](#speed-and-loading)
 - [Colours](#colours)
@@ -71,6 +73,7 @@ The day and week chips take the colour of the tab you're on.
 
 - **Rings**: one ring per tab that's on (Running, Jogging, Walk, Steps, Energy), one inside the other. Each fills against its own goal for the period (daily goal in Daily, weekly in Week, monthly in Month). A ring with nothing in it is hidden. Next to the rings, each kind shows its value and goal, such as "9.85 km of 3.00 km".
 - **Totals**: distance, steps, energy and time for the day, week or month.
+- **Step streak** (Daily, today): days in a row that met the daily step goal, and the best streak. Today doesn't break the streak until the day ends; it adds a day once the goal is met. Days are read from the last year of steps, and the best is remembered beyond that. Changing the daily step goal starts the best over. The card is hidden while Health returns no data. Home Screen widgets can show it as a flame and a number: edit the widget and turn on **Step Streak**.
 - **Activity cards**: one card each for Walk, Jogging and Running, with distance, time, average speed and energy. A card only shows when that kind has at least one session. It says "N sessions" only when there's more than one.
   - Tap a card with one session to open that session's detail.
   - Tap a card with several sessions to open the list of them.
@@ -174,17 +177,43 @@ Tap a session to open it:
   Sleep has one goal, hours per night (8 h by default, 4–12 h in 15-minute steps). Week and Month compare the average night with it.
 
 - **Appearance**: **System** (the default, follows the iPhone), **Light** or **Dark**. Alerts and sheets follow it too.
-- **Units**: kilometres or miles, and body weight (used to estimate energy).
+- **Units**: kilometres or miles.
+- **Body**: **Use weight from Health** (on by default) uses the latest weight in Apple Health to estimate energy. Turn it off, or have no weight in Health, and the weight you set here is used. **Walking step length** is your 30-day average from Apple Health (the standard 76 cm when Health has none). It turns steps into distance when Health has steps but no distance; it doesn't change how walk, jog and run are told apart. A walk goal you never set follows it (4,000 steps' worth).
 - **Pace**: the speeds where jogging and running start.
 - **Sessions**: for walk, jog and run, the minimum session length and the join window.
 - **Apple Health**: whether Health is available, whether access is set up, and a button to allow access or manage it in the Health app.
-- **About**: version, **Check for Updates** (or **Update to x.y** when a newer version is out), Privacy Policy and Support.
+- **About**: version, **What’s New** (the new features in every version, newest first), **Check for Updates** (or **Update to x.y** when a newer version is out), Privacy Policy and Support.
+
+## Highlights
+
+- **Personal bests** (You → Highlights): fastest km (or mile in miles), 5 km and 10 km from runs and jogs; longest run, jog and walk; most steps in a day and in a week; most distance in a day. Worked out from the last year of Health data at most once an hour, and kept on the iPhone so older records stay. A session that set one shows a trophy in its list and a **Personal best** card in its detail.
+- **Year in Review** (a Summary card in December and January, and You → Highlights; with a Hijri calendar on the iPhone, a Gregorian / Hijri switch and a second Summary card for the Hijri year in Dhu al-Hijjah and Muharram): steps, distance, energy, active days, days at the step goal, each kind's sessions, distance and time, the longest run, best month, most active weekday, longest step streak, personal bests set that year, and sleep (average night, nights at the goal). Pick this year or last year, and share it as a card. Closing a Summary card hides it for that year. Dates and month names follow the review's calendar.
+- **Sleep and activity** (Sleep tab): compares the last 90 days of sleep with movement: sleep after days at the step goal, steps the day after nights at the sleep goal, and run and jog speed after nights at the sleep goal. Each one shows only with at least 5 days (3 runs or jogs) on each side and a clear difference.
 
 ## Health access
 
 - On first launch, RunCheck explains what it reads and asks for Health access.
 - If access is missing later (for example the categories were turned off, or the sheet was dismissed), RunCheck asks again on launch. If Health still returns no data at all, it shows **No Health data** with **Open Health**, **Try Again** and **Not Now**. iOS doesn't tell apps which read permissions were denied, so "no data at all" is the signal.
 - Stats refresh when the app comes back from the background, and when you pull down to refresh. HealthKit background delivery refreshes step totals when Health gets new data.
+
+## Siri and Shortcuts
+
+RunCheck answers fitness questions in Siri, Spotlight and the Shortcuts app with no setup. The numbers are the same ones the Summary tab and the widgets show.
+
+| Action | Returns | Try saying |
+|---|---|---|
+| Steps Today | Steps today (number) | "How many steps have I taken in RunCheck" |
+| Distance | Walking, jogging or running distance today, this week or this month (km or mi, from You → Units) | "RunCheck walking distance" |
+| Goal Progress | Percent of the steps, walk, jog, run or energy goal for Daily, Weekly or Monthly | "RunCheck goal progress" |
+| Energy Today | Active energy today (kcal) | "RunCheck energy today" |
+| Open Tab | Opens a tab on today, this week or this month (a tab that's off opens Summary) | "Open Walk in RunCheck" |
+
+- Siri speaks the answer and shows a card with a ring, for example "You've taken 6,240 steps today, 62% of your goal." A distance with no goal for that period says "No goal set."
+- Each action returns its value, so Shortcuts automations can use it.
+- Health data needs the iPhone unlocked, so Siri asks to unlock first.
+- If RunCheck hasn't been set up, or Health access is missing or returns no data, the action asks to open RunCheck instead of answering zero.
+- A load from the last two minutes is reused, and so are the Week and Month results the app has already worked out, so answers are quick.
+- The phrases and answers are in English and Arabic.
 
 ## App updates
 
@@ -195,7 +224,7 @@ Tap a session to open it:
 ## Speed and loading
 
 - Week and Month results are worked out once and cached, so going back to Month is instant.
-- This week and this month are prepared in the background after Health data loads, and again after you change a setting that affects the stats (pace, session lengths, body weight).
+- This week and this month are prepared in the background after Health data loads, and again after you change a setting that affects the stats (pace, session lengths, body weight, step length).
 - If a period isn't ready yet, a small loading card shows instead of an empty screen.
 - Only the tab on screen is built, which keeps switching tabs quick.
 

@@ -2,6 +2,77 @@
 
 What's entered in App Store Connect (app ID 6838771772), so it can be reused for later versions.
 
+## Version 1.6.0
+
+### What's New
+
+Training for a race? Set it in RunCheck and follow your running up to race day.
+
+• Race goal: add your race in You → Goals with its date, distance and goal time. The Running tab counts down the days and shows your goal pace
+• Race times: Personal bests now include your fastest half marathon and marathon, with estimated 5 km, 10 km, half and marathon times from your last 8 weeks
+• Running each week: the Running tab's Week view shows your running each week and your long run, against your weekly goal
+• Control Center: add RunCheck to Control Center or the Action button to see today's steps or open a tab
+
+### Build and release
+
+- Not built yet. No new Health data types and no new permissions. Arabic What's New: `metadata-ar.md`.
+
+## Version 1.5.6
+
+### What's New
+
+• More from Mujassir: find my other apps, Cassette (offline music player) and Offload (move videos to the cloud), in You → About. Tap one to see it on the App Store without leaving RunCheck
+• Small fixes and improvements
+
+### Build and release
+
+- Build **1.5.6 (1)**, uploaded 14 December 2026 (commit 1e35bca). Arabic What's New: `metadata-ar.md`. Review notes: `review-notes.md` (1.5.6).
+
+## Version 1.5.5
+
+### What's New
+
+See your personal bests, look back on your year, and find out how your sleep and movement are linked.
+
+• Personal bests: your fastest km, 5 km and 10 km, longest run, jog and walk, and best step days and weeks. Sessions that set a record get a trophy
+• Year in Review: your year in steps, distance, sessions, best month, streaks and sleep. Share it as a card, or look back at last year. Summary shows it in December and January, and at the end of the Hijri year when your iPhone uses the Hijri calendar
+• Sleep and activity: the Sleep tab shows how your sleep links to your steps and run speed over the last 90 days
+• What's New: see every version's new features any time in You → About
+
+### Build and release
+
+- Build **1.5.5 (2)** (issues #34, #35, #39; build 2 adds the Hijri year to Year in Review). Don't use build 1. Arabic What's New: `metadata-ar.md`.
+
+## Version 1.5.1
+
+### What's New
+
+RunCheck now works out how much sleep you need tonight, and widgets can show your sleep.
+
+• More accurate nights: naps are kept apart from your main sleep, one source is used when your Apple Watch and another app both record a night, and only wake-ups of 2 minutes or more count
+• Sleep needed tonight: your sleep goal, plus a little more after an active day and half your sleep debt. See it in Sleep and in You → Goals
+• New sleep cards: your asleep timeline, naps, restorative sleep, sleep debt, and each stage against your usual range
+• Sleep streak: the nights in a row you reach your sleep goal, and your best
+• Week and Month: each night's bar shows Deep, Core and REM
+• Widgets: a new Sleep option shows last night against your goal, or your average night this week or month
+
+### Build and release
+
+- Build **1.5.1 (2)** (issue #33, sleep from #32), built at 1a264ef. Don't use 1.5.1 (1): it lacks the sleep widget and streaks from 2 in a row. Arabic What's New: `metadata-ar.md`. Review notes: `review-notes.md` (1.5.1).
+
+## Version 1.5.0
+
+### What's New
+
+Ask Siri for your steps, distance, energy or goal progress. Try "How many steps have I taken in RunCheck", or use RunCheck in Shortcuts.
+
+• Step streaks: Summary counts the days in a row you reach your step goal, and shows your best streak. Widgets can show it too
+• Your step length and weight: distance from steps now uses your walking step length from Apple Health, and energy uses your latest weight. Change it in You → Body
+
+### Build and release
+
+- Build **1.5.0 (1)** (issue #31: Siri #15, step streaks #22, step length and weight #20). Arabic What's New: `metadata-ar.md`. Review notes: `review-notes.md` (1.5.0).
+
 ## Version 1.4.1
 
 ### What's New

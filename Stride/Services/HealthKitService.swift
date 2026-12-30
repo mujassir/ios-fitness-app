@@ -11,6 +11,8 @@ final class HealthKitService {
     var todayDistanceMeters = 0.0
     var todayCalories = 0.0
     var weeklySteps: [DailyStepCount] = []
+    /// Steps per day for the last year (oldest first), for the step streak.
+    private(set) var stepHistory: [DailyStepCount] = []
     var dailyMetrics: [HealthDaySummary] = []
     /// Nights of sleep keyed by the day they end on.
     private(set) var sleepNights: [Date: SleepNight] = [:]
@@ -31,6 +33,9 @@ final class HealthKitService {
     /// ready, so a reload doesn't swap the stats for a loader.
     @ObservationIgnored private var staleDetectionCache: [RangeKey: ActivityDetectionResult] = [:]
     @ObservationIgnored private var allowsStaleResults = true
+    /// Months older than the loaded data, worked out for Personal bests and
+    /// the Year in Review. Kept for the launch: past months don't change.
+    @ObservationIgnored private var historyCache: [RangeKey: ActivityDetectionResult] = [:]
     @ObservationIgnored private var comparisonCache: [ComparisonKey: (value: PeriodComparison?, madeAt: Date)] = [:]
     @ObservationIgnored private var dataGeneration = 0
     /// Changes when new data loads or a background preparation finishes, so
@@ -42,6 +47,9 @@ final class HealthKitService {
     var lastError: String?
     /// True once stats have been read from Health at least once this launch.
     private(set) var hasLoadedStats = false
+    /// When stats were last read from Health, so Siri and Shortcuts can reuse
+    /// a recent load instead of reading everything again.
+    @ObservationIgnored private(set) var statsLoadedAt: Date?
     private var loadedFrom: Date = .distantFuture
 
     var isAvailable: Bool {
@@ -59,6 +67,9 @@ final class HealthKitService {
         ]
         types.insert(HKQuantityType(.appleExerciseTime))
         types.insert(HKCategoryType(.sleepAnalysis))
+        // Issue #20: the person's own step length and weight.
+        types.insert(HKQuantityType(.walkingStepLength))
+        types.insert(HKQuantityType(.bodyMass))
         return types
     }
 
@@ -122,7 +133,7 @@ final class HealthKitService {
 
     /// HealthKit never reveals whether read access was granted, so "authorized"
     /// here means the person has already answered the Health permission sheet.
-    private func updateAuthorizationStatus() async {
+    func updateAuthorizationStatus() async {
         guard isAvailable else {
             isAuthorized = false
             return
@@ -154,9 +165,26 @@ final class HealthKitService {
         todayCalories = await energy
     }
 
+    /// Days of step totals kept for the streak: a year, plus today.
+    static let stepHistoryDays = 366
+
     func refreshWeek() async {
         guard isAvailable else { return }
-        weeklySteps = await dailySteps(days: 7)
+        // One daily-total query covers the streak's year and the last week.
+        var history = await dailySteps(days: Self.stepHistoryDays)
+        #if DEBUG
+        // Launch with -RunCheckDemoSteps to see the step streak without data.
+        if !history.contains(where: { $0.steps > 0 }),
+           ProcessInfo.processInfo.arguments.contains("-RunCheckDemoSteps") {
+            history = Self.demoStepHistory()
+        }
+        if !history.contains(where: { $0.steps > 0 }), DemoActivity.isOn, let first = history.first?.date {
+            let end = Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: .now)) ?? .now
+            history = DemoActivity.days(from: first, to: end).map { DailyStepCount(date: $0.date, steps: $0.steps) }
+        }
+        #endif
+        stepHistory = history
+        weeklySteps = Array(history.suffix(7))
     }
 
     func refreshWorkouts(weightKilograms _: Double = 70, covering: Date? = nil) async {
@@ -185,6 +213,7 @@ final class HealthKitService {
         preparedVersion += 1
         loadedFrom = origin
         hasLoadedStats = true
+        statsLoadedAt = .now
         if dailyMetrics.contains(where: { $0.hasActivity }) || !rawBins.isEmpty || !rawWorkouts.isEmpty {
             lastError = nil
         }
@@ -589,10 +618,10 @@ final class HealthKitService {
         return text
     }
 
-    private func fetchWorkouts(from start: Date) async -> [HKWorkout] {
+    private func fetchWorkouts(from start: Date, to end: Date = .now) async -> [HKWorkout] {
         let predicate = HKQuery.predicateForSamples(
             withStart: start,
-            end: .now,
+            end: end,
             options: .strictStartDate
         )
 
@@ -611,14 +640,14 @@ final class HealthKitService {
 
     /// Sleep records from 6 pm the evening before `start`, so the first
     /// night is whole.
-    private func fetchSleepSamples(from start: Date) async -> [SleepSample] {
+    private func fetchSleepSamples(from start: Date, to end: Date = .now) async -> [SleepSample] {
         let calendar = Calendar.current
         let from = calendar.date(
             byAdding: .hour,
             value: SleepNightBuilder.dayBoundaryHour - 24,
             to: calendar.startOfDay(for: start)
         ) ?? start
-        let predicate = HKQuery.predicateForSamples(withStart: from, end: .now, options: [])
+        let predicate = HKQuery.predicateForSamples(withStart: from, end: end, options: [])
 
         return await withCheckedContinuation { continuation in
             let query = HKSampleQuery(
@@ -629,7 +658,15 @@ final class HealthKitService {
             ) { _, samples, _ in
                 let result: [SleepSample] = (samples as? [HKCategorySample] ?? []).compactMap { sample in
                     guard let stage = Self.sleepStage(sample.value) else { return nil }
-                    return SleepSample(start: sample.startDate, end: sample.endDate, stage: stage)
+                    let revision = sample.sourceRevision
+                    let isWatch = revision.productType?.hasPrefix("Watch") == true
+                        || sample.device?.model == "Watch"
+                    return SleepSample(
+                        start: sample.startDate,
+                        end: sample.endDate,
+                        stage: stage,
+                        source: SleepSource(id: revision.source.bundleIdentifier, isWatch: isWatch)
+                    )
                 }
                 continuation.resume(returning: result)
             }
@@ -649,10 +686,10 @@ final class HealthKitService {
         }
     }
 
-    private func fetchDailyMetrics(from start: Date) async -> [HealthDaySummary] {
+    private func fetchDailyMetrics(from start: Date, to limit: Date? = nil) async -> [HealthDaySummary] {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: .now)
-        let end = calendar.date(byAdding: .day, value: 1, to: today) ?? today
+        let end = limit ?? calendar.date(byAdding: .day, value: 1, to: today) ?? today
         async let steps = dailySums(.stepCount, unit: .count(), from: start, to: end)
         async let distance = dailySums(.distanceWalkingRunning, unit: .meter(), from: start, to: end)
         async let energy = dailySums(.activeEnergyBurned, unit: .kilocalorie(), from: start, to: end)
@@ -678,13 +715,18 @@ final class HealthKitService {
             guard let next = calendar.date(byAdding: .day, value: 1, to: cursor) else { break }
             cursor = next
         }
+        #if DEBUG
+        if DemoActivity.isOn, !days.contains(where: \.hasActivity) {
+            return DemoActivity.days(from: start, to: end)
+        }
+        #endif
         return days
     }
 
-    private func fetchActivityBins(from start: Date) async -> [ActivityBin] {
+    private func fetchActivityBins(from start: Date, to limit: Date? = nil) async -> [ActivityBin] {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: .now)
-        let end = calendar.date(byAdding: .day, value: 1, to: today) ?? Date.now
+        let end = limit ?? calendar.date(byAdding: .day, value: 1, to: today) ?? Date.now
         let speedUnit = HKUnit.meter().unitDivided(by: .second())
 
         async let steps = intervalValues(.stepCount, unit: .count(), options: .cumulativeSum, from: start, to: end)
@@ -705,6 +747,11 @@ final class HealthKitService {
             .union(walkMap.keys)
             .union(runMap.keys)
 
+        #if DEBUG
+        if starts.isEmpty, DemoActivity.isOn {
+            return DemoActivity.bins(from: start, to: end)
+        }
+        #endif
         return starts.sorted().compactMap { startDate in
             let bin = ActivityBin(
                 start: startDate,
@@ -810,6 +857,65 @@ final class HealthKitService {
         }
     }
 
+    #if DEBUG
+    /// A year of made-up daily steps: a 9-day streak running into today
+    /// (today not yet met) and a longer best run earlier on.
+    static func demoStepHistory(now: Date = .now) -> [DailyStepCount] {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: now)
+        return (0..<stepHistoryDays).reversed().compactMap { daysAgo in
+            guard let day = calendar.date(byAdding: .day, value: -daysAgo, to: today) else { return nil }
+            let steps: Int = switch daysAgo {
+            case 0: 6_480
+            case 1...9: 10_400 + (daysAgo * 437) % 2_600
+            case 10: 3_900
+            case 40...55: 11_200 + (daysAgo * 311) % 1_900
+            default: daysAgo % 3 == 0 ? 10_900 : 4_000 + (daysAgo * 173) % 5_000
+            }
+            return DailyStepCount(date: day, steps: steps)
+        }
+    }
+    #endif
+
+    /// Average walking step length over the last 30 days, in meters, and
+    /// the latest body weight, in kilograms. Nil when Health has none.
+    func bodyMeasurements() async -> (stepLengthMeters: Double?, weightKilograms: Double?) {
+        guard isAvailable else { return (nil, nil) }
+        let start = Calendar.current.date(byAdding: .day, value: -30, to: .now) ?? .distantPast
+        async let stride = averageStepLength(from: start)
+        async let weight = latestValue(.bodyMass, unit: .gramUnit(with: .kilo))
+        return (await stride, await weight)
+    }
+
+    private func averageStepLength(from start: Date) async -> Double? {
+        let predicate = HKQuery.predicateForSamples(withStart: start, end: .now, options: [])
+        return await withCheckedContinuation { continuation in
+            let query = HKStatisticsQuery(
+                quantityType: HKQuantityType(.walkingStepLength),
+                quantitySamplePredicate: predicate,
+                options: .discreteAverage
+            ) { _, statistics, _ in
+                continuation.resume(returning: statistics?.averageQuantity()?.doubleValue(for: .meter()))
+            }
+            store.execute(query)
+        }
+    }
+
+    private func latestValue(_ identifier: HKQuantityTypeIdentifier, unit: HKUnit) async -> Double? {
+        await withCheckedContinuation { continuation in
+            let query = HKSampleQuery(
+                sampleType: HKQuantityType(identifier),
+                predicate: nil,
+                limit: 1,
+                sortDescriptors: [NSSortDescriptor(key: HKSampleSortIdentifierEndDate, ascending: false)]
+            ) { _, samples, _ in
+                let sample = samples?.first as? HKQuantitySample
+                continuation.resume(returning: sample?.quantity.doubleValue(for: unit))
+            }
+            store.execute(query)
+        }
+    }
+
     private func dailySteps(days: Int) async -> [DailyStepCount] {
         let calendar = Calendar.current
         let end = calendar.startOfDay(for: .now).addingTimeInterval(24 * 60 * 60)
@@ -840,6 +946,103 @@ final class HealthKitService {
             }
             store.execute(query)
         }
+    }
+}
+
+// MARK: - History (Personal bests, Year in Review)
+
+extension HealthKitService {
+    /// Sessions for each month from the one holding `start` up to now, for
+    /// the Personal bests and the Year in Review (issues #34, #35). Months
+    /// inside the loaded data reuse its results; older ones are read from
+    /// Health one month at a time, worked out off the main thread and kept
+    /// for the launch. Stops early, with what it has, when cancelled.
+    /// Months follow `calendar`, so a Gregorian year on a Hijri phone is
+    /// read in Gregorian months and no month runs past the year's ends.
+    func historyMonths(
+        from start: Date,
+        to end: Date = .now,
+        calendar: Calendar = .current,
+        detection: ActivityDetectionSettings,
+        weightKilograms: Double
+    ) async -> [ActivityDetectionResult] {
+        guard isAvailable else { return [] }
+        guard var month = calendar.dateInterval(of: .month, for: start)?.start else { return [] }
+        var results: [ActivityDetectionResult] = []
+        while month < min(end, .now), !Task.isCancelled {
+            let range: DateRange
+            if let interval = calendar.dateInterval(of: .month, for: month) {
+                // This month stays open-ended so sessions still in progress count.
+                range = (interval.start, interval.end > .now ? .distantFuture : interval.end)
+            } else {
+                range = Self.monthRange(containing: month)
+            }
+            if hasLoadedStats, range.start >= loadedFrom {
+                await prepare([range], detection: detection, weightKilograms: weightKilograms)
+                results.append(detectRange(range, detection: detection, weightKilograms: weightKilograms))
+            } else {
+                let key = key(range, detection, weightKilograms)
+                if let cached = historyCache[key] {
+                    results.append(cached)
+                } else {
+                    // This month's range is open-ended; Health is read up to tomorrow.
+                    let tomorrow = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: .now)) ?? .now
+                    let end = min(range.end, tomorrow)
+                    async let bins = fetchActivityBins(from: range.start, to: end)
+                    async let workouts = fetchWorkouts(from: range.start, to: min(end, .now))
+                    let monthBins = await bins
+                    let monthWorkouts = await workouts
+                    let result = await Task.detached(priority: .utility) {
+                        ActivitySessionBuilder.detect(
+                            bins: monthBins,
+                            workouts: monthWorkouts,
+                            detection: detection,
+                            weightKilograms: weightKilograms
+                        )
+                    }.value
+                    // This month's data still changes, so only past months are kept.
+                    if range.end <= calendar.startOfDay(for: .now) {
+                        historyCache[key] = result
+                    }
+                    results.append(result)
+                }
+            }
+            guard let next = calendar.date(byAdding: .month, value: 1, to: month) else { break }
+            month = next
+        }
+        return results
+    }
+
+    /// Daily totals from `start` to today: the loaded days, plus earlier ones
+    /// read from Health.
+    func historyDays(from start: Date) async -> [HealthDaySummary] {
+        guard isAvailable else { return [] }
+        let day = Calendar.current.startOfDay(for: start)
+        guard hasLoadedStats, !dailyMetrics.isEmpty else {
+            return await fetchDailyMetrics(from: day)
+        }
+        let loadedStart = dailyMetrics.map(\.date).min() ?? loadedFrom
+        if day >= loadedStart {
+            return dailyMetrics.filter { $0.date >= day }
+        }
+        let earlier = await fetchDailyMetrics(from: day, to: loadedStart)
+        return earlier + dailyMetrics
+    }
+
+    /// Nights of sleep ending from `start` to today, keyed by that day.
+    func historyNights(from start: Date) async -> [Date: SleepNight] {
+        guard isAvailable else { return [:] }
+        let day = Calendar.current.startOfDay(for: start)
+        if hasLoadedStats, day >= loadedFrom {
+            return sleepNights.filter { $0.key >= day }
+        }
+        var samples = await fetchSleepSamples(from: day)
+        #if DEBUG
+        if samples.isEmpty, ProcessInfo.processInfo.arguments.contains("-RunCheckDemoSleep") {
+            samples = SleepNightBuilder.demoSamples(from: day)
+        }
+        #endif
+        return SleepNightBuilder.nights(from: samples).filter { $0.key >= day }
     }
 }
 
