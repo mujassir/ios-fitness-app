@@ -15,8 +15,9 @@ This page lists everything in the app as of November 2026, including the changes
 - [Sleep](#sleep)
 - [Sessions](#sessions)
 - [Session detail](#session-detail)
-- [Highlights](#highlights)
 - [You (settings)](#you-settings)
+- [Race training](#race-training)
+- [Highlights](#highlights)
 - [Health access](#health-access)
 - [Siri and Shortcuts](#siri-and-shortcuts)
 - [App updates](#app-updates)
@@ -73,6 +74,7 @@ The day and week chips take the colour of the tab you're on.
 
 - **Rings**: one ring per tab that's on (Running, Jogging, Walk, Steps, Energy), one inside the other. Each fills against its own goal for the period (daily goal in Daily, weekly in Week, monthly in Month). A ring with nothing in it is hidden. Next to the rings, each kind shows its value and goal, such as "9.85 km of 3.00 km".
 - **Totals**: distance, steps, energy and time for the day, week or month.
+- **Race** (Daily, today, at the top): the countdown to the race you're training for. With no race set, iPhones in a region with an organised race coming up see a banner for it, with **Set up my race** and **Register**. Closing the banner hides that event for good.
 - **Step streak** (Daily, today): days in a row that met the daily step goal, and the best streak. Today doesn't break the streak until the day ends; it adds a day once the goal is met. Days are read from the last year of steps, and the best is remembered beyond that. Changing the daily step goal starts the best over. The card is hidden while Health returns no data. Home Screen widgets can show it as a flame and a number: edit the widget and turn on **Step Streak**.
 - **Activity cards**: one card each for Walk, Jogging and Running, with distance, time, average speed and energy. A card only shows when that kind has at least one session. It says "N sessions" only when there's more than one.
   - Tap a card with one session to open that session's detail.
@@ -184,6 +186,18 @@ Tap a session to open it:
 - **Apple Health**: whether Health is available, whether access is set up, and a button to allow access or manage it in the Health app.
 - **About**: version, **What’s New** (the new features in every version, newest first), **Check for Updates** (or **Update to x.y** when a newer version is out), Privacy Policy and Support.
 
+## Race training
+
+Works for any race in any city. Set it up in **You → Goals → Race**, or from the Summary banner.
+
+- **Race**: distance, race day, name and an optional goal time. **Find a race** lists organised events (the first is the Riyadh Marathon, 6 February 2027), which fill in the date, the distances and the organiser's minimum ages.
+- **Training plan**: a distance and a long run for each week up to race day, in five stages: Base, Build (4 to 7 weeks before race week), Peak (3 weeks), Taper (the last 2 weeks) and Race week. It starts from the last 4 full weeks of runs and jogs, goes up by at most about 10% a week, and has an easier week every fourth week. Missed distance isn't added to the next week. When there isn't time to get ready for the distance, setup says so and suggests a shorter one.
+- **Race screen**: days to go, goal time and estimate, the stage, this week against the plan (runs and jogs both count), every week of the plan, and a preparation guide to tick off.
+- **Reminders** (off until turned on): running days at a time you pick, new stages, the day before, and race morning. They are local notifications; permission is asked for only when you turn them on.
+- **Registration** (organised events): links to register and to the organiser's page and training guide, opened in the browser, and a switch to note that you've registered. RunCheck isn't affiliated with the organisers and can't see registrations.
+
+To add an event, add an entry to `RaceEvent.all` in `Stride/Models/RaceEvent.swift` and its picture (our own artwork, not the event's logo) to the asset catalog.
+
 ## Highlights
 
 - **Personal bests** (You → Highlights): fastest km (or mile in miles), 5 km and 10 km from runs and jogs; longest run, jog and walk; most steps in a day and in a week; most distance in a day. Worked out from the last year of Health data at most once an hour, and kept on the iPhone so older records stay. A session that set one shows a trophy in its list and a **Personal best** card in its detail.
@@ -219,7 +233,7 @@ RunCheck answers fitness questions in Siri, Spotlight and the Shortcuts app with
 
 - About once a day, RunCheck asks Apple's App Store lookup service for the latest version number. If a newer version is out and your iOS version supports it, it shows an alert with **Update** (opens the App Store page) and **Not Now**.
 - Choosing **Not Now** skips that version, so the alert doesn't keep coming back. You can still update from **You → About**.
-- This is the app's only network request. It sends only the app's App Store ID and a country code.
+- This is the only request RunCheck makes on its own (the App Store page in More from Mujassir loads when you tap an app, and race links open in your browser). It sends only the app's App Store ID and a country code.
 
 ## Speed and loading
 

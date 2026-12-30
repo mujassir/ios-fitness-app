@@ -2,6 +2,17 @@
 
 What's entered in App Store Connect (app ID 6838771772), so it can be reused for later versions.
 
+## Version 1.6.1
+
+### What's New
+
+• Training plan: a target for each week up to race day, a preparation guide to tick off, and reminders if you want them
+• Riyadh Marathon: in Saudi Arabia, set it up from Summary, with a link to register on the organiser's site
+
+### Build and release
+
+- Not built yet. No new Health data types. New: optional notifications for race reminders, asked for only when they are turned on. Confirm the Riyadh registration link is open before submitting. RunCheck is not affiliated with the organiser, and the event's logo is not used. Arabic What's New: `metadata-ar.md`.
+
 ## Version 1.6.0
 
 ### What's New
@@ -15,7 +26,7 @@ Training for a race? Set it in RunCheck and follow your running up to race day.
 
 ### Build and release
 
-- Not built yet. No new Health data types and no new permissions. Arabic What's New: `metadata-ar.md`.
+- Live on the App Store since December 16, 2026. No new Health data types and no new permissions. Arabic What's New: `metadata-ar.md`.
 
 ## Version 1.5.6
 

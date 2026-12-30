@@ -68,6 +68,28 @@ struct RaceGoal: Codable, Equatable, Sendable {
     var goalSeconds: TimeInterval?
     /// When the race was added: the training block's weekly chart starts here.
     var createdAt: Date = .now
+    // Everything below is optional so races saved by earlier versions still load.
+    /// The organised event this race came from (`RaceEvent.id`), if any.
+    var eventID: String?
+    /// The user's own note that they've signed up with the organiser.
+    var isRegistered: Bool?
+    /// The training plan, when one is on.
+    var plan: TrainingPlan?
+    /// The reminders asked for; nil when they're off.
+    var reminders: RaceReminderSettings?
+    /// Preparation guide items ticked off (`RaceGuide.Item.id`).
+    var checkedGuideItems: [String]?
+
+    var event: RaceEvent? { eventID.flatMap(RaceEvent.event(id:)) }
+
+    /// A date to do with this race: Gregorian for an organised event, in the
+    /// iPhone's calendar for the user's own.
+    func text(_ date: Date, _ style: Date.FormatStyle) -> String {
+        event == nil ? date.formatted(style) : RaceEvent.text(date, style)
+    }
+
+    /// The race's own picture: the event's, or one that suits any city.
+    var icon: String { event?.icon ?? RaceEvent.defaultIcon }
 
     var meters: Double {
         distance.meters ?? customMeters ?? 0
@@ -77,6 +99,7 @@ struct RaceGoal: Codable, Equatable, Sendable {
     func title(metric: Bool) -> String {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmed.isEmpty { return trimmed }
+        if let event { return String(localized: event.name) }
         if distance == .custom { return Formatters.distance(meters, metric: metric) }
         return distance.title
     }

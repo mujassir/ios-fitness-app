@@ -106,6 +106,8 @@ struct RootView: View {
         guard model.settings.hasCompletedOnboarding,
               model.settings.hasChosenPreferredTabs else { return }
         model.noteAppBecameActive()
+        // Tops up a long plan's reminders and picks up a language change.
+        RaceReminders.sync(model.settings.raceGoal, metric: model.settings.usesMetric)
         await checkHealthAccess(requestIfNeeded: true)
         await model.updates.check()
         await model.health.startObserving()

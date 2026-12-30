@@ -68,6 +68,13 @@ def plural(forms):
     return {"variations": {"plural": {form: unit(text) for form, text in forms.items()}}}
 
 
+def substitution(spec, code):
+    """A sentence with a plural count next to another value."""
+    text, forms = spec[code]
+    count = {"argNum": spec["argNum"], "formatSpecifier": "lld", **plural(forms)}
+    return {**unit(text), "substitutions": {spec["name"]: count}}
+
+
 def entry(key, comment):
     item = {}
     if comment:
@@ -75,7 +82,11 @@ def entry(key, comment):
     localizations = {}
     for code, module in LANGUAGES.items():
         plurals = module.PLURALS.get(key)
-        if plurals:
+        spec = module.SUBSTITUTIONS.get(key)
+        if spec:
+            localizations["en"] = substitution(spec, "en")
+            localizations[code] = substitution(spec, code)
+        elif plurals:
             localizations["en"] = plural(plurals["en"])
             localizations[code] = plural(plurals[code])
         elif key in module.AR:
@@ -128,7 +139,7 @@ def main():
                 strings[key] = {"shouldTranslate": False}
                 continue
             for code, module in LANGUAGES.items():
-                if key not in module.AR and key not in module.PLURALS:
+                if not any(key in table for table in (module.AR, module.PLURALS, module.SUBSTITUTIONS)):
                     missing.append(f"{code}: {key!r} ({target})")
             strings[key] = entry(key, keys[target][key])
         catalog = {"sourceLanguage": "en", "strings": strings, "version": "1.0"}

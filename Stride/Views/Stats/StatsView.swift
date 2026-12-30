@@ -113,12 +113,14 @@ struct StatsView: View {
 
                     if focus == .summary, period == .daily, isReady,
                        Calendar.current.isDateInToday(selectedDay) {
+                        // The race being trained for, or an event to train for.
+                        if model.settings.activeRace != nil {
+                            RaceCountdownCard()
+                        } else {
+                            RaceEventBanner()
+                        }
                         InsightCards()
                         YearInReviewBanner()
-                        // The race shows here when the Running tab is off.
-                        if !model.settings.enabledTabs.contains(.run) {
-                            RaceCountdownCard()
-                        }
                         // Only once there are 2 days in a row.
                         if model.stepStreak.current > 1 {
                             StepStreakCard()

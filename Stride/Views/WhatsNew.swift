@@ -12,6 +12,13 @@ enum WhatsNew {
 
     /// Features to show per version. A version with no entry shows nothing.
     static let releases: [String: [Feature]] = [
+        "1.6.1": [
+            Feature(
+                symbol: "calendar.badge.checkmark",
+                title: String(localized: "Race training plan"),
+                detail: String(localized: "A target for each week up to race day, with a preparation guide and reminders. In Saudi Arabia, set up the Riyadh Marathon from Summary.")
+            )
+        ],
         "1.6.0": [
             Feature(
                 symbol: "flag.checkered",

@@ -115,6 +115,12 @@ final class AppModel {
         trainingWeeks = TrainingWeeks.compute(sessions: months.flatMap(\.allSessions), weeks: weeks)
     }
 
+    /// Saves (or removes) the race and lines its reminders up with it.
+    func saveRace(_ race: RaceGoal?) {
+        settings.raceGoal = race
+        RaceReminders.sync(race, metric: settings.usesMetric)
+    }
+
     /// Works out the Year in Review for a year (Gregorian or Hijri) from Health.
     func loadYearInReview(_ key: YearInReview.Key, force: Bool = false) async {
         guard health.isAvailable, !loadingYears.contains(key) else { return }

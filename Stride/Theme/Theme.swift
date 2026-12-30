@@ -56,6 +56,13 @@ enum Formatters {
         return String(localized: "\(value) \(unit)", comment: "A value and its unit, e.g. 3.20 km")
     }
 
+    /// A planned distance, without the decimals of a measured one ("30 km").
+    static func plannedDistance(_ meters: Double, metric: Bool) -> String {
+        let value = (meters / (metric ? 1000 : 1609.344)).formatted(.number.precision(.fractionLength(0...1)))
+        let unit = metric ? String(localized: "km", comment: "Unit: kilometres") : String(localized: "mi", comment: "Unit: miles")
+        return String(localized: "\(value) \(unit)", comment: "A value and its unit, e.g. 3.20 km")
+    }
+
     static func pace(secondsPerMeter: Double?, metric: Bool) -> String {
         let value = paceValue(secondsPerMeter: secondsPerMeter, metric: metric)
         guard value != "—" else { return value }

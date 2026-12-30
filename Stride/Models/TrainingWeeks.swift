@@ -8,12 +8,17 @@ struct TrainingWeek: Identifiable, Equatable, Sendable {
     /// The longest Running session that week.
     var longestMeters: Double = 0
     var runs: Int = 0
+    /// Runs and jogs together, for the training plan: many people train for
+    /// a race at a pace RunCheck sorts as jogging.
+    var trainingMeters: Double = 0
+    var longestTrainingMeters: Double = 0
+    var trainingSessions: Int = 0
 
     var id: Date { start }
 }
 
-/// Weekly Running distance and long run over the training block. Only
-/// sessions RunCheck sorts as Running count.
+/// Weekly Running distance and long run over the training block. The chart
+/// counts only sessions RunCheck sorts as Running; the plan counts jogs too.
 enum TrainingWeeks {
     static let defaultWeeks = 12
     static let maxWeeks = 20
@@ -45,9 +50,13 @@ enum TrainingWeeks {
         var result: [TrainingWeek] = (0..<weeks).compactMap { index in
             calendar.date(byAdding: .day, value: 7 * index, to: first).map { TrainingWeek(start: $0) }
         }
-        for session in sessions where session.kind == .run && session.start >= first {
+        for session in sessions where session.kind != .walk && session.start >= first {
             let week = StatsPeriod.startOfWeek(containing: session.start, calendar: calendar)
             guard let index = result.firstIndex(where: { $0.start == week }) else { continue }
+            result[index].trainingMeters += session.distanceMeters
+            result[index].longestTrainingMeters = max(result[index].longestTrainingMeters, session.distanceMeters)
+            result[index].trainingSessions += 1
+            guard session.kind == .run else { continue }
             result[index].meters += session.distanceMeters
             result[index].longestMeters = max(result[index].longestMeters, session.distanceMeters)
             result[index].runs += 1

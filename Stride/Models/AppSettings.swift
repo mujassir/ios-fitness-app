@@ -68,6 +68,7 @@ final class AppSettings {
         static let bestSleepStreakGoalMinutes = "bestSleepStreakGoalMinutes"
         static let personalBests = "personalBests"
         static let raceGoal = "raceGoal"
+        static let dismissedRaceEvents = "dismissedRaceEvents"
         static let yearReviewDismissed = "yearInReviewDismissedYear"
         static let hijriYearReviewDismissed = "yearInReviewDismissedHijriYear"
     }
@@ -371,6 +372,17 @@ final class AppSettings {
         }
     }
 
+    /// The race being trained for, until a week after race day.
+    var activeRace: RaceGoal? {
+        guard let raceGoal, raceGoal.phase() != .expired else { return nil }
+        return raceGoal
+    }
+
+    /// Events whose banner was closed on Summary.
+    var dismissedRaceEvents: [String] {
+        didSet { UserDefaults.standard.set(dismissedRaceEvents, forKey: Keys.dismissedRaceEvents) }
+    }
+
     /// The Gregorian year whose Year in Review card was closed on Summary.
     var dismissedYearInReview: Int {
         didSet { UserDefaults.standard.set(dismissedYearInReview, forKey: Keys.yearReviewDismissed) }
@@ -569,6 +581,7 @@ final class AppSettings {
             .flatMap { try? JSONDecoder().decode(PersonalBests.self, from: $0) } ?? PersonalBests()
         raceGoal = defaults.data(forKey: Keys.raceGoal)
             .flatMap { try? JSONDecoder().decode(RaceGoal.self, from: $0) }
+        dismissedRaceEvents = defaults.stringArray(forKey: Keys.dismissedRaceEvents) ?? []
         dismissedYearInReview = defaults.integer(forKey: Keys.yearReviewDismissed)
         dismissedHijriYearInReview = defaults.integer(forKey: Keys.hijriYearReviewDismissed)
         unitSystem = UnitSystem(rawValue: defaults.string(forKey: Keys.units) ?? "") ?? .metric

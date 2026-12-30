@@ -11,7 +11,7 @@ struct RaceCountdownCard: View {
     var body: some View {
         if let race = model.settings.raceGoal, race.phase() != .expired {
             NavigationLink {
-                RaceGoalView()
+                RaceDetailView()
             } label: {
                 content(race)
             }
@@ -23,17 +23,12 @@ struct RaceCountdownCard: View {
         let title = race.title(metric: metric)
         return VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 12) {
-                Image(systemName: "flag.checkered")
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(ActivityKind.run.color)
-                    .frame(width: 44, height: 44)
-                    .background(ActivityKind.run.color.opacity(0.15), in: Circle())
-                    .accessibilityHidden(true)
+                RaceIcon(name: race.icon)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(headline(race, title: title))
                         .font(.headline)
                         .foregroundStyle(Color.primary)
-                    Text(race.date.formatted(.dateTime.weekday(.wide).day().month(.wide)))
+                    Text(race.text(race.date, .dateTime.weekday(.wide).day().month(.wide)))
                         .font(.subheadline)
                         .foregroundStyle(Color.secondary)
                 }
@@ -59,6 +54,8 @@ struct RaceCountdownCard: View {
 
     private func headline(_ race: RaceGoal, title: String) -> String {
         switch race.phase() {
+        case .upcoming(days: 1):
+            String(localized: "\(title) is tomorrow", comment: "Notification title the day before a race")
         case .upcoming(let days):
             String(localized: "\(title) in \(days) days", comment: "Race countdown, e.g. Marathon in 42 days")
         case .raceDay:
