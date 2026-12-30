@@ -50,6 +50,7 @@ enum RunCheckIntentTab: String, AppEnum {
     case run
     case energy
     case sleep
+    case race
 
     static var typeDisplayRepresentation: TypeDisplayRepresentation {
         TypeDisplayRepresentation(name: "Tab")
@@ -63,7 +64,8 @@ enum RunCheckIntentTab: String, AppEnum {
             .jog: DisplayRepresentation(title: "Jogging", synonyms: ["Jog"]),
             .run: DisplayRepresentation(title: "Running", synonyms: ["Run"]),
             .energy: "Energy",
-            .sleep: "Sleep"
+            .sleep: "Sleep",
+            .race: "Race"
         ]
     }
 
@@ -77,6 +79,7 @@ enum RunCheckIntentTab: String, AppEnum {
         case .run: "run"
         case .energy: "energy"
         case .sleep: "sleep"
+        case .race: "race"
         }
     }
 
@@ -90,6 +93,7 @@ enum RunCheckIntentTab: String, AppEnum {
         case .run: String(localized: "Running")
         case .energy: String(localized: "Energy")
         case .sleep: String(localized: "Sleep")
+        case .race: String(localized: "Race")
         }
     }
 
@@ -103,6 +107,7 @@ enum RunCheckIntentTab: String, AppEnum {
         case .run: "figure.run"
         case .energy: "flame.fill"
         case .sleep: "bed.double.fill"
+        case .race: "flag.checkered"
         }
     }
 }

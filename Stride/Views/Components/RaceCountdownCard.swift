@@ -88,7 +88,7 @@ struct RaceCountdownCard: View {
 
     @ViewBuilder
     private func finished(_ race: RaceGoal) -> some View {
-        if let best = raceDayEffort(race) {
+        if let best = finishSeconds(race) {
             HStack(alignment: .top, spacing: 12) {
                 figure(String(localized: "Your time"), Formatters.duration(best))
                 if let goal = race.goalSeconds {
@@ -101,6 +101,13 @@ struct RaceCountdownCard: View {
                 .foregroundStyle(Color.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
+    }
+
+    /// The time in the Race tab's result, or while that isn't worked out the
+    /// day's best effort.
+    private func finishSeconds(_ race: RaceGoal) -> TimeInterval? {
+        model.settings.pastRaces.first { $0.matches(race) }.flatMap { model.finishSeconds(for: $0) }
+            ?? raceDayEffort(race)
     }
 
     /// The fastest stretch at the race distance in that day's runs and jogs.

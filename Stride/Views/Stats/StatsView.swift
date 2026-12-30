@@ -115,8 +115,8 @@ struct StatsView: View {
                        Calendar.current.isDateInToday(selectedDay) {
                         InsightCards()
                         YearInReviewBanner()
-                        // The race shows here when the Running tab is off.
-                        if !model.settings.enabledTabs.contains(.run) {
+                        // The race shows here when the Race and Running tabs are off.
+                        if model.settings.enabledTabs.isDisjoint(with: [.run, .race]) {
                             RaceCountdownCard()
                         }
                         // Only once there are 2 days in a row.
@@ -361,6 +361,9 @@ struct StatsView: View {
                 days: days,
                 selectedDay: selectedDay
             )
+        case .race:
+            // Race has its own screen, `RaceTabView`.
+            EmptyView()
         case .steps:
             StepsFocusStack(
                 breakdown: breakdown,

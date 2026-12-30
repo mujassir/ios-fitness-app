@@ -5,6 +5,9 @@ struct RaceGoalView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
 
+    /// Opens an empty form for the next race once the last one is over.
+    var isNewRace = false
+
     @State private var name = ""
     @State private var date = Calendar.current.date(byAdding: .day, value: 84, to: .now) ?? .now
     @State private var distance: RaceGoal.Distance = .marathon
@@ -16,7 +19,7 @@ struct RaceGoalView: View {
     @State private var loaded = false
 
     private var metric: Bool { model.settings.usesMetric }
-    private var existing: RaceGoal? { model.settings.raceGoal }
+    private var existing: RaceGoal? { isNewRace ? nil : model.settings.raceGoal }
 
     private var draft: RaceGoal {
         RaceGoal(
@@ -55,12 +58,7 @@ struct RaceGoalView: View {
             Section {
                 Toggle("Goal time", isOn: $hasGoalTime.animation())
                 if hasGoalTime {
-                    HStack(spacing: 0) {
-                        wheel($hours, range: 0...9, unit: String(localized: "h", comment: "Goal time: hours"))
-                        wheel($minutes, range: 0...59, unit: String(localized: "min", comment: "Goal time: minutes"))
-                        wheel($seconds, range: 0...59, unit: String(localized: "s", comment: "Goal time: seconds"))
-                    }
-                    .frame(height: 140)
+                    TimeWheels(hours: $hours, minutes: $minutes, seconds: $seconds)
                     if let pace = draft.goalSecondsPerMeter {
                         LabeledContent("Goal pace", value: Formatters.pace(secondsPerMeter: pace, metric: metric))
                     }
@@ -93,17 +91,6 @@ struct RaceGoalView: View {
         .onAppear(perform: load)
     }
 
-    private func wheel(_ value: Binding<Int>, range: ClosedRange<Int>, unit: String) -> some View {
-        Picker(unit, selection: value) {
-            ForEach(Array(range), id: \.self) { number in
-                Text("\(number) \(unit)").tag(number)
-            }
-        }
-        .pickerStyle(.wheel)
-        .frame(maxWidth: .infinity)
-        .clipped()
-    }
-
     private func load() {
         guard !loaded else { return }
         loaded = true
@@ -121,6 +108,33 @@ struct RaceGoalView: View {
             minutes = total % 3600 / 60
             seconds = total % 60
         }
+    }
+}
+
+/// Hours, minutes and seconds wheels for a race time.
+struct TimeWheels: View {
+    @Binding var hours: Int
+    @Binding var minutes: Int
+    @Binding var seconds: Int
+
+    var body: some View {
+        HStack(spacing: 0) {
+            wheel($hours, range: 0...9, unit: String(localized: "h", comment: "Goal time: hours"))
+            wheel($minutes, range: 0...59, unit: String(localized: "min", comment: "Goal time: minutes"))
+            wheel($seconds, range: 0...59, unit: String(localized: "s", comment: "Goal time: seconds"))
+        }
+        .frame(height: 140)
+    }
+
+    private func wheel(_ value: Binding<Int>, range: ClosedRange<Int>, unit: String) -> some View {
+        Picker(unit, selection: value) {
+            ForEach(Array(range), id: \.self) { number in
+                Text("\(number) \(unit)").tag(number)
+            }
+        }
+        .pickerStyle(.wheel)
+        .frame(maxWidth: .infinity)
+        .clipped()
     }
 }
 

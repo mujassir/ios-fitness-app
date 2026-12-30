@@ -214,6 +214,16 @@
         }
       }
     },
+    "Race": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السباق"
+          }
+        }
+      }
+    },
     "Run": {
       "localizations": {
         "ar": {

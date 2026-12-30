@@ -8,6 +8,7 @@ enum Palette {
     static let steps = Color.cyan
     static let energy = Color.purple
     static let sleep = Color.indigo
+    static let race = Color.pink
     static let ringTrack = Color.primary.opacity(0.08)
 }
 

@@ -54,6 +54,7 @@ The full list, with screenshots of each screen, is in [docs/features.md](docs/fe
 ### Steps and Energy
 - **Steps**: steps against the step goal, distance, energy, and steps **By each day**.
 - **Energy**: active energy against the energy goal, time, steps, energy by kind, and energy **By each day**.
+- **Race**: your next race, estimated times, weekly running, and past races from start to finish: how much you ran, jogged, walked and stopped, splits, and tips for next time.
 
 ### Sessions
 - Built from Health's minute-by-minute speed. Runs are found first, then jogs, then walks, and each minute belongs to one session, so a long run with a few slow minutes stays one run.
