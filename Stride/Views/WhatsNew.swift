@@ -17,6 +17,11 @@ enum WhatsNew {
                 symbol: "calendar.badge.checkmark",
                 title: String(localized: "Race training plan"),
                 detail: String(localized: "A target for each week up to race day, with a preparation guide and reminders. In Saudi Arabia, set up the Riyadh Marathon from Summary.")
+            ),
+            Feature(
+                symbol: "flag.checkered",
+                title: String(localized: "New Race tab"),
+                detail: String(localized: "See how your past races went, with splits and tips for the next one. Turn it on in You \u{2192} Tabs.")
             )
         ],
         "1.6.0": [

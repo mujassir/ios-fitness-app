@@ -8,6 +8,7 @@ What's entered in App Store Connect (app ID 6838771772), so it can be reused for
 
 • Training plan: a target for each week up to race day, a preparation guide to tick off, and reminders if you want them
 • Riyadh Marathon: in Saudi Arabia, set it up from Summary, with a link to register on the organiser's site
+• Race tab: see how your past races went, from start to finish, with splits and tips for the next one. Turn it on in You → Tabs
 
 ### Build and release
 

@@ -206,6 +206,7 @@ struct MainTabView: View {
     private func screen(for tab: AppTab) -> some View {
         switch tab {
         case .summary: StatsView(focus: .summary)
+        case .activity(.race): RaceTabView()
         case .activity(let activity): StatsView(focus: activity.focus)
         case .you: SettingsView()
         }

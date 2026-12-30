@@ -309,11 +309,3 @@ struct RaceEventNote: View {
             .fixedSize(horizontal: false, vertical: true)
     }
 }
-
-private extension View {
-    func raceCard() -> some View {
-        padding(16)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-    }
-}

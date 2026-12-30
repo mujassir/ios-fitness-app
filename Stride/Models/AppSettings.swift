@@ -69,6 +69,8 @@ final class AppSettings {
         static let personalBests = "personalBests"
         static let raceGoal = "raceGoal"
         static let dismissedRaceEvents = "dismissedRaceEvents"
+        static let pastRaces = "pastRaces"
+        static let dismissedRaceSuggestions = "dismissedRaceSuggestions"
         static let yearReviewDismissed = "yearInReviewDismissedYear"
         static let hijriYearReviewDismissed = "yearInReviewDismissedHijriYear"
     }
@@ -84,6 +86,8 @@ final class AppSettings {
         case .stepper: "steps"
         case .energy: "energy"
         case .sleep: "sleep"
+        // Race has no widget.
+        case .race: "run"
         }
     }
 
@@ -360,6 +364,36 @@ final class AppSettings {
         }
     }
 
+    /// Races already run, newest first: the goal race once its day is over,
+    /// and any added by hand.
+    var pastRaces: [PastRace] {
+        didSet {
+            guard pastRaces != oldValue else { return }
+            UserDefaults.standard.set(try? JSONEncoder().encode(pastRaces), forKey: Keys.pastRaces)
+        }
+    }
+
+    /// Adds `race`, or replaces the one with its id.
+    func savePastRace(_ race: PastRace) {
+        var races = pastRaces.filter { $0.id != race.id }
+        races.append(race)
+        pastRaces = races.sorted { $0.date > $1.date }
+    }
+
+    /// Removes a race. The goal race goes too when it's the same one, or it
+    /// would be added again.
+    func deletePastRace(_ race: PastRace) {
+        pastRaces.removeAll { $0.id == race.id }
+        if let goal = raceGoal, race.matches(goal) { raceGoal = nil }
+    }
+
+    /// Start times of the runs turned down as races.
+    var dismissedRaceSuggestions: Set<Date> {
+        didSet {
+            UserDefaults.standard.set(Array(dismissedRaceSuggestions), forKey: Keys.dismissedRaceSuggestions)
+        }
+    }
+
     /// The race being trained for, set in You → Goals → Race. One at a time.
     var raceGoal: RaceGoal? {
         didSet {
@@ -582,6 +616,9 @@ final class AppSettings {
         raceGoal = defaults.data(forKey: Keys.raceGoal)
             .flatMap { try? JSONDecoder().decode(RaceGoal.self, from: $0) }
         dismissedRaceEvents = defaults.stringArray(forKey: Keys.dismissedRaceEvents) ?? []
+        pastRaces = defaults.data(forKey: Keys.pastRaces)
+            .flatMap { try? JSONDecoder().decode([PastRace].self, from: $0) } ?? []
+        dismissedRaceSuggestions = Set((defaults.array(forKey: Keys.dismissedRaceSuggestions) as? [Date]) ?? [])
         dismissedYearInReview = defaults.integer(forKey: Keys.yearReviewDismissed)
         dismissedHijriYearInReview = defaults.integer(forKey: Keys.hijriYearReviewDismissed)
         unitSystem = UnitSystem(rawValue: defaults.string(forKey: Keys.units) ?? "") ?? .metric

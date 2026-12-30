@@ -363,6 +363,9 @@ struct StatsView: View {
                 days: days,
                 selectedDay: selectedDay
             )
+        case .race:
+            // Race has its own screen, `RaceTabView`.
+            EmptyView()
         case .steps:
             StepsFocusStack(
                 breakdown: breakdown,

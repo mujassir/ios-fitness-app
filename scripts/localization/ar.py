@@ -695,6 +695,9 @@ SUBSTITUTIONS = {
 # Race events, training plan, guide and reminders (1.6.1)
 AR.update({
     "%@ is tomorrow": "%@ بكرة",
+    "New Race tab": "تبويب السباق الجديد",
+    "See how your past races went, with splits and tips for the next one. Turn it on in You → Tabs.":
+        "شوف كيف كانت سباقاتك السابقة، مع المراحل ونصايح للسباق الجاي. شغّله من إعداداتي ← التبويبات.",
     "A target for each week up to race day, with a preparation guide and reminders. In Saudi Arabia, set up the Riyadh Marathon from Summary.":
         "هدف لكل أسبوع لين يوم السباق، مع دليل تجهيز وتذكيرات. وفي السعودية، جهّز لماراثون الرياض من الملخص.",
     "Add a plan": "أضف خطة",
@@ -707,7 +710,6 @@ AR.update({
     "Drink regularly on hot days and long runs.": "اشرب موية بانتظام في الأيام الحارة والجري الطويل.",
     "Easy running, so your legs get used to it.": "جري خفيف عشان تتعود رجولك.",
     "Eat familiar food the day before.": "كل أكل متعود عليه في اليوم اللي قبل.",
-    "Edit": "عدّل",
     "Enter a different race": "أدخل سباق ثاني",
     "Event page": "صفحة السباق",
     "Find a race": "دوّر على سباق",
@@ -790,4 +792,61 @@ PLURALS.update({
             "other": "باقي %lld يوم",
         },
     },
+})
+
+# Race tab: past races, how the race was moved, and tips
+AR.update({
+    "Race": "السباق",
+    "Your next race, past results and tips": "سباقك الجاي ونتايجك السابقة ونصايح لك",
+    "Add your next race": "أضف سباقك الجاي",
+    "Count down to it and see the pace your goal needs.": "عد الأيام له، وشوف الإيقاع اللي يحتاجه هدفك.",
+    "For your next race": "لسباقك الجاي",
+    "Was this a race?": "هل كان هذا سباق؟",
+    "Not a race": "مو سباق",
+    "Add": "إضافة",
+    "Edit": "تعديل",
+    "Past races": "السباقات السابقة",
+    "Add a past race": "أضف سباق سابق",
+    "Edit race": "تعديل السباق",
+    "Your race moves here after race day. You can also add races you’ve already run.":
+        "سباقك ينتقل هنا بعد يوم السباق. وتقدر تضيف سباقات شاركت فيها من قبل.",
+    "No result": "ما فيه نتيجة",
+    "Stopped": "توقف",
+    "Finish": "النهاية",
+    "Time from Apple Health": "الوقت من تطبيق صحة",
+    "Official time": "الوقت الرسمي",
+    "%@ inside your goal": "أسرع من هدفك بـ %@",
+    "%@ over your goal": "أبطأ من هدفك بـ %@",
+    "No race found in Health": "ما لقينا سباق في تطبيق صحة",
+    "There’s no %@ of running or walking on this day. Check the date and distance, or tap Edit to add your official time.":
+        "ما فيه %@ من الجري أو المشي في هذا اليوم. تأكد من التاريخ والمسافة، أو اضغط تعديل وأضف وقتك الرسمي.",
+    "Measured": "المسافة المقاسة",
+    "How you moved": "كيف تحركت",
+    "Work on next": "اشتغل عليها المرة الجاية",
+    "Went well": "أشياء ضبطت معك",
+    "General guidance from your own numbers, not medical advice.": "إرشادات عامة من أرقامك، وليست نصيحة طبية.",
+    "First half": "النصف الأول",
+    "Second half": "النصف الثاني",
+    "Splits": "المراحل",
+    "Your second half was %@ slower": "نصفك الثاني كان أبطأ بـ %@",
+    "Your second half was %@ faster": "نصفك الثاني كان أسرع بـ %@",
+    "You walked %@ after %@": "مشيت %1$@ بعد %2$@",
+    "Stops took %@": "التوقفات أخذت %@",
+    "Your tempo fell from %@ to %@": "خطواتك بالدقيقة نزلت من %1$@ إلى %2$@",
+    "Your tempo stayed steady at %@": "خطواتك بالدقيقة ثبتت على %@",
+    "You met your goal time": "حققت وقتك المستهدف",
+    "Even pace from start to finish": "إيقاع ثابت من البداية للنهاية",
+    "You hardly stopped at all": "تقريباً ما وقفت أبد",
+    "You started at %@. Starting near %@ gives the same finish with an easier second half.":
+        "بديت بإيقاع %1$@. لو تبدأ بحدود %2$@ توصل بنفس الوقت ونصفك الثاني أسهل.",
+    "Try short, planned walk breaks from the start, and make your long runs a little longer over the weeks.":
+        "جرّب فترات مشي قصيرة ومخططة من البداية، وطوّل جريك الطويل شوي شوي مع الأسابيع.",
+    "Plan where you’ll stop, and walk through the water stations instead of standing.":
+        "خطط وين بتوقف، وامش عند محطات الموية بدل ما توقف.",
+    "Shorter, quicker steps help when you’re tired. Practise them at the end of your long runs.":
+        "الخطوات القصيرة والسريعة تساعدك وقت التعب. تدرّب عليها في آخر جريك الطويل.",
+    "RunCheck finds the race in Apple Health on this day. Add the organiser’s time to use it as your finish time.":
+        "يدوّر RunCheck السباق في تطبيق صحة في هذا اليوم. أضف وقت المنظمين عشان نعتمده وقت وصولك.",
+    "Remove this race?": "تحذف هذا السباق؟",
+    "Your Apple Health data isn’t changed.": "بياناتك في تطبيق صحة ما تتغير.",
 })

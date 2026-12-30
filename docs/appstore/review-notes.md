@@ -4,7 +4,7 @@ Paste the text below into App Store Connect → App Review Information → Notes
 
 ## 1.6.1
 
-3,205 characters. Race training, reminders and the Riyadh Marathon, December 2026.
+3,343 characters. Race training, reminders and the Riyadh Marathon, December 2026.
 
 ```
 1. WALKTHROUGH
@@ -23,6 +23,7 @@ e) Tap the race card at the top of Summary: stage, this week's progress, weekly 
 
 NEW IN 1.6.1:
 - Race training: a race goal with a countdown, weekly distance targets worked out on device from recent runs, a short preparation guide and estimated race times. General fitness guidance only.
+- Race tab: optional, off by default (You > Tabs). Past races the user adds, with splits and tips worked out on device from Apple Health.
 - Race reminders: local notifications, off by default. Permission is requested only when the user turns Reminders on. No push notifications.
 - On iPhones set to the Saudi Arabia region, Summary shows a banner for the Riyadh Marathon (6 February 2027) that can be closed. In other regions it is listed in You > Goals > Race.
 No new Health data types.

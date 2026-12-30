@@ -25,6 +25,14 @@ final class AppModel {
     private(set) var sleepActivityInsights: [SleepActivityInsight] = []
     /// Estimated race times from the last 8 weeks, worked out with the bests.
     private(set) var racePredictions: [RacePrediction] = []
+    /// Results of the past races, worked out from Health. A race with nothing
+    /// found that day is in `checkedRaces` only.
+    private(set) var raceResults: [PastRace.ID: RaceResult] = [:]
+    private(set) var checkedRaces: Set<PastRace.ID> = []
+    /// What each result was worked out from, so it's only redone on a change.
+    @ObservationIgnored private var raceResultKeys: [PastRace.ID: RaceResultKey] = [:]
+    /// Half and full marathon runs from the last year, to offer as races.
+    private(set) var raceSuggestions: [RaceSuggestions.Suggestion] = []
     /// Weekly Running distance and long run for the Running tab's Week view.
     private(set) var trainingWeeks: [TrainingWeek] = []
 
@@ -57,6 +65,7 @@ final class AppModel {
         considerAppReview()
         // A year of history is read on its own, so a refresh isn't held up.
         Task {
+            await updateRaces()
             await updateTrainingWeeks()
             await updatePersonalBests()
             await updateSleepActivityInsights()
@@ -97,6 +106,7 @@ final class AppModel {
         let fresh = PersonalBests.compute(sessions: sessions, days: days)
         settings.personalBests = settings.personalBests.merged(with: fresh, scannedFrom: start)
         racePredictions = RacePredictions.compute(sessions: sessions)
+        raceSuggestions = RaceSuggestions.find(sessions: sessions)
         lastBestsScan = .now
     }
 
@@ -119,6 +129,75 @@ final class AppModel {
     func saveRace(_ race: RaceGoal?) {
         settings.raceGoal = race
         RaceReminders.sync(race, metric: settings.usesMetric)
+    }
+
+    // MARK: Races
+
+    private struct RaceResultKey: Equatable {
+        let date: Date
+        let meters: Double
+        let detection: ActivityDetectionSettings
+    }
+
+    /// Moves the goal race to the past races once it's been run, then works
+    /// out the results that are missing or out of date.
+    func updateRaces() async {
+        guard health.isAvailable else { return }
+        if let goal = settings.raceGoal, goal.daysToGo() <= 0,
+           !settings.pastRaces.contains(where: { $0.matches(goal) }) {
+            let race = PastRace(goal)
+            // On race day itself, wait until the race shows up in Health.
+            let isOver = goal.daysToGo() < 0
+            var wasRun = isOver
+            if !isOver {
+                wasRun = await findResult(for: race) != nil
+            }
+            if wasRun,
+               settings.raceGoal == goal,
+               !settings.pastRaces.contains(where: { $0.matches(goal) }) {
+                settings.savePastRace(race)
+            }
+        }
+        for race in settings.pastRaces {
+            let key = RaceResultKey(date: race.date, meters: race.meters, detection: settings.detection)
+            // A Watch can take a day or so to hand over its data.
+            let isRecent = Date.now.timeIntervalSince(race.date) < 3 * 24 * 3600
+            if raceResultKeys[race.id] == key, !isRecent { continue }
+            let result = await findResult(for: race)
+            guard !Task.isCancelled else { return }
+            raceResults[race.id] = result
+            // Nothing found may just mean Health isn't allowed yet: look again.
+            raceResultKeys[race.id] = result == nil ? nil : key
+            checkedRaces.insert(race.id)
+        }
+    }
+
+    private func findResult(for race: PastRace) async -> RaceResult? {
+        let day = await health.raceDay(race.date)
+        let detection = settings.detection
+        return await Task.detached(priority: .userInitiated) {
+            RaceFinder.find(
+                meters: race.meters,
+                on: race.date,
+                bins: day.bins,
+                workouts: day.workouts,
+                detection: detection
+            )
+        }.value
+    }
+
+    /// The official time when there is one, or the time from Health.
+    func finishSeconds(for race: PastRace) -> TimeInterval? {
+        race.officialSeconds ?? raceResults[race.id]?.elapsed
+    }
+
+    /// True when `race` is the fastest of two or more at its distance.
+    func isBestRace(_ race: PastRace) -> Bool {
+        let times = settings.pastRaces
+            .filter { abs($0.meters - race.meters) < 1 }
+            .compactMap { other in finishSeconds(for: other).map { (other.id, $0) } }
+        guard times.count > 1 else { return false }
+        return times.min { $0.1 < $1.1 }?.0 == race.id
     }
 
     /// Works out the Year in Review for a year (Gregorian or Hijri) from Health.
@@ -441,8 +520,8 @@ final class AppModel {
 
     private static func comparisonMetric(for tab: ActivityTab) -> ComparisonMetric {
         switch tab {
-        // Sleep has no widget; it never reaches here.
-        case .stepper, .sleep: .steps
+        // Sleep and Race have no ring; they never reach here.
+        case .stepper, .sleep, .race: .steps
         case .energy: .energy
         case .run: .distance(.run)
         case .jog: .distance(.jog)
@@ -456,7 +535,7 @@ final class AppModel {
             return (breakdown.byKind[kind] ?? ActivityKindStats()).distanceMeters
         case .energy:
             return breakdown.totals.calories
-        case .sleep:
+        case .sleep, .race:
             return 0
         case .steps, .summary:
             return Double(breakdown.totals.steps)
