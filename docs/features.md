@@ -13,6 +13,7 @@ This page lists everything in the app as of November 2026, including the changes
 - [Steps](#steps)
 - [Energy](#energy)
 - [Sleep](#sleep)
+- [Race](#race)
 - [Sessions](#sessions)
 - [Session detail](#session-detail)
 - [Highlights](#highlights)
@@ -26,7 +27,7 @@ This page lists everything in the app as of November 2026, including the changes
 
 ## Tabs
 
-The bottom bar has **Summary**, up to six optional tabs, and **You**.
+The bottom bar has **Summary**, up to seven optional tabs, and **You**.
 
 | Tab | Shows | On by default |
 |---|---|---|
@@ -37,6 +38,7 @@ The bottom bar has **Summary**, up to six optional tabs, and **You**.
 | Steps | Steps against the step goal, distance and energy | Yes (new installs) |
 | Energy | Active energy against the energy goal, and energy by kind | No |
 | Sleep | Time asleep against the sleep goal, sleep stages, bedtimes and wake-ups | No |
+| Race | The next race, estimated times, training, past races and tips | No |
 | You | Settings | Always |
 
 - Turn tabs on or off in **You → Tabs**.
@@ -51,7 +53,7 @@ The bottom bar has **Summary**, up to six optional tabs, and **You**.
 
 ## Daily, Week and Month
 
-Every stats tab has a **Daily / Week / Month** picker at the top. It's the same height and style as the bottom bar.
+Every stats tab except Race has a **Daily / Week / Month** picker at the top. It's the same height and style as the bottom bar.
 
 - **Daily** shows a strip of this week's days (Sunday to Saturday). Tap a day to see it, and swipe the strip to go to earlier weeks. Future days are greyed out.
 - **Week** shows this month's weeks as **Week 1**, **Week 2** and so on, with their dates (for example 22–28). Tap a week to see it, and swipe to go to other months.
@@ -126,6 +128,36 @@ Sleep comes from Apple Health: an Apple Watch worn to bed, the iPhone Sleep Focu
 - Nights without stages (iPhone only, or older Watches) show as plain **Asleep**.
 - Sleep has no ring on Summary and no widget.
 
+## Race
+
+Everything about races in one tab. It has no Daily / Week / Month picker, no ring on Summary and no widget.
+
+- **Next race**: the countdown, goal time, goal pace and estimated time. It's the same race as **You → Goals → Race**.
+- **For your next race**: what to work on, from the last race.
+- **Estimated race times** and **Running each week**.
+- **Past races**: the goal race moves here after race day, or once its result is in Health on the day. Add earlier races by hand. Half and full marathon distances from the last year are offered under **Was this a race?**. The fastest of two or more races at the same distance gets a trophy.
+
+**How a race is found.** The whole race counts, from start to finish: running, jogging, walking and standing still. It doesn't use sessions, which a long walk or stop would split.
+
+1. A workout recorded that day (run, walk or hike) measuring 95–110% of the race distance is used from start to end, pauses included.
+2. Without one, it's the fastest stretch of the race distance within one outing (no pause over 15 minutes), so the walk to the start is left out.
+3. If nothing reached the full distance, an outing of at least 95% of it.
+
+Distances are scaled to the race's own, so splits line up with the course markers; **Measured** shows what Health had. An **official time** replaces the finish time. Splits, halves and the time for each way of moving always come from Health.
+
+**Tips** are fixed rules worked out on the iPhone, up to three to work on and two that went well:
+
+| To work on | When |
+|---|---|
+| Late walking | At least 5% of the race walked in its last 40%, and three times the share walked before |
+| Slower second half | 5% or more slower than the first |
+| Long stops | At least 3 minutes and 2% of the race |
+| Tempo drop | Steps a minute while running or jogging 5% lower in the last third than the first |
+
+Went well: goal time met, faster second half, even pace (halves within 2%), steady tempo (within 2%), under a minute stopped (10 km and up). Races under 3 km only get the goal time.
+
+Only what you type is saved (name, day, distance, times). Results are read from Health again each time, and nothing new is asked for.
+
 ## Sessions
 
 RunCheck builds sessions from Health's minute-by-minute steps, distance and speed.
@@ -163,7 +195,7 @@ Tap a session to open it:
   <img src="screenshots/you-goals.jpg" width="200" alt="You: Goals">
 </p>
 
-- **Tabs**: turn Running, Jogging, Walk, Steps, Energy and Sleep on or off. The switches use the system colour, and each icon shows its kind's colour.
+- **Tabs**: turn Running, Jogging, Walk, Steps, Energy, Sleep and Race on or off. The switches use the system colour, and each icon shows its kind's colour.
 - **Goals**: pick **Daily**, **Weekly** or **Monthly**, then set the goals for that period. Only the tabs that are on show a goal. If no tab is on, the steps goal still shows, because Summary then uses a steps ring.
 
   | Goal | Daily | Weekly | Monthly |
@@ -240,6 +272,7 @@ Each kind has one colour, used for its tab icon, rings, chips, cards and goal va
 | Walk | Blue |
 | Steps | Cyan |
 | Energy | Purple |
+| Race | Pink |
 | You | System default |
 
 ## What's new since 1.0.0

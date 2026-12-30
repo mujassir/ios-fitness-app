@@ -18,40 +18,42 @@ struct ModePickerView: View {
                 .padding(.horizontal, 28)
                 .padding(.top, 8)
 
-            VStack(spacing: 12) {
-                ForEach(ActivityTab.allCases) { tab in
-                    Button {
-                        toggle(tab)
-                    } label: {
-                        HStack(spacing: 14) {
-                            Image(systemName: tab.symbol)
-                                .font(.title3.weight(.semibold))
-                                .foregroundStyle(tab.color)
-                                .frame(width: 28)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(tab.title)
-                                    .font(.headline)
-                                    .foregroundStyle(.primary)
-                                Text(subtitle(for: tab))
-                                    .font(.subheadline)
-                                    .foregroundStyle(.secondary)
+            // Seven tabs don't fit on a smaller iPhone, so the list scrolls.
+            ScrollView {
+                VStack(spacing: 12) {
+                    ForEach(ActivityTab.allCases) { tab in
+                        Button {
+                            toggle(tab)
+                        } label: {
+                            HStack(spacing: 14) {
+                                Image(systemName: tab.symbol)
+                                    .font(.title3.weight(.semibold))
+                                    .foregroundStyle(tab.color)
+                                    .frame(width: 28)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(tab.title)
+                                        .font(.headline)
+                                        .foregroundStyle(.primary)
+                                    Text(subtitle(for: tab))
+                                        .font(.subheadline)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                                Image(systemName: selected.contains(tab) ? "checkmark.circle.fill" : "circle")
+                                    .font(.title2)
+                                    .foregroundStyle(selected.contains(tab) ? tab.color : Color.secondary.opacity(0.35))
                             }
-                            Spacer()
-                            Image(systemName: selected.contains(tab) ? "checkmark.circle.fill" : "circle")
-                                .font(.title2)
-                                .foregroundStyle(selected.contains(tab) ? tab.color : Color.secondary.opacity(0.35))
+                            .padding(16)
+                            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
                         }
-                        .padding(16)
-                        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(selected.contains(tab) ? [.isSelected] : [])
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(selected.contains(tab) ? [.isSelected] : [])
                 }
+                .padding(.horizontal, 24)
+                .padding(.vertical, 28)
             }
-            .padding(.horizontal, 24)
-            .padding(.top, 28)
-
-            Spacer()
+            .scrollBounceBehavior(.basedOnSize)
 
             Button {
                 model.finishModePicker(selected)
@@ -91,6 +93,7 @@ struct ModePickerView: View {
         case .stepper: String(localized: "Daily, weekly and monthly step goals")
         case .energy: String(localized: "Active energy against your kcal goal")
         case .sleep: String(localized: "Time asleep, sleep stages and bedtimes")
+        case .race: String(localized: "Your next race, past results and tips")
         }
     }
 }

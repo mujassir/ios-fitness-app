@@ -1013,6 +1013,22 @@ extension HealthKitService {
         return results
     }
 
+    /// One-minute movement and recorded runs and walks for a race day, read
+    /// from Health. Goes on to 6 am, for races that finish after midnight.
+    func raceDay(_ date: Date) async -> (bins: [ActivityBin], workouts: [RaceWindow]) {
+        let calendar = Calendar.current
+        let start = calendar.startOfDay(for: date)
+        guard isAvailable, start <= .now else { return ([], []) }
+        let nextDay = calendar.date(byAdding: .day, value: 1, to: start) ?? start.addingTimeInterval(24 * 3600)
+        let end = min(nextDay.addingTimeInterval(6 * 3600), .now)
+        async let bins = fetchActivityBins(from: start, to: end)
+        async let workouts = fetchWorkouts(from: start, to: end)
+        let windows = await workouts
+            .filter { [.running, .walking, .hiking, .trackAndField].contains($0.workoutActivityType) }
+            .map { RaceWindow(start: $0.startDate, end: $0.endDate) }
+        return (await bins, windows)
+    }
+
     /// Daily totals from `start` to today: the loaded days, plus earlier ones
     /// read from Health.
     func historyDays(from start: Date) async -> [HealthDaySummary] {

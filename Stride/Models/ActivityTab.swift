@@ -8,11 +8,12 @@ enum ActivityTab: String, CaseIterable, Identifiable {
     case stepper
     case energy
     case sleep
+    case race
 
     var id: String { rawValue }
 
-    /// False for Sleep, which has no ring on Summary and no widget.
-    var isActivity: Bool { self != .sleep }
+    /// False for Sleep and Race, which have no ring on Summary.
+    var isActivity: Bool { self != .sleep && self != .race }
 
     var title: String {
         switch self {
@@ -22,6 +23,7 @@ enum ActivityTab: String, CaseIterable, Identifiable {
         case .stepper: String(localized: "Steps")
         case .energy: String(localized: "Energy")
         case .sleep: String(localized: "Sleep")
+        case .race: String(localized: "Race")
         }
     }
 
@@ -33,6 +35,7 @@ enum ActivityTab: String, CaseIterable, Identifiable {
         case .stepper: "shoeprints.fill"
         case .energy: "flame.fill"
         case .sleep: "bed.double.fill"
+        case .race: "flag.checkered"
         }
     }
 
@@ -44,6 +47,7 @@ enum ActivityTab: String, CaseIterable, Identifiable {
         case .stepper: .steps
         case .energy: .energy
         case .sleep: .sleep
+        case .race: .race
         }
     }
 
@@ -57,6 +61,7 @@ enum ActivityTab: String, CaseIterable, Identifiable {
         case .stepper: Palette.steps
         case .energy: Palette.energy
         case .sleep: Palette.sleep
+        case .race: Palette.race
         }
     }
 
@@ -75,6 +80,7 @@ enum StatsFocus: Hashable {
         case .steps: Palette.steps
         case .energy: Palette.energy
         case .sleep: Palette.sleep
+        case .race: Palette.race
         }
     }
 
@@ -83,6 +89,8 @@ enum StatsFocus: Hashable {
     case steps
     case energy
     case sleep
+    /// Has its own screen (`RaceTabView`), not a stats one.
+    case race
 
     var title: String {
         switch self {
@@ -93,6 +101,7 @@ enum StatsFocus: Hashable {
         case .steps: ActivityTab.stepper.title
         case .energy: ActivityTab.energy.title
         case .sleep: ActivityTab.sleep.title
+        case .race: ActivityTab.race.title
         }
     }
 }

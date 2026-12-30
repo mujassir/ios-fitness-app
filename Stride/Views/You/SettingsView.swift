@@ -384,6 +384,9 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 }
             }
+        case .race:
+            // The race is set in its own row, `RaceGoalRow`.
+            EmptyView()
         case .steps, .summary:
             Stepper(
                 value: stepGoalBinding,
