@@ -12,7 +12,7 @@ What's entered in App Store Connect (app ID 6838771772), so it can be reused for
 
 ### Build and release
 
-- Not built yet. No new Health data types. New: optional notifications for race reminders, asked for only when they are turned on. Confirm the Riyadh registration link is open before submitting. RunCheck is not affiliated with the organiser, and the event's logo is not used. Arabic What's New: `metadata-ar.md`.
+- Build **1.6.1 (1)**, uploaded to TestFlight 30 December 2026 (commit a81c4bb). No new Health data types. New: optional notifications for race reminders, asked for only when they are turned on. Confirm the Riyadh registration link is open before submitting. RunCheck is not affiliated with the organiser, and the event's logo is not used. Arabic What's New: `metadata-ar.md`.
 
 ## Version 1.6.0
 
