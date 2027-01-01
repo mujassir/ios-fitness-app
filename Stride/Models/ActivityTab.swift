@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The optional bottom tabs. Summary and You are always shown.
+/// The optional bottom tabs. Summary and Settings are always shown.
 enum ActivityTab: String, CaseIterable, Identifiable {
     case run
     case jog
@@ -84,6 +84,11 @@ enum StatsFocus: Hashable {
         }
     }
 
+    /// Text on top of `color`, for the selected day, week or month.
+    var onColor: Color {
+        self == .summary ? Palette.onAccent : .white
+    }
+
     case summary
     case kind(ActivityKind)
     case steps
@@ -117,8 +122,8 @@ enum GoalPeriod: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .daily: String(localized: "Daily")
-        case .weekly: String(localized: "Weekly")
-        case .monthly: String(localized: "Monthly")
+        case .weekly: String(localized: "Week")
+        case .monthly: String(localized: "Month")
         }
     }
 

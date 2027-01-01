@@ -21,14 +21,14 @@ enum WhatsNew {
             Feature(
                 symbol: "flag.checkered",
                 title: String(localized: "New Race tab"),
-                detail: String(localized: "See how your past races went, with splits and tips for the next one. Turn it on in You \u{2192} Tabs.")
+                detail: String(localized: "See how your past races went, with splits and tips for the next one. Turn it on in Settings \u{2192} Tabs.")
             )
         ],
         "1.6.0": [
             Feature(
                 symbol: "flag.checkered",
                 title: String(localized: "Race goal"),
-                detail: String(localized: "Add your race in You \u{2192} Goals. The Running tab counts down the days and shows your goal time and pace.")
+                detail: String(localized: "Turn on Race in Settings \u{2192} Tabs, then add your race in Goals. The Running tab counts down the days and shows your goal time and pace.")
             ),
             Feature(
                 symbol: "stopwatch.fill",
@@ -67,7 +67,7 @@ enum WhatsNew {
             Feature(
                 symbol: "moon.zzz.fill",
                 title: String(localized: "Sleep needed tonight"),
-                detail: String(localized: "Your sleep goal, plus a little more after an active day and half your sleep debt. See it in Sleep and in You \u{2192} Goals.")
+                detail: String(localized: "Your sleep goal, plus a little more after an active day and half your sleep debt. See it in Sleep and in Settings \u{2192} Goals.")
             ),
             Feature(
                 symbol: "bed.double.fill",
@@ -94,14 +94,14 @@ enum WhatsNew {
             Feature(
                 symbol: "figure.walk",
                 title: String(localized: "Your step length and weight"),
-                detail: String(localized: "Distance from steps now uses your step length from Apple Health, and energy uses your latest weight. Change it in You \u{2192} Body.")
+                detail: String(localized: "Distance from steps now uses your step length from Apple Health, and energy uses your latest weight. Change it in Settings \u{2192} Body.")
             )
         ],
         "1.4.1": [
             Feature(
                 symbol: "bed.double.fill",
                 title: String(localized: "New Sleep tab"),
-                detail: String(localized: "See each night\u{2019}s sleep stages, bedtime, wake-up and time awake. Turn it on in You \u{2192} Tabs.")
+                detail: String(localized: "See each night\u{2019}s sleep stages, bedtime, wake-up and time awake. Turn it on in Settings \u{2192} Tabs.")
             ),
             Feature(
                 symbol: "chart.bar.fill",
@@ -111,14 +111,14 @@ enum WhatsNew {
             Feature(
                 symbol: "target",
                 title: String(localized: "A sleep goal"),
-                detail: String(localized: "Set the hours you want each night in You \u{2192} Goals, and see how many nights you reached it.")
+                detail: String(localized: "Set the hours you want each night in Settings \u{2192} Goals, and see how many nights you reached it.")
             )
         ],
         "1.4.0": [
             Feature(
                 symbol: "globe",
                 title: String(localized: "RunCheck in Arabic"),
-                detail: String(localized: "The whole app now reads in Arabic, right to left, with numbers in your iPhone\u{2019}s format. To switch, go to You \u{2192} Language.")
+                detail: String(localized: "The whole app now reads in Arabic, right to left, with numbers in your iPhone\u{2019}s format. To switch, go to Settings \u{2192} Language.")
             ),
             Feature(
                 symbol: "target",
@@ -128,12 +128,12 @@ enum WhatsNew {
             Feature(
                 symbol: "arrow.up.forward.circle",
                 title: String(localized: "Suggest higher goals"),
-                detail: String(localized: "Turn it on in You \u{2192} Goals. Once you meet a daily goal on most days, RunCheck offers one about 10% higher.")
+                detail: String(localized: "Turn it on in Settings \u{2192} Goals. Once you meet a daily goal on most days, RunCheck offers one about 10% higher.")
             ),
             Feature(
                 symbol: "gearshape",
                 title: String(localized: "Simpler settings"),
-                detail: String(localized: "Pace settings moved to You \u{2192} Advanced, and Check for Updates now tells you when you\u{2019}re up to date.")
+                detail: String(localized: "Pace settings moved to Settings \u{2192} Walk, jog and run speeds, and Check for Updates now tells you when you\u{2019}re up to date.")
             )
         ],
         "1.3.0": [
@@ -157,8 +157,8 @@ enum WhatsNew {
 
     /// Shown under the features, so people know where the new things live.
     static let footnote: [String: String] = [
-        "1.6.0": String(localized: "Add your race in You \u{2192} Goals \u{2192} Race. To add a RunCheck control, open Control Center, tap +, then Add a Control."),
-        "1.5.5": String(localized: "Find Personal bests and Year in Review in You \u{2192} Highlights. In December and January, Summary shows your year too. With the Hijri calendar, it also shows your Hijri year as it ends."),
+        "1.6.0": String(localized: "Turn on Race in Settings \u{2192} Tabs, then add your race in Goals. To add a RunCheck control, open Control Center, tap +, then Add a Control."),
+        "1.5.5": String(localized: "Find Personal bests and Year in Review in Settings \u{2192} Highlights. In December and January, Summary shows your year too. With the Hijri calendar, it also shows your Hijri year as it ends."),
         "1.5.0": String(localized: "To show your streak on a widget, touch and hold the widget, tap Edit Widget, and turn on Step Streak."),
         "1.4.1": String(localized: "Sleep comes from Apple Health: an Apple Watch worn to bed, the iPhone Sleep Focus schedule, or another sleep app."),
         String(localized: "1.3.0"): String(localized: "To add one, touch and hold the Home Screen, tap Edit, then Add Widget, and choose RunCheck.")
@@ -172,7 +172,7 @@ enum WhatsNew {
 
     static var currentFeatures: [Feature] { releases[currentVersion] ?? [] }
 
-    /// Every version with features, newest first, for You \u{2192} What's New.
+    /// Every version with features, newest first, for Settings \u{2192} What's New.
     static var versions: [String] {
         releases.keys.sorted { $0.compare($1, options: .numeric) == .orderedDescending }
     }
@@ -257,6 +257,7 @@ struct WhatsNewView: View {
             Button(action: onContinue) {
                 Text("Continue")
                     .font(.headline)
+                    .foregroundStyle(Palette.onAccent)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
             }
@@ -270,7 +271,7 @@ struct WhatsNewView: View {
     }
 }
 
-/// Every release's new features, newest first. Opened from You.
+/// Every release's new features, newest first. Opened from Settings.
 struct WhatsNewHistoryView: View {
     var body: some View {
         List {

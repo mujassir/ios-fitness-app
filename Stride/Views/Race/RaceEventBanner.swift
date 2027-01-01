@@ -17,7 +17,7 @@ struct RaceIcon: View {
 
 /// Top of Summary: the next organised race in this region, with a way to set
 /// it up here and a link to register. Closing it hides that event for good;
-/// it stays in You → Goals → Race.
+/// it stays in Settings → Goals → Race.
 struct RaceEventBanner: View {
     @Environment(AppModel.self) private var model
 
@@ -74,6 +74,7 @@ struct RaceEventBanner: View {
             RaceGoalView(event: event)
         } label: {
             Text("Set up my race")
+                .foregroundStyle(Palette.onAccent)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity)
         }

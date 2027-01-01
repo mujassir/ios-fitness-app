@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// You → Goals → Race: the race being trained for. One at a time.
+/// Settings → Goals → Race: the race being trained for. One at a time.
 struct RaceGoalView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -388,7 +388,7 @@ struct TimeWheels: View {
     }
 }
 
-/// The Race row in You → Goals.
+/// The Race row in Settings → Goals, shown while the Race tab is on.
 struct RaceGoalRow: View {
     @Environment(AppModel.self) private var model
 
@@ -406,8 +406,8 @@ struct RaceGoalRow: View {
                 Label {
                     Text("Race")
                 } icon: {
-                    Image(systemName: "flag.checkered")
-                        .foregroundStyle(ActivityKind.run.color)
+                    Image(systemName: ActivityTab.race.symbol)
+                        .foregroundStyle(ActivityTab.race.color)
                 }
             }
         }

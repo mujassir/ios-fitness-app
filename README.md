@@ -29,7 +29,7 @@ No account, no ads, works offline. RunCheck only reads Apple Health, and your da
 The full list, with screenshots of each screen, is in [docs/features.md](docs/features.md).
 
 ### Tabs
-- **Summary** and **You** are always shown. **Running**, **Jogging**, **Walk**, **Steps** and **Energy** are optional tabs. New installs default to **Steps** and pick tabs on first launch; change them any time in **You → Tabs**.
+- **Summary** and **Settings** are always shown. **Running**, **Jogging**, **Walk**, **Steps** and **Energy** are optional tabs. New installs default to **Steps** and pick tabs on first launch; change them any time in **Settings → Tabs**.
 - When the tabs don't all fit, swipe the tab bar.
 - Each kind has one colour everywhere: Summary green, Running red, Jogging orange, Walk blue, Steps cyan, Energy purple.
 
