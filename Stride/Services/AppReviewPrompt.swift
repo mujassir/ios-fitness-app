@@ -16,6 +16,13 @@ enum AppReviewEligibility {
     static let lookbackDays = 7
     static let consecutiveGoalDays = 2
     static let goalDaysInLookback = 4
+    /// Different open days before You → About shows the Rate RunCheck link.
+    static let minimumOpenDaysForRateLink = 3
+
+    /// The link opens the App Store, so it's separate from the system prompt's rules.
+    static func showsRateLink(openDayCount: Int) -> Bool {
+        openDayCount >= minimumOpenDaysForRateLink
+    }
 
     /// Pure rules so unit tests can cover every branch without StoreKit.
     static func isEligible(

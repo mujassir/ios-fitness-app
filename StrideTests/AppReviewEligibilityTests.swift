@@ -113,6 +113,44 @@ final class AppReviewEligibilityTests: XCTestCase {
     }
 
     @MainActor
+    func testRateLinkShowsAfterThreeDifferentOpenDays() {
+        let suite = "AppReviewEligibilityTests.rateLink.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Asia/Riyadh")!
+        let prompt = AppReviewPrompt(defaults: defaults, calendar: calendar, requestReview: {})
+        func open(day: Int, hour: Int) {
+            prompt.recordOpen(now: calendar.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour))!)
+        }
+        func isShown() -> Bool {
+            AppReviewEligibility.showsRateLink(openDayCount: prompt.openDayCount)
+        }
+
+        XCTAssertFalse(isShown())
+        // Several opens on one day count once.
+        for hour in [8, 12, 21] { open(day: 1, hour: hour) }
+        XCTAssertFalse(isShown())
+        open(day: 2, hour: 9)
+        XCTAssertFalse(isShown())
+        // The days don't have to be in a row.
+        open(day: 20, hour: 9)
+        XCTAssertTrue(isShown())
+
+        // Days saved by an earlier launch still count.
+        let relaunched = AppReviewPrompt(defaults: defaults, calendar: calendar, requestReview: {})
+        XCTAssertTrue(AppReviewEligibility.showsRateLink(openDayCount: relaunched.openDayCount))
+    }
+
+    @MainActor
+    func testRateLinkOpensTheAppStoreReviewPage() {
+        XCTAssertEqual(
+            UpdateChecker.writeReviewURL.absoluteString,
+            "https://apps.apple.com/app/id6838771772?action=write-review"
+        )
+    }
+
+    @MainActor
     func testRecordShareIncrements() {
         let suite = "AppReviewEligibilityTests.share.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite)!

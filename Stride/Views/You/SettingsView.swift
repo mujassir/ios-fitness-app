@@ -196,6 +196,9 @@ struct SettingsView: View {
                     LabeledContent("App", value: "RunCheck")
                     LabeledContent("Platform", value: "iPhone")
                     LabeledContent("Version", value: model.updates.currentVersion)
+                    if AppReviewEligibility.showsRateLink(openDayCount: model.reviews.openDayCount) {
+                        Link("Rate RunCheck", destination: UpdateChecker.writeReviewURL)
+                    }
                     NavigationLink("What\u{2019}s New") {
                         WhatsNewHistoryView()
                     }

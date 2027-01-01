@@ -195,6 +195,7 @@ AR = {
     "Platform": "الجهاز",
     "Version": "الإصدار",
     "Version %@": "الإصدار %@",
+    "Rate RunCheck": "قيّم RunCheck",
     "What’s New": "وش الجديد",
     "What’s New in RunCheck": "وش الجديد في RunCheck",
     "Update to %@": "حدّث إلى %@",

@@ -10,6 +10,8 @@ import UIKit
 final class UpdateChecker {
     static let appStoreID = "6838771772"
     static let appStoreURL = URL(string: "itms-apps://apps.apple.com/app/id\(appStoreID)")!
+    /// Opens the App Store page with its Write a Review form.
+    static let writeReviewURL = URL(string: "https://apps.apple.com/app/id\(appStoreID)?action=write-review")!
 
     /// The newer version on the App Store, if there is one this device can install.
     private(set) var availableVersion: String?
