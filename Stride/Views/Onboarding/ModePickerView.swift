@@ -11,7 +11,7 @@ struct ModePickerView: View {
 
             Text("Choose your tabs")
                 .font(.system(size: 34, weight: .bold, design: .rounded))
-            Text("Pick the modes you care about. You can change these any time in You → Tabs.")
+            Text("Pick the modes you care about. You can change these any time in Settings → Tabs.")
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -60,6 +60,7 @@ struct ModePickerView: View {
             } label: {
                 Text("Continue")
                     .font(.headline)
+                    .foregroundStyle(Palette.onAccent)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
             }

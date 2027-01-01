@@ -354,6 +354,17 @@
         }
       }
     },
+    "%@, %@ step": {
+      "comment": "Body weight and walking step length, e.g. 70 kg, 76 cm step",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@، خطوة %2$@"
+          }
+        }
+      }
+    },
     "%@: %@": {
       "localizations": {
         "ar": {
@@ -936,16 +947,6 @@
         }
       }
     },
-    "Access": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الصلاحية"
-          }
-        }
-      }
-    },
     "Active day": {
       "localizations": {
         "ar": {
@@ -1066,36 +1067,6 @@
         }
       }
     },
-    "Add your race in You → Goals → Race. To add a RunCheck control, open Control Center, tap +, then Add a Control.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أضف سباقك من إعداداتي ← الأهداف ← السباق. وعشان تضيف تحكم RunCheck، افتح مركز التحكم واضغط + ثم «إضافة عنصر تحكم»."
-          }
-        }
-      }
-    },
-    "Add your race in You → Goals. The Running tab counts down the days and shows your goal time and pace.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أضف سباقك من إعداداتي ← الأهداف. تبويب الجري يعد لك الأيام ويعرض وقتك وإيقاعك المستهدف."
-          }
-        }
-      }
-    },
-    "Advanced": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إعدادات متقدمة"
-          }
-        }
-      }
-    },
     "After nights at your sleep goal, you take %@ fewer steps the next day.": {
       "localizations": {
         "ar": {
@@ -1116,16 +1087,6 @@
         }
       }
     },
-    "Allow Health access": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اسمح بالوصول لتطبيق الصحة"
-          }
-        }
-      }
-    },
     "Allow Steps, Distance, Energy, and Workouts so Stats can fill in.": {
       "localizations": {
         "ar": {
@@ -1142,16 +1103,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "اسمح بالوصول"
-          }
-        }
-      }
-    },
-    "App": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "التطبيق"
           }
         }
       }
@@ -1253,16 +1204,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "نايم"
-          }
-        }
-      }
-    },
-    "Available": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "متوفر"
           }
         }
       }
@@ -1842,7 +1783,7 @@
         }
       }
     },
-    "Distance from steps now uses your step length from Apple Health, and energy uses your latest weight. Change it in You → Body.": {
+    "Distance from steps now uses your step length from Apple Health, and energy uses your latest weight. Change it in Settings → Body.": {
       "localizations": {
         "ar": {
           "stringUnit": {
@@ -2132,7 +2073,7 @@
         }
       }
     },
-    "Find Personal bests and Year in Review in You → Highlights. In December and January, Summary shows your year too. With the Hijri calendar, it also shows your Hijri year as it ends.": {
+    "Find Personal bests and Year in Review in Settings → Highlights. In December and January, Summary shows your year too. With the Hijri calendar, it also shows your Hijri year as it ends.": {
       "localizations": {
         "ar": {
           "stringUnit": {
@@ -2402,16 +2343,6 @@
         }
       }
     },
-    "Goals are shown for the tabs turned on above. Daily goals fill the rings in Daily view, weekly goals in Week view, and monthly goals in Month view. With Suggest Higher Goals on, Summary offers a goal about 10%% higher once you’ve met a daily goal on %lld of the last %lld days. Running and jogging goals start from your last 30 days.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تطلع الأهداف للتبويبات اللي شغّلتها فوق. الأهداف اليومية تعبّي الحلقات في العرض اليومي، والأسبوعية في عرض الأسبوع، والشهرية في عرض الشهر. إذا شغّلت «اقترح أهداف أعلى»، الملخص يقترح عليك هدف أعلى بحوالي ١٠٪ إذا حققت هدفك اليومي في %1$lld من آخر %2$lld يوم. أهداف الجري والهرولة تبدأ من آخر ٣٠ يوم عندك."
-          }
-        }
-      }
-    },
     "Graph": {
       "localizations": {
         "ar": {
@@ -2438,6 +2369,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "نص ماراثون"
+          }
+        }
+      }
+    },
+    "Health access": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الوصول لتطبيق الصحة"
           }
         }
       }
@@ -2489,16 +2430,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "كيف كان %@؟"
-          }
-        }
-      }
-    },
-    "How fast you move before RunCheck counts it as a jog or a run.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "السرعة اللي بعدها يحسب RunCheck حركتك هرولة أو جري."
           }
         }
       }
@@ -2824,16 +2755,6 @@
         }
       }
     },
-    "Manage access in Health": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تحكم بالصلاحيات في تطبيق الصحة"
-          }
-        }
-      }
-    },
     "Marathon": {
       "localizations": {
         "ar": {
@@ -3081,16 +3002,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "الليلة"
-          }
-        }
-      }
-    },
-    "No": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لا"
           }
         }
       }
@@ -3345,6 +3256,16 @@
         }
       }
     },
+    "Not available": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير متوفر"
+          }
+        }
+      }
+    },
     "Not set up": {
       "localizations": {
         "ar": {
@@ -3515,12 +3436,12 @@
         }
       }
     },
-    "Pace settings moved to You → Advanced, and Check for Updates now tells you when you’re up to date.": {
+    "Pace settings moved to Settings → Walk, jog and run speeds, and Check for Updates now tells you when you’re up to date.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "إعدادات السرعة صارت في إعداداتي ← إعدادات متقدمة، و«دوّر على تحديثات» يعلمك إذا عندك آخر إصدار."
+            "value": "إعدادات السرعة صارت في إعداداتي ← سرعات المشي والهرولة والجري، و«دوّر على تحديثات» يعلمك إذا عندك آخر إصدار."
           }
         }
       }
@@ -3616,7 +3537,7 @@
         }
       }
     },
-    "Pick the modes you care about. You can change these any time in You → Tabs.": {
+    "Pick the modes you care about. You can change these any time in Settings → Tabs.": {
       "localizations": {
         "ar": {
           "stringUnit": {
@@ -3632,16 +3553,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "خطط وين بتوقف، وامش عند محطات الموية بدل ما توقف."
-          }
-        }
-      }
-    },
-    "Platform": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الجهاز"
           }
         }
       }
@@ -3662,6 +3573,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "جرّب اللي بتاكله وتشربه وتلبسه في السباق."
+          }
+        }
+      }
+    },
+    "Preferences": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التفضيلات"
           }
         }
       }
@@ -4307,7 +4228,7 @@
         }
       }
     },
-    "See each night’s sleep stages, bedtime, wake-up and time awake. Turn it on in You → Tabs.": {
+    "See each night’s sleep stages, bedtime, wake-up and time awake. Turn it on in Settings → Tabs.": {
       "localizations": {
         "ar": {
           "stringUnit": {
@@ -4317,7 +4238,7 @@
         }
       }
     },
-    "See how your past races went, with splits and tips for the next one. Turn it on in You → Tabs.": {
+    "See how your past races went, with splits and tips for the next one. Turn it on in Settings → Tabs.": {
       "localizations": {
         "ar": {
           "stringUnit": {
@@ -4377,7 +4298,7 @@
         }
       }
     },
-    "Set the hours you want each night in You → Goals, and see how many nights you reached it.": {
+    "Set the hours you want each night in Settings → Goals, and see how many nights you reached it.": {
       "localizations": {
         "ar": {
           "stringUnit": {
@@ -4403,6 +4324,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "جهّز سباقي"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعداداتي"
           }
         }
       }
@@ -4453,16 +4384,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "الخطوات القصيرة والسريعة تساعدك وقت التعب. تدرّب عليها في آخر جريك الطويل."
-          }
-        }
-      }
-    },
-    "Shows daily steps plus walk, jog, and run sessions from Apple Health.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يعرض خطواتك اليومية وجلسات المشي والهرولة والجري من تطبيق الصحة."
           }
         }
       }
@@ -4687,6 +4608,16 @@
         }
       }
     },
+    "Speeds": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السرعات"
+          }
+        }
+      }
+    },
     "Splits": {
       "localizations": {
         "ar": {
@@ -4897,22 +4828,22 @@
         }
       }
     },
+    "Suggests a goal about 10% higher when you keep meeting a daily one.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يقترح عليك هدف أعلى بحوالي ١٠٪ إذا استمريت تحقق هدفك اليومي."
+          }
+        }
+      }
+    },
     "Summary": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "الملخص"
-          }
-        }
-      }
-    },
-    "Summary and You are always shown. Tap Reorder and drag to change the order of the tab bar, rings and goals. When the tabs don't all fit, swipe the tab bar to see the rest.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "«الملخص» و«إعداداتي» دايم موجودين. اضغط «رتّب» واسحب عشان تغيّر ترتيب التبويبات والحلقات والأهداف. إذا التبويبات ما وسعت كلها، اسحب شريط التبويبات وتشوف الباقي."
           }
         }
       }
@@ -5068,7 +4999,7 @@
         }
       }
     },
-    "The whole app now reads in Arabic, right to left, with numbers in your iPhone’s format. To switch, go to You → Language.": {
+    "The whole app now reads in Arabic, right to left, with numbers in your iPhone’s format. To switch, go to Settings → Language.": {
       "localizations": {
         "ar": {
           "stringUnit": {
@@ -5308,12 +5239,32 @@
         }
       }
     },
-    "Turn it on in You → Goals. Once you meet a daily goal on most days, RunCheck offers one about 10% higher.": {
+    "Turn it on in Settings → Goals. Once you meet a daily goal on most days, RunCheck offers one about 10% higher.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "شغّلها من إعداداتي ← الأهداف. إذا حققت هدفك اليومي أغلب الأيام، RunCheck يقترح عليك هدف أعلى بحوالي ١٠٪."
+          }
+        }
+      }
+    },
+    "Turn on Race in Settings → Tabs, then add your race in Goals. The Running tab counts down the days and shows your goal time and pace.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شغّل السباق من إعداداتي ← التبويبات، وبعدها أضف سباقك من الأهداف. تبويب الجري يعد لك الأيام ويعرض وقتك وإيقاعك المستهدف."
+          }
+        }
+      }
+    },
+    "Turn on Race in Settings → Tabs, then add your race in Goals. To add a RunCheck control, open Control Center, tap +, then Add a Control.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شغّل السباق من إعداداتي ← التبويبات، وبعدها أضف سباقك من الأهداف. وعشان تضيف تحكم RunCheck، افتح مركز التحكم واضغط + ثم «إضافة عنصر تحكم»."
           }
         }
       }
@@ -5348,12 +5299,12 @@
         }
       }
     },
-    "Units": {
+    "Turning a tab off also hides its ring and its goal below.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الوحدات"
+            "value": "إذا وقّفت تبويب، تختفي حلقته وهدفه اللي تحت."
           }
         }
       }
@@ -5414,16 +5365,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "المعتاد %@"
-          }
-        }
-      }
-    },
-    "Version": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الإصدار"
           }
         }
       }
@@ -5504,6 +5445,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "المشي أقل من %1$@. الهرولة من %2$@ إلى %3$@. الجري أسرع من %4$@."
+          }
+        }
+      }
+    },
+    "Walk, jog and run speeds": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سرعات المشي والهرولة والجري"
           }
         }
       }
@@ -5724,16 +5675,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "إيه"
-          }
-        }
-      }
-    },
-    "You": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إعداداتي"
           }
         }
       }
@@ -5978,7 +5919,7 @@
         }
       }
     },
-    "Your sleep goal, plus a little more after an active day and half your sleep debt. See it in Sleep and in You → Goals.": {
+    "Your sleep goal, plus a little more after an active day and half your sleep debt. See it in Sleep and in Settings → Goals.": {
       "localizations": {
         "ar": {
           "stringUnit": {

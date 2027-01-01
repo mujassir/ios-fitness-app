@@ -24,6 +24,7 @@
 		2EDC4629FB542972C1D7ADB2 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 591D3929C7485EFF3653CB66 /* AppSettings.swift */; };
 		340F1B4976C8172E85C4DC09 /* DemoActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 297D46DE0722EFDF9D3A377B /* DemoActivity.swift */; };
 		3411F727B52699B43B6A909F /* CelebrationKeyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC99487B52802DFFC5565D53 /* CelebrationKeyTests.swift */; };
+		7A1C5E20D94B4F6E8B3A2C11 /* TabBarLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1C5E20D94B4F6E8B3A2C12 /* TabBarLayoutTests.swift */; };
 		34DFEAFA10B89C98C12FEB37 /* WhatsNewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B881C3BDC713F5ABB9E1C0F7 /* WhatsNewTests.swift */; };
 		43FD2E5AAB2D5428CD191385 /* RaceGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CEB13BFEFDB8D4899624EA /* RaceGuide.swift */; };
 		459403180DBB70B63C507F05 /* RaceResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFF6894D9C9001C211C1C104 /* RaceResultView.swift */; };
@@ -214,6 +215,7 @@
 		B49AC5C1832C2217F6C0808A /* InsightCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightCards.swift; sourceTree = "<group>"; };
 		B4E5E020E3FC147BC47B3BF2 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		B6247BCDE45177700EA9F6FE /* RaceReminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaceReminders.swift; sourceTree = "<group>"; };
+		7A1C5E20D94B4F6E8B3A2C12 /* TabBarLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarLayoutTests.swift; sourceTree = "<group>"; };
 		B881C3BDC713F5ABB9E1C0F7 /* WhatsNewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsNewTests.swift; sourceTree = "<group>"; };
 		BA78077F1641DBDC8614A1B2 /* WidgetSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshotTests.swift; sourceTree = "<group>"; };
 		BE4BBD5C5AFE5577DC86DC65 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
@@ -451,6 +453,7 @@
 				734C58BF53BCDABC72E9AD56 /* SleepWidgetTests.swift */,
 				71CE0863509C08E4A0AAFF77 /* StepStreakTests.swift */,
 				59A6DD9DFE4B893C21EEA473 /* TrainingPlanTests.swift */,
+				7A1C5E20D94B4F6E8B3A2C12 /* TabBarLayoutTests.swift */,
 				B881C3BDC713F5ABB9E1C0F7 /* WhatsNewTests.swift */,
 				BA78077F1641DBDC8614A1B2 /* WidgetSnapshotTests.swift */,
 			);
@@ -729,6 +732,7 @@
 				09DAE58970769366035546E9 /* SleepWidgetTests.swift in Sources */,
 				88816B806BC25250E01F7ABA /* StepStreakTests.swift in Sources */,
 				AC2924597438D8776F600999 /* TrainingPlanTests.swift in Sources */,
+				7A1C5E20D94B4F6E8B3A2C11 /* TabBarLayoutTests.swift in Sources */,
 				34DFEAFA10B89C98C12FEB37 /* WhatsNewTests.swift in Sources */,
 				721BA1123B709D3DCC586BDB /* WidgetSnapshotTests.swift in Sources */,
 			);

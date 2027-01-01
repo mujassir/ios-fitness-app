@@ -40,15 +40,15 @@ The bottom bar has **Summary**, up to seven optional tabs, and **You**.
 | Energy | Active energy against the energy goal, and energy by kind | No |
 | Sleep | Time asleep against the sleep goal, sleep stages, bedtimes and wake-ups | No |
 | Race | The next race, estimated times, training, past races and tips | No |
-| You | Settings | Always |
+| Settings | Tabs, goals, highlights, preferences, Health access and app info | Always |
 
-- Turn tabs on or off in **You → Tabs**.
-- When the tabs don't all fit, the bar scrolls sideways. Each tab keeps a minimum width, so labels never squash.
-- The selected tab gets a centred highlight. Icons always show their kind's colour, and the label takes the colour when the tab is selected.
+- Turn tabs on or off in **Settings → Tabs**.
+- Up to five tabs share the bar. With more, or with larger text, the bar scrolls sideways and **Settings** stays pinned at the end.
+- The selected tab gets a centred highlight. Icons always show their kind's colour, and labels stay in the text colour.
 - The bar floats over the content. Every screen leaves room at the bottom, so the last card scrolls clear of the bar.
 
 <p>
-  <img src="screenshots/you-tabs.jpg" width="200" alt="Tab switches in You">
+  <img src="screenshots/you-tabs.jpg" width="200" alt="Tab switches in Settings">
   <img src="screenshots/steps-daily.jpg" width="200" alt="Tab bar scrolled to Running, Steps and Energy">
 </p>
 
@@ -134,7 +134,7 @@ Sleep comes from Apple Health: an Apple Watch worn to bed, the iPhone Sleep Focu
 
 Everything about races in one tab. It has no Daily / Week / Month picker, no ring on Summary and no widget.
 
-- **Next race**: the countdown, goal time, goal pace and estimated time. It's the same race as **You → Goals → Race**.
+- **Next race**: the countdown, goal time, goal pace and estimated time. It's the same race as **Settings → Goals → Race**.
 - **For your next race**: what to work on, from the last race.
 - **Estimated race times** and **Running each week**.
 - **Past races**: the goal race moves here after race day, or once its result is in Health on the day. Add earlier races by hand. Half and full marathon distances from the last year are offered under **Was this a race?**. The fastest of two or more races at the same distance gets a trophy.
@@ -178,7 +178,7 @@ RunCheck builds sessions from Health's minute-by-minute steps, distance and spee
 
 Jogging or running under **500 m** is reclassified as Walk (totals and session kind). Walk listability rules still apply for the Sessions list.
 
-Because Health data comes in one-minute steps, a break is always joined if it's a minute or less, whatever the setting. All of these can be changed in **You → Pace** and **You → Sessions**.
+Because Health data comes in one-minute steps, a break is always joined if it's a minute or less, whatever the setting. The speeds can be changed in **Settings → Walk, jog and run speeds**.
 
 ## Session detail
 
@@ -220,7 +220,7 @@ Tap a session to open it:
 
 ## Race training
 
-Works for any race in any city. Set it up in **You → Goals → Race**, or from the Summary banner.
+Works for any race in any city. Set it up in **Settings → Goals → Race** (shown while the Race tab is on), or from the Summary banner.
 
 - **Race**: distance, race day, name and an optional goal time. **Find a race** lists organised events (the first is the Riyadh Marathon, 6 February 2027), which fill in the date, the distances and the organiser's minimum ages.
 - **Training plan**: a distance and a long run for each week up to race day, in five stages: Base, Build (4 to 7 weeks before race week), Peak (3 weeks), Taper (the last 2 weeks) and Race week. It starts from the last 4 full weeks of runs and jogs, goes up by at most about 10% a week, and has an easier week every fourth week. Missed distance isn't added to the next week. When there isn't time to get ready for the distance, setup says so and suggests a shorter one.
@@ -232,8 +232,8 @@ To add an event, add an entry to `RaceEvent.all` in `Stride/Models/RaceEvent.swi
 
 ## Highlights
 
-- **Personal bests** (You → Highlights): fastest km (or mile in miles), 5 km and 10 km from runs and jogs; longest run, jog and walk; most steps in a day and in a week; most distance in a day. Worked out from the last year of Health data at most once an hour, and kept on the iPhone so older records stay. A session that set one shows a trophy in its list and a **Personal best** card in its detail.
-- **Year in Review** (a Summary card in December and January, and You → Highlights; with a Hijri calendar on the iPhone, a Gregorian / Hijri switch and a second Summary card for the Hijri year in Dhu al-Hijjah and Muharram): steps, distance, energy, active days, days at the step goal, each kind's sessions, distance and time, the longest run, best month, most active weekday, longest step streak, personal bests set that year, and sleep (average night, nights at the goal). Pick this year or last year, and share it as a card. Closing a Summary card hides it for that year. Dates and month names follow the review's calendar.
+- **Personal bests** (Settings → Highlights): fastest km (or mile in miles), 5 km and 10 km from runs and jogs; longest run, jog and walk; most steps in a day and in a week; most distance in a day. Worked out from the last year of Health data at most once an hour, and kept on the iPhone so older records stay. A session that set one shows a trophy in its list and a **Personal best** card in its detail.
+- **Year in Review** (a Summary card in December and January, and Settings → Highlights; with a Hijri calendar on the iPhone, a Gregorian / Hijri switch and a second Summary card for the Hijri year in Dhu al-Hijjah and Muharram): steps, distance, energy, active days, days at the step goal, each kind's sessions, distance and time, the longest run, best month, most active weekday, longest step streak, personal bests set that year, and sleep (average night, nights at the goal). Pick this year or last year, and share it as a card. Closing a Summary card hides it for that year. Dates and month names follow the review's calendar.
 - **Sleep and activity** (Sleep tab): compares the last 90 days of sleep with movement: sleep after days at the step goal, steps the day after nights at the sleep goal, and run and jog speed after nights at the sleep goal. Each one shows only with at least 5 days (3 runs or jogs) on each side and a clear difference.
 
 ## Health access
@@ -249,7 +249,7 @@ RunCheck answers fitness questions in Siri, Spotlight and the Shortcuts app with
 | Action | Returns | Try saying |
 |---|---|---|
 | Steps Today | Steps today (number) | "How many steps have I taken in RunCheck" |
-| Distance | Walking, jogging or running distance today, this week or this month (km or mi, from You → Units) | "RunCheck walking distance" |
+| Distance | Walking, jogging or running distance today, this week or this month (km or mi, from Settings → Distance units) | "RunCheck walking distance" |
 | Goal Progress | Percent of the steps, walk, jog, run or energy goal for Daily, Weekly or Monthly | "RunCheck goal progress" |
 | Energy Today | Active energy today (kcal) | "RunCheck energy today" |
 | Open Tab | Opens a tab on today, this week or this month (a tab that's off opens Summary) | "Open Walk in RunCheck" |
@@ -264,7 +264,7 @@ RunCheck answers fitness questions in Siri, Spotlight and the Shortcuts app with
 ## App updates
 
 - About once a day, RunCheck asks Apple's App Store lookup service for the latest version number. If a newer version is out and your iOS version supports it, it shows an alert with **Update** (opens the App Store page) and **Not Now**.
-- Choosing **Not Now** skips that version, so the alert doesn't keep coming back. You can still update from **You → About**.
+- Choosing **Not Now** skips that version, so the alert doesn't keep coming back. You can still update from **Settings → About**.
 - This is the only request RunCheck makes on its own (the App Store page in More from Mujassir loads when you tap an app, and race links open in your browser). It sends only the app's App Store ID and a country code.
 
 ## Speed and loading

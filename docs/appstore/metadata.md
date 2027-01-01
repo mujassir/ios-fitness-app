@@ -179,7 +179,7 @@ SUMMARY, DAY TO MONTH
 
 FOCUS TABS YOU CONTROL
 • Optional Running, Jogging, Walk, Steps and Energy tabs
-• Choose them on first launch; change any time in You → Tabs
+• Choose them on first launch; change any time in Settings → Tabs
 • New installs default to Steps; each tab has its own goals
 • A "by this point" chart compares today with your usual day, and this week with your usual week
 • Swipe left or right to move between days or weeks

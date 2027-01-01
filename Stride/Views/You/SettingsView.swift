@@ -12,232 +12,21 @@ struct SettingsView: View {
             Form {
                 Section {
                 } header: {
-                    ScreenTitle(String(localized: "You"))
+                    ScreenTitle(String(localized: "Settings"))
                         .textCase(nil)
                         .padding(.leading, -20)
                 }
-                Section {
-                    ForEach(model.settings.tabOrder) { tab in
-                        Toggle(isOn: Binding(
-                            get: { model.settings.isTabEnabled(tab) },
-                            set: { setTab(tab, enabled: $0) }
-                        )) {
-                            Label {
-                                Text(tab.title)
-                            } icon: {
-                                Image(systemName: tab.symbol)
-                                    .foregroundStyle(tab.color)
-                            }
-                        }
-                    }
-                    .onMove { source, destination in
-                        withAnimation { model.settings.moveTabs(from: source, to: destination) }
-                    }
-                } header: {
-                    HStack {
-                        Text("Tabs")
-                        Spacer()
-                        Button(isReorderingTabs ? "Done" : "Reorder") {
-                            withAnimation { isReorderingTabs.toggle() }
-                        }
-                        .font(.subheadline.weight(.semibold))
-                        .textCase(nil)
-                    }
-                } footer: {
-                    Text("Summary and You are always shown. Tap Reorder and drag to change the order of the tab bar, rings and goals. When the tabs don't all fit, swipe the tab bar to see the rest.")
-                }
-                .environment(\.editMode, .constant(isReorderingTabs ? .active : .inactive))
+                .listSectionSpacing(.compact)
 
-                Section {
-                    CapsuleSegmentedPicker(
-                        items: GoalPeriod.allCases,
-                        selection: $goalPeriod,
-                        title: \.title
-                    )
-                    .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
-                    .accessibilityLabel("Goal period")
-
-                    ForEach(goalTabs) { tab in
-                        goalRow(tab)
-                    }
-
-                    RaceGoalRow()
-
-                    Toggle("Suggest Higher Goals", isOn: Bindable(model.settings).suggestsGoalIncreases)
-                } header: {
-                    Text("Goals")
-                } footer: {
-                    Text("Goals are shown for the tabs turned on above. Daily goals fill the rings in Daily view, weekly goals in Week view, and monthly goals in Month view. With Suggest Higher Goals on, Summary offers a goal about 10% higher once you\u{2019}ve met a daily goal on \(GoalSuggestions.raiseDaysNeeded) of the last \(GoalSuggestions.raiseWindow) days. Running and jogging goals start from your last 30 days.")
-                }
-
-                Section {
-                    NavigationLink {
-                        PersonalBestsView()
-                    } label: {
-                        Label {
-                            Text("Personal bests")
-                        } icon: {
-                            Image(systemName: "trophy.fill")
-                                .foregroundStyle(.yellow)
-                        }
-                    }
-                    NavigationLink {
-                        YearInReviewView()
-                    } label: {
-                        Label {
-                            Text("Year in Review")
-                        } icon: {
-                            Image(systemName: "sparkles")
-                                .foregroundStyle(Palette.accent)
-                        }
-                    }
-                } header: {
-                    Text("Highlights")
-                }
-
-                Section("Appearance") {
-                    CapsuleSegmentedPicker(
-                        items: AppAppearance.allCases,
-                        selection: Bindable(model.settings).appearance,
-                        title: \.title
-                    )
-                    .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
-                    .accessibilityLabel("Appearance")
-                }
-
-                Section {
-                    Button {
-                        if let url = URL(string: UIApplication.openSettingsURLString) {
-                            UIApplication.shared.open(url)
-                        }
-                    } label: {
-                        LabeledContent("Language", value: currentLanguageName)
-                    }
-                    .foregroundStyle(.primary)
-                } header: {
-                    Text("Language")
-                } footer: {
-                    Text("Opens RunCheck in iPhone Settings. Tap Language there to pick English or Arabic.")
-                }
-
-                Section("Units") {
-                    CapsuleSegmentedPicker(
-                        items: UnitSystem.allCases,
-                        selection: Bindable(model.settings).unitSystem,
-                        title: \.title
-                    )
-                    .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
-                    .accessibilityLabel("Distance units")
-
-                }
-
-                Section {
-                    Toggle("Use weight from Health", isOn: Bindable(model.settings).usesHealthWeight)
-                    if model.settings.weightIsFromHealth {
-                        LabeledContent("Body weight", value: weightLabel(model.settings.weightKilograms))
-                    } else {
-                        Stepper(value: Bindable(model.settings).manualWeightKilograms, in: 30...200, step: 1) {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text("Body weight")
-                                Text(weightLabel(model.settings.manualWeightKilograms))
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                    }
-                    LabeledContent("Walking step length", value: stepLengthLabel)
-                } header: {
-                    Text("Body")
-                } footer: {
-                    Text(bodyFooter)
-                }
-
-                Section {
-                    NavigationLink("Advanced") {
-                        AdvancedSettingsView()
-                    }
-                } footer: {
-                    Text("How fast you move before RunCheck counts it as a jog or a run.")
-                }
-
-                Section("Apple Health") {
-                    LabeledContent("Available") {
-                        Text(model.health.isAvailable ? "Yes" : "No")
-                    }
-                    LabeledContent("Access") {
-                        Text(model.health.isAuthorized ? "Set up" : "Not set up")
-                    }
-                    Button {
-                        if model.health.isAuthorized {
-                            model.health.openHealthApp()
-                        } else {
-                            Task {
-                                await model.health.requestAuthorization()
-                                await model.refresh()
-                            }
-                        }
-                    } label: {
-                        HStack {
-                            Text(healthButtonTitle)
-                            if model.health.isRequesting {
-                                Spacer()
-                                ProgressView()
-                            }
-                        }
-                    }
-                    .disabled(model.health.isRequesting)
-                    if let message = model.health.lastError {
-                        Text(message)
-                            .font(.footnote)
-                            .foregroundStyle(.red)
-                    }
-                }
-
-                Section("About") {
-                    LabeledContent("App", value: "RunCheck")
-                    LabeledContent("Platform", value: "iPhone")
-                    LabeledContent("Version", value: model.updates.currentVersion)
-                    if AppReviewEligibility.showsRateLink(openDayCount: model.reviews.openDayCount) {
-                        Link("Rate RunCheck", destination: UpdateChecker.writeReviewURL)
-                    }
-                    NavigationLink("What\u{2019}s New") {
-                        WhatsNewHistoryView()
-                    }
-                    NavigationLink("More from Mujassir") {
-                        MoreAppsView()
-                    }
-                    if let version = model.updates.availableVersion {
-                        Button("Update to \(version)") { model.updates.openAppStore() }
-                    } else {
-                        Button {
-                            Task { await model.updates.check(force: true) }
-                        } label: {
-                            HStack {
-                                Text(model.updates.status == .checking ? "Checking\u{2026}" : "Check for Updates")
-                                Spacer()
-                                switch model.updates.status {
-                                case .checking:
-                                    ProgressView()
-                                case .upToDate:
-                                    Text("Up to date")
-                                        .foregroundStyle(.secondary)
-                                case .failed:
-                                    Text("Couldn\u{2019}t check")
-                                        .foregroundStyle(.secondary)
-                                case .idle:
-                                    EmptyView()
-                                }
-                            }
-                        }
-                        .disabled(model.updates.status == .checking)
-                    }
-                    Link("Privacy Policy", destination: URL(string: "https://mujassir.com/runcheck/privacy")!)
-                    Link("Support", destination: URL(string: "https://mujassir.com/runcheck/support")!)
-                    Text("Shows daily steps plus walk, jog, and run sessions from Apple Health.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
+                tabsSection
+                goalPeriodSection
+                goalsSection
+                highlightsSection
+                preferencesSection
+                healthSection
+                aboutSection
             }
-            .navigationTitle("You")
+            .navigationTitle("Settings")
             .tint(Palette.accent)
             .alert("No sleep data", isPresented: $showsNoSleepAlert) {
                 Button("Add Anyway") { model.settings.setTab(.sleep, enabled: true) }
@@ -249,16 +38,263 @@ struct SettingsView: View {
             .neutralAlertTint()
             .toolbar(.hidden, for: .navigationBar)
             .contentMargins(.top, 8, for: .scrollContent)
+            // Cards as wide as the ones on the other tabs.
+            .contentMargins(.horizontal, 20, for: .scrollContent)
             .clearsTabBar()
         }
     }
 
-    private func goalLabel(_ title: String, _ value: String, color: Color) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(title)
-            Text(value)
-                .font(.title3.bold().monospacedDigit())
-                .foregroundStyle(color)
+    // MARK: Sections
+
+    private var tabsSection: some View {
+        Section {
+            ForEach(model.settings.tabOrder) { tab in
+                Toggle(isOn: Binding(
+                    get: { model.settings.isTabEnabled(tab) },
+                    set: { setTab(tab, enabled: $0) }
+                )) {
+                    Label {
+                        Text(tab.title)
+                    } icon: {
+                        Image(systemName: tab.symbol)
+                            .foregroundStyle(tab.color)
+                    }
+                }
+                .tint(tab.color)
+            }
+            .onMove { source, destination in
+                withAnimation { model.settings.moveTabs(from: source, to: destination) }
+            }
+        } header: {
+            HStack {
+                Text("Tabs")
+                Spacer()
+                Button(isReorderingTabs ? "Done" : "Reorder") {
+                    withAnimation { isReorderingTabs.toggle() }
+                }
+                .font(.subheadline.weight(.semibold))
+                .textCase(nil)
+            }
+        } footer: {
+            Text("Turning a tab off also hides its ring and its goal below.")
+        }
+        .environment(\.editMode, .constant(isReorderingTabs ? .active : .inactive))
+    }
+
+    /// The period picker sits above the goals card, as it does on the other
+    /// tabs, so it needs its own section.
+    private var goalPeriodSection: some View {
+        Section {
+            CapsuleSegmentedPicker(
+                items: GoalPeriod.allCases,
+                selection: $goalPeriod,
+                title: \.title
+            )
+            .listRowInsets(EdgeInsets())
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+            .accessibilityLabel("Goal period")
+        } header: {
+            Text("Goals")
+        }
+        .listSectionSpacing(8)
+    }
+
+    private var goalsSection: some View {
+        Section {
+            ForEach(goalTabs) { tab in
+                goalRow(tab)
+            }
+
+            if model.settings.isTabEnabled(.race) {
+                RaceGoalRow()
+            }
+
+            Toggle(isOn: Bindable(model.settings).suggestsGoalIncreases) {
+                SettingsLabel("Suggest Higher Goals", symbol: "arrow.up.circle.fill")
+            }
+        } footer: {
+            Text("Suggests a goal about 10% higher when you keep meeting a daily one.")
+        }
+    }
+
+    private var highlightsSection: some View {
+        Section("Highlights") {
+            NavigationLink {
+                PersonalBestsView()
+            } label: {
+                SettingsLabel("Personal bests", symbol: "trophy.fill", color: .yellow)
+            }
+            NavigationLink {
+                YearInReviewView()
+            } label: {
+                SettingsLabel("Year in Review", symbol: "sparkles")
+            }
+        }
+    }
+
+    private var preferencesSection: some View {
+        Section("Preferences") {
+            Picker(selection: Bindable(model.settings).appearance) {
+                ForEach(AppAppearance.allCases) { Text($0.title).tag($0) }
+            } label: {
+                SettingsLabel("Appearance", symbol: "circle.lefthalf.filled")
+            }
+            .pickerStyle(.menu)
+            .tint(Color.secondary)
+
+            Picker(selection: Bindable(model.settings).unitSystem) {
+                ForEach(UnitSystem.allCases) { Text($0.title).tag($0) }
+            } label: {
+                SettingsLabel("Distance units", symbol: "ruler.fill")
+            }
+            .pickerStyle(.menu)
+            .tint(Color.secondary)
+
+            Button {
+                if let url = URL(string: UIApplication.openSettingsURLString) {
+                    UIApplication.shared.open(url)
+                }
+            } label: {
+                SettingsRow("Language", symbol: "globe", value: currentLanguageName, opensOutside: true)
+            }
+            .accessibilityHint("Opens RunCheck in iPhone Settings. Tap Language there to pick English or Arabic.")
+
+            NavigationLink {
+                BodySettingsView()
+            } label: {
+                SettingsRow("Body", symbol: "figure.stand", value: bodySummary)
+            }
+
+            NavigationLink {
+                SpeedSettingsView()
+            } label: {
+                SettingsLabel("Walk, jog and run speeds", symbol: "speedometer")
+            }
+        }
+    }
+
+    private var healthSection: some View {
+        Section("Apple Health") {
+            Button {
+                if model.health.isAuthorized {
+                    model.health.openHealthApp()
+                } else {
+                    Task {
+                        await model.health.requestAuthorization()
+                        await model.refresh()
+                    }
+                }
+            } label: {
+                SettingsRow(
+                    "Health access",
+                    symbol: "heart.fill",
+                    color: .pink,
+                    value: healthStatus,
+                    opensOutside: model.health.isAuthorized,
+                    isWorking: model.health.isRequesting
+                )
+            }
+            .disabled(model.health.isRequesting || !model.health.isAvailable)
+            if let message = model.health.lastError {
+                Text(message)
+                    .font(.footnote)
+                    .foregroundStyle(.red)
+            }
+        }
+    }
+
+    private var aboutSection: some View {
+        Section {
+            if AppReviewEligibility.showsRateLink(openDayCount: model.reviews.openDayCount) {
+                Link(destination: UpdateChecker.writeReviewURL) {
+                    SettingsRow("Rate RunCheck", symbol: "star.fill", color: .yellow, opensOutside: true)
+                }
+            }
+            NavigationLink {
+                WhatsNewHistoryView()
+            } label: {
+                SettingsLabel("What\u{2019}s New", symbol: "gift.fill")
+            }
+            NavigationLink {
+                MoreAppsView()
+            } label: {
+                SettingsLabel("More from Mujassir", symbol: "square.grid.2x2.fill")
+            }
+            if let version = model.updates.availableVersion {
+                Button {
+                    model.updates.openAppStore()
+                } label: {
+                    SettingsRow("Update to \(version)", symbol: "arrow.down.circle.fill", opensOutside: true)
+                }
+            } else {
+                Button {
+                    Task { await model.updates.check(force: true) }
+                } label: {
+                    SettingsRow(
+                        "Check for Updates",
+                        symbol: "arrow.triangle.2.circlepath",
+                        value: updateStatus,
+                        isWorking: model.updates.status == .checking
+                    )
+                }
+                .disabled(model.updates.status == .checking)
+            }
+            Link(destination: URL(string: "https://mujassir.com/runcheck/privacy")!) {
+                SettingsRow("Privacy Policy", symbol: "lock.fill", opensOutside: true)
+            }
+            Link(destination: URL(string: "https://mujassir.com/runcheck/support")!) {
+                SettingsRow("Support", symbol: "questionmark.circle.fill", opensOutside: true)
+            }
+        } header: {
+            Text("About")
+        } footer: {
+            Text(verbatim: "RunCheck \(model.updates.currentVersion)")
+                .frame(maxWidth: .infinity)
+                .padding(.top, 8)
+        }
+    }
+
+    private var bodySummary: String {
+        let metric = model.settings.usesMetric
+        let weight = Formatters.bodyWeight(model.settings.weightKilograms, metric: metric)
+        let step = Formatters.stepLength(model.settings.walkStrideMeters, metric: metric)
+        return String(localized: "\(weight), \(step) step", comment: "Body weight and walking step length, e.g. 70 kg, 76 cm step")
+    }
+
+    private var healthStatus: String {
+        if model.health.isRequesting { return String(localized: "Waiting for Health…") }
+        guard model.health.isAvailable else { return String(localized: "Not available") }
+        return model.health.isAuthorized ? String(localized: "Set up") : String(localized: "Not set up")
+    }
+
+    private var updateStatus: String? {
+        switch model.updates.status {
+        case .checking: String(localized: "Checking\u{2026}")
+        case .upToDate: String(localized: "Up to date")
+        case .failed: String(localized: "Couldn\u{2019}t check")
+        case .idle: nil
+        }
+    }
+
+    // MARK: Goals
+
+    private func goalLabel(_ title: String, _ value: String, tab: ActivityTab, isSet: Bool = true, note: String? = nil) -> some View {
+        Label {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                Text(value)
+                    .font(.title3.bold().monospacedDigit())
+                    .foregroundStyle(isSet ? tab.color : Color.secondary)
+                if let note {
+                    Text(note)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        } icon: {
+            Image(systemName: tab.symbol)
+                .foregroundStyle(tab.color)
         }
     }
 
@@ -338,7 +374,7 @@ struct SettingsView: View {
                     in: goalPeriod.distanceRangeKm,
                     step: goalPeriod.distanceIncrementKm
                 ) {
-                    goalLabel(goalTitle(kind), goalDistance(goal), color: kind.color)
+                    goalLabel(goalTitle(kind), goalDistance(goal), tab: tab)
                 }
                 .swipeActions {
                     if kind != .walk {
@@ -349,7 +385,7 @@ struct SettingsView: View {
                 }
             } else {
                 HStack {
-                    goalLabel(goalTitle(kind), String(localized: "No goal"), color: .secondary)
+                    goalLabel(goalTitle(kind), String(localized: "No goal"), tab: tab, isSet: false)
                     Spacer()
                     Button("Set Goal") {
                         model.settings.setDistanceGoalKm(startingGoalKm(kind), for: kind, goalPeriod)
@@ -367,7 +403,7 @@ struct SettingsView: View {
                 goalLabel(
                     String(localized: "Energy"),
                     String(localized: "\(Formatters.steps(model.settings.energyGoal(goalPeriod))) kcal"),
-                    color: SummaryRings.energyColor
+                    tab: .energy
                 )
             }
         case .sleep:
@@ -376,16 +412,12 @@ struct SettingsView: View {
                 in: GoalDefaults.sleepHoursRange,
                 step: GoalDefaults.sleepHoursIncrement
             ) {
-                VStack(alignment: .leading, spacing: 4) {
-                    goalLabel(
-                        String(localized: "Sleep per night"),
-                        Formatters.sleepDuration(model.settings.sleepGoalHours * 3600),
-                        color: Palette.sleep
-                    )
-                    Text(sleepNeededText)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
+                goalLabel(
+                    String(localized: "Sleep per night"),
+                    Formatters.sleepDuration(model.settings.sleepGoalHours * 3600),
+                    tab: .sleep,
+                    note: sleepNeededText
+                )
             }
         case .race:
             // The race is set in its own row, `RaceGoalRow`.
@@ -396,7 +428,7 @@ struct SettingsView: View {
                 in: goalPeriod.stepRange,
                 step: goalPeriod.stepIncrement
             ) {
-                goalLabel(String(localized: "Steps"), Formatters.steps(model.settings.stepGoal(goalPeriod)), color: SummaryRings.stepsColor)
+                goalLabel(String(localized: "Steps"), Formatters.steps(model.settings.stepGoal(goalPeriod)), tab: .stepper)
             }
         }
     }
@@ -459,26 +491,116 @@ struct SettingsView: View {
         let locale = Locale(identifier: code)
         return locale.localizedString(forLanguageCode: code)?.localizedCapitalized ?? code
     }
+}
 
-    private var healthButtonTitle: String {
-        if model.health.isRequesting { return String(localized: "Waiting for Health…") }
-        return model.health.isAuthorized ? String(localized: "Manage access in Health") : String(localized: "Allow Health access")
+// MARK: - Rows
+
+/// A settings row's icon and title. Rows that aren't about one activity use
+/// the accent, so activity colours keep their meaning.
+private struct SettingsLabel: View {
+    let title: LocalizedStringKey
+    let symbol: String
+    let color: Color
+
+    init(_ title: LocalizedStringKey, symbol: String, color: Color = Palette.accent) {
+        self.title = title
+        self.symbol = symbol
+        self.color = color
+    }
+
+    var body: some View {
+        Label {
+            Text(title)
+                .foregroundStyle(Color.primary)
+        } icon: {
+            Image(systemName: symbol)
+                .foregroundStyle(color)
+        }
+    }
+}
+
+/// A `SettingsLabel` with its current value, for buttons and links. Colours
+/// are set here because a button would otherwise tint its text green.
+private struct SettingsRow: View {
+    let label: SettingsLabel
+    let value: String?
+    /// Shows an arrow: the row leaves RunCheck for another app or a website.
+    let opensOutside: Bool
+    let isWorking: Bool
+
+    init(
+        _ title: LocalizedStringKey,
+        symbol: String,
+        color: Color = Palette.accent,
+        value: String? = nil,
+        opensOutside: Bool = false,
+        isWorking: Bool = false
+    ) {
+        label = SettingsLabel(title, symbol: symbol, color: color)
+        self.value = value
+        self.opensOutside = opensOutside
+        self.isWorking = isWorking
+    }
+
+    var body: some View {
+        HStack {
+            label
+            Spacer()
+            if let value {
+                Text(value)
+                    .foregroundStyle(Color.secondary)
+                    .multilineTextAlignment(.trailing)
+            }
+            if isWorking {
+                ProgressView()
+            } else if opensOutside {
+                Image(systemName: "arrow.up.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Color(uiColor: .tertiaryLabel))
+                    .accessibilityHidden(true)
+            }
+        }
+        .contentShape(Rectangle())
+    }
+}
+
+// MARK: - Body
+
+/// Weight, used for energy, and step length, used for distance from steps.
+private struct BodySettingsView: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        Form {
+            Section {
+                Toggle("Use weight from Health", isOn: Bindable(model.settings).usesHealthWeight)
+                if model.settings.weightIsFromHealth {
+                    LabeledContent("Body weight", value: weightLabel(model.settings.weightKilograms))
+                } else {
+                    Stepper(value: Bindable(model.settings).manualWeightKilograms, in: 30...200, step: 1) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Body weight")
+                            Text(weightLabel(model.settings.manualWeightKilograms))
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                LabeledContent("Walking step length", value: stepLengthLabel)
+            } footer: {
+                Text(bodyFooter)
+            }
+        }
+        .navigationTitle("Body")
+        .navigationBarTitleDisplayMode(.inline)
+        .clearsTabBar()
     }
 
     private func weightLabel(_ kilograms: Double) -> String {
-        if model.settings.usesMetric {
-            return String(localized: "\(Int(kilograms.rounded())) kg")
-        }
-        let pounds = kilograms * 2.20462
-        return String(localized: "\(Int(pounds.rounded())) lb")
+        Formatters.bodyWeight(kilograms, metric: model.settings.usesMetric)
     }
 
     private var stepLengthLabel: String {
-        let meters = model.settings.walkStrideMeters
-        if model.settings.usesMetric {
-            return String(localized: "\(Int((meters * 100).rounded())) cm")
-        }
-        return String(localized: "\(Int((meters / 0.0254).rounded())) in")
+        Formatters.stepLength(model.settings.walkStrideMeters, metric: model.settings.usesMetric)
     }
 
     private var bodyFooter: String {
@@ -497,13 +619,15 @@ struct SettingsView: View {
     }
 }
 
-/// Settings most people never need: the speeds that separate walk, jog and run.
-struct AdvancedSettingsView: View {
+// MARK: - Speeds
+
+/// The speeds that separate walk, jog and run.
+private struct SpeedSettingsView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
         Form {
-            Section("Pace") {
+            Section {
                 Stepper(value: Bindable(model.settings).jogMinSpeedKmh, in: 2...10, step: 0.5) {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Jog starts at")
@@ -518,16 +642,16 @@ struct AdvancedSettingsView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
+            } footer: {
                 Text("Walk is under \(speedLabel(model.settings.jogMinSpeedKmh)). Jog is \(speedLabel(model.settings.jogMinSpeedKmh))–\(speedLabel(model.settings.runMinSpeedKmh)). Run is faster than \(speedLabel(model.settings.runMinSpeedKmh)).")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
             }
         }
-        .navigationTitle("Advanced")
+        .navigationTitle("Speeds")
         .navigationBarTitleDisplayMode(.inline)
+        .clearsTabBar()
     }
 
     private func speedLabel(_ kmh: Double) -> String {
-        Formatters.speed(kmh, metric: true)
+        Formatters.speed(kmh, metric: model.settings.usesMetric)
     }
 }

@@ -57,11 +57,12 @@ struct OnboardingView: View {
                 HStack {
                     if isWorking {
                         ProgressView()
-                            .tint(.white)
+                            .tint(Palette.onAccent)
                     }
                     Text("Continue")
                         .font(.headline)
                 }
+                .foregroundStyle(Palette.onAccent)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)
             }

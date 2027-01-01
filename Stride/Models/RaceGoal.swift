@@ -1,6 +1,6 @@
 import Foundation
 
-/// The race someone is training for: one at a time, set in You → Goals.
+/// The race someone is training for: one at a time, set in Settings → Goals.
 struct RaceGoal: Codable, Equatable, Sendable {
     enum Distance: String, Codable, CaseIterable, Identifiable, Sendable {
         case fiveK

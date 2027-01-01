@@ -394,7 +394,7 @@ final class AppSettings {
         }
     }
 
-    /// The race being trained for, set in You → Goals → Race. One at a time.
+    /// The race being trained for, set in Settings → Goals → Race. One at a time.
     var raceGoal: RaceGoal? {
         didSet {
             guard raceGoal != oldValue else { return }
@@ -451,7 +451,7 @@ final class AppSettings {
 
     var usesMetric: Bool { unitSystem == .metric }
 
-    /// The weight typed in You. Used when Health has none, or when
+    /// The weight typed in Settings. Used when Health has none, or when
     /// `usesHealthWeight` is off.
     var manualWeightKilograms: Double {
         didSet { UserDefaults.standard.set(manualWeightKilograms, forKey: Keys.weight) }
@@ -473,7 +473,7 @@ final class AppSettings {
     }
 
     /// The weight for energy estimates: Health's when it's on and known,
-    /// otherwise the one typed in You.
+    /// otherwise the one typed in Settings.
     var weightKilograms: Double {
         if usesHealthWeight, let healthWeightKilograms { return healthWeightKilograms }
         return manualWeightKilograms

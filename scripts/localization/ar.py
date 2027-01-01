@@ -57,7 +57,7 @@ AR = {
     "Steps": "الخطوات",
     "Energy": "الطاقة",
     "Summary": "الملخص",
-    "You": "إعداداتي",
+    "Settings": "إعداداتي",
     "Daily": "يومي",
     "Weekly": "أسبوعي",
     "Monthly": "شهري",
@@ -158,42 +158,35 @@ AR = {
     "Raise Goal": "ارفع الهدف",
     "You met your %@ goal on %lld of the last %lld days. Try %@ a day instead of %@?":
         "حققت هدف %1$@ في %2$lld من آخر %3$lld يوم. وش رايك تخليه %4$@ باليوم بدل %5$@؟",
-    "Goals are shown for the tabs turned on above. Daily goals fill the rings in Daily view, weekly goals in Week view, and monthly goals in Month view. With Suggest Higher Goals on, Summary offers a goal about 10%% higher once you’ve met a daily goal on %lld of the last %lld days. Running and jogging goals start from your last 30 days.":
-        "تطلع الأهداف للتبويبات اللي شغّلتها فوق. الأهداف اليومية تعبّي الحلقات في العرض اليومي، والأسبوعية في عرض الأسبوع، والشهرية في عرض الشهر. إذا شغّلت «اقترح أهداف أعلى»، الملخص يقترح عليك هدف أعلى بحوالي ١٠٪ إذا حققت هدفك اليومي في %1$lld من آخر %2$lld يوم. أهداف الجري والهرولة تبدأ من آخر ٣٠ يوم عندك.",
 
     # Settings
+    "Turning a tab off also hides its ring and its goal below.": "إذا وقّفت تبويب، تختفي حلقته وهدفه اللي تحت.",
+    "Suggests a goal about 10% higher when you keep meeting a daily one.": "يقترح عليك هدف أعلى بحوالي ١٠٪ إذا استمريت تحقق هدفك اليومي.",
+    "Preferences": "التفضيلات",
+    "Walk, jog and run speeds": "سرعات المشي والهرولة والجري",
+    "Speeds": "السرعات",
+    "%@, %@ step": "%1$@، خطوة %2$@",
+    "Health access": "الوصول لتطبيق الصحة",
+    "Not available": "غير متوفر",
     "Tabs": "التبويبات",
     "Done": "تم",
     "Reorder": "رتّب",
-    "Summary and You are always shown. Tap Reorder and drag to change the order of the tab bar, rings and goals. When the tabs don't all fit, swipe the tab bar to see the rest.":
-        "«الملخص» و«إعداداتي» دايم موجودين. اضغط «رتّب» واسحب عشان تغيّر ترتيب التبويبات والحلقات والأهداف. إذا التبويبات ما وسعت كلها، اسحب شريط التبويبات وتشوف الباقي.",
     "Appearance": "المظهر",
     "Language": "اللغة",
     "Opens RunCheck in iPhone Settings. Tap Language there to pick English or Arabic.":
         "يفتح لك إعدادات RunCheck في الجوال. اضغط على «اللغة» هناك واختر العربية أو الإنجليزية.",
-    "Units": "الوحدات",
     "Distance units": "وحدة المسافة",
     "Body weight": "وزنك",
-    "Advanced": "إعدادات متقدمة",
-    "How fast you move before RunCheck counts it as a jog or a run.": "السرعة اللي بعدها يحسب RunCheck حركتك هرولة أو جري.",
     "Jog starts at": "الهرولة تبدأ من",
     "Run starts at": "الجري يبدأ من",
     "Walk is under %@. Jog is %@–%@. Run is faster than %@.": "المشي أقل من %1$@. الهرولة من %2$@ إلى %3$@. الجري أسرع من %4$@.",
     "Apple Health": "تطبيق الصحة",
-    "Available": "متوفر",
-    "Access": "الصلاحية",
     "Yes": "إيه",
-    "No": "لا",
     "Set up": "مفعّلة",
     "Not set up": "مو مفعّلة",
     "Waiting for Health…": "ننتظر تطبيق الصحة…",
-    "Manage access in Health": "تحكم بالصلاحيات في تطبيق الصحة",
-    "Allow Health access": "اسمح بالوصول لتطبيق الصحة",
     "Allow access": "اسمح بالوصول",
     "About": "عن التطبيق",
-    "App": "التطبيق",
-    "Platform": "الجهاز",
-    "Version": "الإصدار",
     "Version %@": "الإصدار %@",
     "Rate RunCheck": "قيّم RunCheck",
     "What’s New": "وش الجديد",
@@ -205,7 +198,6 @@ AR = {
     "Couldn’t check": "ما قدرنا نتحقق",
     "Privacy Policy": "سياسة الخصوصية",
     "Support": "الدعم",
-    "Shows daily steps plus walk, jog, and run sessions from Apple Health.": "يعرض خطواتك اليومية وجلسات المشي والهرولة والجري من تطبيق الصحة.",
 
     # Onboarding and alerts
     "RunCheck": "RunCheck",
@@ -218,7 +210,7 @@ AR = {
     "RunCheck only reads Apple Health. Nothing leaves your iPhone.": "تطبيق RunCheck يقرأ من تطبيق الصحة بس، ولا شي يطلع من جوالك.",
     "Continue": "كمّل",
     "Choose your tabs": "اختر تبويباتك",
-    "Pick the modes you care about. You can change these any time in You → Tabs.": "اختر اللي يهمك. تقدر تغيّرها متى ما بغيت من إعداداتي ← التبويبات.",
+    "Pick the modes you care about. You can change these any time in Settings → Tabs.": "اختر اللي يهمك. تقدر تغيّرها متى ما بغيت من إعداداتي ← التبويبات.",
     "Distance, pace and run sessions": "المسافة والإيقاع وجلسات الجري",
     "Easy-pace runs, tracked separately": "جري بإيقاع خفيف، ينحسب لحاله",
     "Steady walks that count as sessions": "مشي منتظم ينحسب جلسات",
@@ -265,14 +257,14 @@ AR = {
         "عشان تضيف وحدة، اضغط مطوّل على الشاشة الرئيسية، بعدين «تعديل» ثم «إضافة أداة»، واختر RunCheck.",
     "Easier goals to start": "أهداف أسهل للبداية",
     "RunCheck in Arabic": "صار RunCheck بالعربي",
-    "The whole app now reads in Arabic, right to left, with numbers in your iPhone’s format. To switch, go to You → Language.":
+    "The whole app now reads in Arabic, right to left, with numbers in your iPhone’s format. To switch, go to Settings → Language.":
         "التطبيق كله صار بالعربي ومن اليمين لليسار، والأرقام حسب إعدادات جوالك. عشان تغيّر اللغة، روح إعداداتي ← اللغة.",
     "New goals start at 4,000 steps a day, with walk and energy goals to match. Running and jogging goals start from your last 30 days when you set them.":
         "الأهداف الجديدة تبدأ من ٤٬٠٠٠ خطوة باليوم، ومعها أهداف مشي وطاقة تناسبها. وأهداف الجري والهرولة تبدأ من آخر ٣٠ يوم لما تحطها.",
     "Simpler settings": "إعدادات أبسط",
-    "Pace settings moved to You → Advanced, and Check for Updates now tells you when you’re up to date.":
-        "إعدادات السرعة صارت في إعداداتي ← إعدادات متقدمة، و«دوّر على تحديثات» يعلمك إذا عندك آخر إصدار.",
-    "Turn it on in You → Goals. Once you meet a daily goal on most days, RunCheck offers one about 10% higher.":
+    "Pace settings moved to Settings → Walk, jog and run speeds, and Check for Updates now tells you when you’re up to date.":
+        "إعدادات السرعة صارت في إعداداتي ← سرعات المشي والهرولة والجري، و«دوّر على تحديثات» يعلمك إذا عندك آخر إصدار.",
+    "Turn it on in Settings → Goals. Once you meet a daily goal on most days, RunCheck offers one about 10% higher.":
         "شغّلها من إعداداتي ← الأهداف. إذا حققت هدفك اليومي أغلب الأيام، RunCheck يقترح عليك هدف أعلى بحوالي ١٠٪.",
     # Sleep tab
     "%@ – %@, %@": "%1$@ – %2$@، %3$@",
@@ -344,20 +336,20 @@ AR = {
         "القيلولة تنحسب من دين النوم، بس ما تنحسب من مدة نوم الليلة.",
     "Time short of your goal over the past week, less any extra sleep.":
         "الوقت اللي نقص عن هدفك خلال الأسبوع اللي فات، بعد ما ننقص منه أي نوم زيادة.",
-    # You → Goals, sleep needed tonight
+    # Settings → Goals, sleep needed tonight
     "Sleep needed tonight: %@": "النوم اللي تحتاجه الليلة: %@",
     "Sleep needed tonight: %@ (%@)": "النوم اللي تحتاجه الليلة: %1$@ (%2$@)",
     "+%@ active day": "+%@ ليوم نشيط",
     "+%@ sleep debt": "+%@ دين نوم",
     # What's New 1.4.1
     "New Sleep tab": "تبويب النوم الجديد",
-    "See each night’s sleep stages, bedtime, wake-up and time awake. Turn it on in You → Tabs.":
+    "See each night’s sleep stages, bedtime, wake-up and time awake. Turn it on in Settings → Tabs.":
         "شوف مراحل نومك كل ليلة، وموعد نومك وصحيانك، وكم صحيت. شغّله من إعداداتي ← التبويبات.",
     "Sleep by week and month": "نومك بالأسبوع والشهر",
     "Week and Month chart your time asleep each night, with your average bedtime, wake-up and how steady your schedule is.":
         "عرض الأسبوع والشهر يرسم لك مدة نومك كل ليلة، مع معدل موعد نومك وصحيانك ومدى انتظام مواعيدك.",
     "A sleep goal": "هدف للنوم",
-    "Set the hours you want each night in You → Goals, and see how many nights you reached it.":
+    "Set the hours you want each night in Settings → Goals, and see how many nights you reached it.":
         "حدد كم ساعة تبي تنام كل ليلة من إعداداتي ← الأهداف، وشوف كم ليلة حققته.",
 }
 
@@ -527,7 +519,7 @@ AR.update({
     "Step streaks": "سلاسل الخطوات",
     "Summary counts the days in a row you reach your step goal, and your best streak. Widgets can show it too.": "الملخص يحسب كم يوم ورا بعض وصلت فيه هدف خطواتك، وأفضل سلسلة لك. والودجت تقدر تعرضها بعد.",
     "Your step length and weight": "طول خطوتك ووزنك",
-    "Distance from steps now uses your step length from Apple Health, and energy uses your latest weight. Change it in You → Body.": "المسافة من الخطوات صارت تستخدم طول خطوتك من تطبيق الصحة، والطاقة تستخدم آخر وزن لك. غيّرها من إعداداتي ← الجسم.",
+    "Distance from steps now uses your step length from Apple Health, and energy uses your latest weight. Change it in Settings → Body.": "المسافة من الخطوات صارت تستخدم طول خطوتك من تطبيق الصحة، والطاقة تستخدم آخر وزن لك. غيّرها من إعداداتي ← الجسم.",
     "To show your streak on a widget, touch and hold the widget, tap Edit Widget, and turn on Step Streak.": "عشان تعرض السلسلة في الودجت، اضغط مطولاً على الودجت، واختر تعديل الودجت، وشغّل سلسلة الخطوات.",
 })
 
@@ -590,7 +582,7 @@ AR.update({
         "من آخر %lld يوم في تطبيق الصحة. الارتباط مو دايم يعني إنه السبب.",
 })
 
-# What’s New 1.5.5 and 1.5.1, and the What's New list in You
+# What’s New 1.5.5 and 1.5.1, and the What's New list in Settings
 AR.update({
     "Version %@ (this version)": "الإصدار %@ (هذا الإصدار)",
     "Your fastest km, 5 km and 10 km, longest run, jog and walk, and best step days and weeks. Sessions that set a record get a trophy.":
@@ -599,10 +591,10 @@ AR.update({
         "سنتك بالخطوات والمسافة والجلسات وأفضل شهر والسلاسل والنوم. شاركها كبطاقة، أو ارجع وشوف السنة اللي قبل.",
     "The Sleep tab shows how your sleep links to your steps and run speed over the last 90 days.":
         "تبويب النوم يوريك كيف نومك مرتبط بخطواتك وسرعة جريك خلال آخر ٩٠ يوم.",
-    "Find Personal bests and Year in Review in You → Highlights. In December and January, Summary shows your year too. With the Hijri calendar, it also shows your Hijri year as it ends.":
+    "Find Personal bests and Year in Review in Settings → Highlights. In December and January, Summary shows your year too. With the Hijri calendar, it also shows your Hijri year as it ends.":
         "تلقى أفضل أرقامك وملخص السنة في إعداداتي ← أبرز الإنجازات. وفي ديسمبر ويناير، الملخص يعرض لك سنتك بعد. وإذا كان جوالك على التقويم الهجري، يعرض لك سنتك الهجرية بعد في آخرها.",
     "Sleep needed tonight": "النوم اللي تحتاجه الليلة",
-    "Your sleep goal, plus a little more after an active day and half your sleep debt. See it in Sleep and in You → Goals.":
+    "Your sleep goal, plus a little more after an active day and half your sleep debt. See it in Sleep and in Settings → Goals.":
         "هدف نومك، وزيادة بسيطة بعد يوم نشيط، ونص دين النوم. تلقاه في النوم وفي إعداداتي ← الأهداف.",
     "More accurate nights": "ليالي أدق",
     "Naps are kept apart from your main sleep, one source is used when two record the same night, and new cards show naps, restorative sleep and sleep debt.":
@@ -664,13 +656,13 @@ AR.update({
     "Fastest half marathon": "أسرع نص ماراثون",
     "Fastest marathon": "أسرع ماراثون",
     "Race goal": "هدف السباق",
-    "Add your race in You → Goals. The Running tab counts down the days and shows your goal time and pace.": "أضف سباقك من إعداداتي ← الأهداف. تبويب الجري يعد لك الأيام ويعرض وقتك وإيقاعك المستهدف.",
+    "Turn on Race in Settings → Tabs, then add your race in Goals. The Running tab counts down the days and shows your goal time and pace.": "شغّل السباق من إعداداتي ← التبويبات، وبعدها أضف سباقك من الأهداف. تبويب الجري يعد لك الأيام ويعرض وقتك وإيقاعك المستهدف.",
     "Race times": "أوقات السباق",
     "Personal bests now include your fastest half marathon and marathon, with estimated race times from your last 8 weeks.": "أفضل أرقامك صارت تشمل أسرع نص ماراثون وماراثون، مع أوقات سباق متوقعة من آخر ٨ أسابيع.",
     "The Running tab’s Week view shows your running each week and your long run, against your weekly goal.": "عرض الأسبوع في تبويب الجري يوريك جريك كل أسبوع وأطول جري، مقارنة بهدفك الأسبوعي.",
     "Control Center": "مركز التحكم",
     "Add RunCheck to Control Center or the Action button to see today’s steps or open a tab.": "أضف RunCheck لمركز التحكم أو زر الإجراءات عشان تشوف خطوات اليوم أو تفتح تبويب.",
-    "Add your race in You → Goals → Race. To add a RunCheck control, open Control Center, tap +, then Add a Control.": "أضف سباقك من إعداداتي ← الأهداف ← السباق. وعشان تضيف تحكم RunCheck، افتح مركز التحكم واضغط + ثم «إضافة عنصر تحكم».",
+    "Turn on Race in Settings → Tabs, then add your race in Goals. To add a RunCheck control, open Control Center, tap +, then Add a Control.": "شغّل السباق من إعداداتي ← التبويبات، وبعدها أضف سباقك من الأهداف. وعشان تضيف تحكم RunCheck، افتح مركز التحكم واضغط + ثم «إضافة عنصر تحكم».",
     "Open RunCheck": "افتح RunCheck",
     "Shows today's steps. Tap to open Steps in RunCheck.": "يعرض خطواتك اليوم. اضغط عشان تفتح الخطوات في RunCheck."
 })
@@ -697,7 +689,7 @@ SUBSTITUTIONS = {
 AR.update({
     "%@ is tomorrow": "%@ بكرة",
     "New Race tab": "تبويب السباق الجديد",
-    "See how your past races went, with splits and tips for the next one. Turn it on in You → Tabs.":
+    "See how your past races went, with splits and tips for the next one. Turn it on in Settings → Tabs.":
         "شوف كيف كانت سباقاتك السابقة، مع المراحل ونصايح للسباق الجاي. شغّله من إعداداتي ← التبويبات.",
     "A target for each week up to race day, with a preparation guide and reminders. In Saudi Arabia, set up the Riyadh Marathon from Summary.":
         "هدف لكل أسبوع لين يوم السباق، مع دليل تجهيز وتذكيرات. وفي السعودية، جهّز لماراثون الرياض من الملخص.",

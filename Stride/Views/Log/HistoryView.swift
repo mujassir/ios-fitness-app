@@ -87,7 +87,7 @@ struct HistoryView: View {
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
                 .background(selected ? Color.accentColor : Color(.secondarySystemFill), in: Capsule())
-                .foregroundStyle(selected ? Color.black.opacity(0.85) : Color.primary)
+                .foregroundStyle(selected ? Palette.onAccent : Color.primary)
         }
         .buttonStyle(.plain)
     }

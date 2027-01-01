@@ -2,7 +2,7 @@ import StoreKit
 import SwiftUI
 import UIKit
 
-/// You → More from Mujassir: the developer's other apps. Tapping one opens
+/// Settings → More from Mujassir: the developer's other apps. Tapping one opens
 /// its App Store page inside RunCheck, so it can be downloaded without leaving.
 struct MoreAppsView: View {
     struct App: Identifiable {

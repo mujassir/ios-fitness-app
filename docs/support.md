@@ -18,7 +18,7 @@ From Apple Health: your iPhone's step counting, an Apple Watch, or any app that 
 By your average speed. You can change the jog and run speed thresholds in the **You** tab. Jogging or running under 500 metres is counted as Walk.
 
 **How do I train for a race?**
-Go to **You → Goals → Race**. Pick an organised race or enter your own, and keep **Training plan** on to get a target for each week. Reminders are optional. The plan is general guidance, not medical advice.
+Turn on **Race** in **Settings → Tabs**, then go to **Settings → Goals → Race**. Pick an organised race or enter your own, and keep **Training plan** on to get a target for each week. Reminders are optional. The plan is general guidance, not medical advice.
 
 **Can I register for a race in RunCheck?**
 No. **Register** opens the organiser's website. RunCheck isn't affiliated with the organiser, so ask them about places, payments and refunds.

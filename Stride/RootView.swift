@@ -146,7 +146,7 @@ struct MainTabView: View {
     private var tabs: [AppTab] {
         [.summary]
             + model.settings.orderedEnabledTabs.map(AppTab.activity)
-            + [.you]
+            + [.settings]
     }
 
     var body: some View {
@@ -181,7 +181,7 @@ struct MainTabView: View {
         }
         .onChange(of: tabs) { _, newTabs in
             if !newTabs.contains(selection) {
-                selection = .you
+                selection = .settings
             }
         }
         .onAppear { applyPendingOpenTab() }
@@ -208,7 +208,7 @@ struct MainTabView: View {
         case .summary: StatsView(focus: .summary)
         case .activity(.race): RaceTabView()
         case .activity(let activity): StatsView(focus: activity.focus)
-        case .you: SettingsView()
+        case .settings: SettingsView()
         }
     }
 }
@@ -221,13 +221,13 @@ private struct StatsSettingsKey: Hashable {
 enum AppTab: Hashable, Identifiable {
     case summary
     case activity(ActivityTab)
-    case you
+    case settings
 
     var id: String {
         switch self {
         case .summary: "summary"
         case .activity(let tab): tab.rawValue
-        case .you: "you"
+        case .settings: "settings"
         }
     }
 
@@ -235,7 +235,7 @@ enum AppTab: Hashable, Identifiable {
         switch self {
         case .summary: String(localized: "Summary")
         case .activity(let tab): tab.title
-        case .you: String(localized: "You")
+        case .settings: String(localized: "Settings")
         }
     }
 
@@ -243,7 +243,7 @@ enum AppTab: Hashable, Identifiable {
         switch self {
         case .summary: "chart.bar.fill"
         case .activity(let tab): tab.symbol
-        case .you: "person.crop.circle"
+        case .settings: "gearshape.fill"
         }
     }
 
@@ -251,54 +251,90 @@ enum AppTab: Hashable, Identifiable {
         switch self {
         case .activity(let tab): tab.color
         case .summary: .accentColor
-        // You keeps the system's default look.
-        case .you: .primary
+        // Settings isn't an activity, so its gear stays grey.
+        case .settings: .primary.opacity(0.7)
         }
     }
 }
 
-/// A floating tab bar in the style of the system one. All tabs share the
-/// width when they fit; with more tabs than fit, the bar scrolls sideways.
+/// How the tab bar divides its width. All tabs share it while each gets at
+/// least `minItemWidth`. Past that, the last tab (Settings) stays pinned at the
+/// end and the others scroll beside it.
+struct TabBarLayout: Equatable {
+    /// Tabs on screen beside the pinned one when the bar scrolls; the
+    /// fraction peeks in at the edge to show there are more.
+    static let visibleWhenScrolling: CGFloat = 3.7
+
+    let scrolls: Bool
+    let itemWidth: CGFloat
+
+    /// - Parameter width: room for the tabs, without the bar's own padding.
+    init(width: CGFloat, tabCount: Int, minItemWidth: CGFloat, pinnedWidth: CGFloat) {
+        let evenWidth = width / CGFloat(max(tabCount, 1))
+        scrolls = evenWidth < minItemWidth
+        itemWidth = scrolls
+            ? max(minItemWidth, (width - pinnedWidth) / Self.visibleWhenScrolling)
+            : evenWidth
+    }
+}
+
+/// A floating tab bar in the style of the system one. See `TabBarLayout` for
+/// what happens when the tabs don't all fit.
 struct ScrollingTabBar: View {
     let tabs: [AppTab]
     @Binding var selection: AppTab
 
     /// Narrowest a tab (and its highlight) may get before the bar scrolls.
-    private let minItemWidth: CGFloat = 100
-    /// Tabs on screen at once when the bar scrolls; the fraction peeks in
-    /// at the edge to show there are more.
-    private let visibleWhenScrolling: CGFloat = 3.3
+    /// Five fit on every iPhone at the standard text size; larger text needs
+    /// more room, so the bar scrolls sooner.
+    @ScaledMetric(relativeTo: .caption) private var minItemWidth: CGFloat = 64
+    private let pinnedWidth: CGFloat = 72
     private let barHeight = CapsuleBarMetrics.height
     private let inset = CapsuleBarMetrics.inset
     private let gap = CapsuleBarMetrics.itemGap
 
+    init(tabs: [AppTab], selection: Binding<AppTab>) {
+        self.tabs = tabs
+        _selection = selection
+    }
+
     var body: some View {
         GeometryReader { proxy in
-            let inner = proxy.size.width - (inset * 2 - gap)
-            // Tabs share the width while each gets at least minItemWidth;
-            // past that the bar scrolls, so the highlight never gets narrow
-            // on smaller iPhones or with more tabs.
-            let evenWidth = inner / CGFloat(max(tabs.count, 1))
-            let scrolls = evenWidth < minItemWidth
-            let itemWidth = scrolls ? inner / visibleWhenScrolling : evenWidth
+            let edge = inset - gap / 2
+            let layout = TabBarLayout(
+                width: proxy.size.width - edge * 2,
+                tabCount: tabs.count,
+                minItemWidth: minItemWidth,
+                pinnedWidth: pinnedWidth
+            )
+            let pinned = layout.scrolls ? tabs.last : nil
 
-            ScrollViewReader { reader in
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 0) {
-                        ForEach(tabs) { tab in
-                            item(tab, width: itemWidth)
-                                .id(tab)
+            HStack(spacing: 0) {
+                ScrollViewReader { reader in
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 0) {
+                            ForEach(tabs.filter { $0 != pinned }) { tab in
+                                item(tab, width: layout.itemWidth)
+                                    .id(tab)
+                            }
                         }
+                        .padding(.horizontal, edge)
+                        .frame(height: barHeight)
                     }
-                    .padding(.horizontal, inset - gap / 2)
                     .frame(height: barHeight)
+                    .scrollDisabled(!layout.scrolls)
+                    .scrollClipDisabled(false)
+                    .onChange(of: selection) { _, tab in
+                        guard layout.scrolls, tab != pinned else { return }
+                        withAnimation(.snappy) { reader.scrollTo(tab, anchor: .center) }
+                    }
                 }
-                .frame(height: barHeight)
-                .scrollDisabled(!scrolls)
-                .scrollClipDisabled(false)
-                .onChange(of: selection) { _, tab in
-                    guard scrolls else { return }
-                    withAnimation(.snappy) { reader.scrollTo(tab, anchor: .center) }
+
+                if let pinned {
+                    Divider()
+                        .frame(height: 36)
+                    item(pinned, width: pinnedWidth)
+                        .padding(.trailing, edge)
                 }
             }
         }
@@ -325,7 +361,7 @@ struct ScrollingTabBar: View {
                     .font(.caption.weight(.semibold))
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
-                    .foregroundStyle(isSelected ? tab.color : Color.primary)
+                    .foregroundStyle(Color.primary)
             }
             .frame(width: width - gap, height: CapsuleBarMetrics.highlightHeight)
             .background {
