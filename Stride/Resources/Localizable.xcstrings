@@ -3817,6 +3817,16 @@
         }
       }
     },
+    "Rate RunCheck": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قيّم RunCheck"
+          }
+        }
+      }
+    },
     "Reach %@ steps today to keep it going.": {
       "localizations": {
         "ar": {
