@@ -907,6 +907,26 @@
         }
       }
     },
+    "A better tab bar": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شريط تبويبات أفضل"
+          }
+        }
+      }
+    },
+    "A deeper green in light mode makes buttons and text easier to read.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أخضر أغمق في الوضع الفاتح يخلي الأزرار والنصوص أسهل في القراءة."
+          }
+        }
+      }
+    },
     "A sleep goal": {
       "localizations": {
         "ar": {
@@ -1547,6 +1567,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "اختر تبويباتك"
+          }
+        }
+      }
+    },
+    "Clearer colours": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ألوان أوضح"
           }
         }
       }
@@ -4928,6 +4958,16 @@
         }
       }
     },
+    "Tabs, goals, highlights and preferences are easier to find, all on one screen.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التبويبات والأهداف وأبرز الإنجازات والتفضيلات صارت أسهل توصل لها، كلها في شاشة وحدة."
+          }
+        }
+      }
+    },
     "Taper": {
       "comment": "Training stage: running less before the race",
       "localizations": {
@@ -5169,6 +5209,16 @@
         }
       }
     },
+    "To see Race in Goals, turn on Race in Settings → Tabs.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عشان يطلع لك السباق في الأهداف، شغّل السباق من إعداداتي ← التبويبات."
+          }
+        }
+      }
+    },
     "To show your streak on a widget, touch and hold the widget, tap Edit Widget, and turn on Step Streak.": {
       "localizations": {
         "ar": {
@@ -5315,6 +5365,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "عندك آخر إصدار"
+          }
+        }
+      }
+    },
+    "Up to five tabs fit side by side. With more, Settings always stays at the end.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لين خمس تبويبات جنب بعض. وإذا زادت، إعداداتي تبقى دايم في الآخر."
           }
         }
       }
@@ -5705,6 +5765,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "تقريباً ما وقفت أبد"
+          }
+        }
+      }
+    },
+    "You is now Settings": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعداداتي بشكل جديد"
           }
         }
       }

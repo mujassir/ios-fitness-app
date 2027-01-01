@@ -24,7 +24,6 @@
 		2EDC4629FB542972C1D7ADB2 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 591D3929C7485EFF3653CB66 /* AppSettings.swift */; };
 		340F1B4976C8172E85C4DC09 /* DemoActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 297D46DE0722EFDF9D3A377B /* DemoActivity.swift */; };
 		3411F727B52699B43B6A909F /* CelebrationKeyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC99487B52802DFFC5565D53 /* CelebrationKeyTests.swift */; };
-		7A1C5E20D94B4F6E8B3A2C11 /* TabBarLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1C5E20D94B4F6E8B3A2C12 /* TabBarLayoutTests.swift */; };
 		34DFEAFA10B89C98C12FEB37 /* WhatsNewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B881C3BDC713F5ABB9E1C0F7 /* WhatsNewTests.swift */; };
 		43FD2E5AAB2D5428CD191385 /* RaceGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CEB13BFEFDB8D4899624EA /* RaceGuide.swift */; };
 		459403180DBB70B63C507F05 /* RaceResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFF6894D9C9001C211C1C104 /* RaceResultView.swift */; };
@@ -99,6 +98,7 @@
 		E320C711B0539F79A670E786 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8348571D086EAC743D3B188C /* Localizable.xcstrings */; };
 		E823674B1C2D5835BE0853A2 /* GoalDefaultsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C4565BB03AF074962D34B89 /* GoalDefaultsTests.swift */; };
 		E875F738AD5408EDD6BAE899 /* BodyMeasurementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D4A7A672B85527344ADD7FB /* BodyMeasurementTests.swift */; };
+		EAD656A022BCD8A7B2F22780 /* TabBarLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F0B355E68D830F559315E0F /* TabBarLayoutTests.swift */; };
 		EAE5F90528215BA085C6870A /* CelebrationCurrentPeriodTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12C3E45049D66C30F149C811 /* CelebrationCurrentPeriodTests.swift */; };
 		ED7988E818FFF6A847AC2AA6 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 568080AC5B8C156E22403059 /* AppModel.swift */; };
 		EEF6FE01548ACB8A3B38D37D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 307E5C9F58DC7639E88B77A5 /* PrivacyInfo.xcprivacy */; };
@@ -172,6 +172,7 @@
 		38A91798FA8C1543EC24052B /* RunCheckControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunCheckControls.swift; sourceTree = "<group>"; };
 		38F0828706B2488DF3289800 /* PeriodComparisonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeriodComparisonTests.swift; sourceTree = "<group>"; };
 		3EAA2830530498F5C7F5835A /* TrainingWeeksChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingWeeksChart.swift; sourceTree = "<group>"; };
+		3F0B355E68D830F559315E0F /* TabBarLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarLayoutTests.swift; sourceTree = "<group>"; };
 		4227DC49F977982AD8CF3C3B /* PeriodComparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeriodComparison.swift; sourceTree = "<group>"; };
 		4DBB6071FEC447590CF0E947 /* SleepInsights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepInsights.swift; sourceTree = "<group>"; };
 		4DCFB10D678624AA276132BF /* PersonalBestsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalBestsView.swift; sourceTree = "<group>"; };
@@ -215,7 +216,6 @@
 		B49AC5C1832C2217F6C0808A /* InsightCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightCards.swift; sourceTree = "<group>"; };
 		B4E5E020E3FC147BC47B3BF2 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		B6247BCDE45177700EA9F6FE /* RaceReminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RaceReminders.swift; sourceTree = "<group>"; };
-		7A1C5E20D94B4F6E8B3A2C12 /* TabBarLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabBarLayoutTests.swift; sourceTree = "<group>"; };
 		B881C3BDC713F5ABB9E1C0F7 /* WhatsNewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsNewTests.swift; sourceTree = "<group>"; };
 		BA78077F1641DBDC8614A1B2 /* WidgetSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshotTests.swift; sourceTree = "<group>"; };
 		BE4BBD5C5AFE5577DC86DC65 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
@@ -452,8 +452,8 @@
 				23007B941E24EDEE65605CBE /* SleepStreakTests.swift */,
 				734C58BF53BCDABC72E9AD56 /* SleepWidgetTests.swift */,
 				71CE0863509C08E4A0AAFF77 /* StepStreakTests.swift */,
+				3F0B355E68D830F559315E0F /* TabBarLayoutTests.swift */,
 				59A6DD9DFE4B893C21EEA473 /* TrainingPlanTests.swift */,
-				7A1C5E20D94B4F6E8B3A2C12 /* TabBarLayoutTests.swift */,
 				B881C3BDC713F5ABB9E1C0F7 /* WhatsNewTests.swift */,
 				BA78077F1641DBDC8614A1B2 /* WidgetSnapshotTests.swift */,
 			);
@@ -731,8 +731,8 @@
 				A80226ACEBF4CAF8BF2DCF4A /* SleepStreakTests.swift in Sources */,
 				09DAE58970769366035546E9 /* SleepWidgetTests.swift in Sources */,
 				88816B806BC25250E01F7ABA /* StepStreakTests.swift in Sources */,
+				EAD656A022BCD8A7B2F22780 /* TabBarLayoutTests.swift in Sources */,
 				AC2924597438D8776F600999 /* TrainingPlanTests.swift in Sources */,
-				7A1C5E20D94B4F6E8B3A2C11 /* TabBarLayoutTests.swift in Sources */,
 				34DFEAFA10B89C98C12FEB37 /* WhatsNewTests.swift in Sources */,
 				721BA1123B709D3DCC586BDB /* WidgetSnapshotTests.swift in Sources */,
 			);
@@ -824,7 +824,7 @@
 				CODE_SIGN_ENTITLEMENTS = Stride/Stride.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 25;
+				CURRENT_PROJECT_VERSION = 26;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -964,7 +964,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = RunCheckWidgets/RunCheckWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 25;
+				CURRENT_PROJECT_VERSION = 26;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = RunCheckWidgets/Info.plist;
@@ -986,7 +986,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = RunCheckWidgets/RunCheckWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 25;
+				CURRENT_PROJECT_VERSION = 26;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = RunCheckWidgets/Info.plist;
@@ -1011,7 +1011,7 @@
 				CODE_SIGN_ENTITLEMENTS = Stride/Stride.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 25;
+				CURRENT_PROJECT_VERSION = 26;
 				DEVELOPMENT_TEAM = KMW97A6XG2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;

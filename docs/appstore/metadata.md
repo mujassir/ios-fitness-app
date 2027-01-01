@@ -2,6 +2,18 @@
 
 What's entered in App Store Connect (app ID 6838771772), so it can be reused for later versions.
 
+## Version 1.6.2
+
+### What's New
+
+• You is now Settings: tabs, goals, highlights and preferences are easier to find, all on one screen.
+• A better tab bar: up to five tabs fit side by side. With more, Settings always stays at the end.
+• Clearer colours: a deeper green in light mode makes buttons and text easier to read.
+
+### Build and release
+
+- Build **1.6.2 (26)**, uploaded to TestFlight and submitted for review 1 January 2027. Build 25 was made before the Settings redesign and these notes. Arabic What's New: `metadata-ar.md`.
+
 ## Version 1.6.1
 
 ### What's New
@@ -191,7 +203,6 @@ HOME SCREEN WIDGETS
 MAKE IT YOURS
 • Daily, weekly and monthly goals for the tabs you use
 • Kilometres or miles, and your own jog and run speed thresholds
-• Minimum session length and how short breaks are joined
 • Jogging or running under 500 m is counted as Walk
 
 WORKS WITH WHAT YOU ALREADY HAVE

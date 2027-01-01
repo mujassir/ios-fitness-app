@@ -843,3 +843,21 @@ AR.update({
     "Remove this race?": "تحذف هذا السباق؟",
     "Your Apple Health data isn’t changed.": "بياناتك في تطبيق صحة ما تتغير.",
 })
+
+# What's New 1.6.2
+AR.update({
+    "You is now Settings":
+        "إعداداتي بشكل جديد",
+    "Tabs, goals, highlights and preferences are easier to find, all on one screen.":
+        "التبويبات والأهداف وأبرز الإنجازات والتفضيلات صارت أسهل توصل لها، كلها في شاشة وحدة.",
+    "A better tab bar":
+        "شريط تبويبات أفضل",
+    "Up to five tabs fit side by side. With more, Settings always stays at the end.":
+        "لين خمس تبويبات جنب بعض. وإذا زادت، إعداداتي تبقى دايم في الآخر.",
+    "Clearer colours":
+        "ألوان أوضح",
+    "A deeper green in light mode makes buttons and text easier to read.":
+        "أخضر أغمق في الوضع الفاتح يخلي الأزرار والنصوص أسهل في القراءة.",
+    "To see Race in Goals, turn on Race in Settings → Tabs.":
+        "عشان يطلع لك السباق في الأهداف، شغّل السباق من إعداداتي ← التبويبات.",
+})

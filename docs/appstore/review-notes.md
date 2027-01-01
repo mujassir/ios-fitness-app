@@ -2,6 +2,47 @@
 
 Paste the text below into App Store Connect → App Review Information → Notes (plain text, under 4,000 characters).
 
+## 1.6.2 (build 26)
+
+3,377 characters. Settings redesign, January 2027.
+
+```
+1. WALKTHROUGH
+No recording attached; available on request. From launch: Health permission, first-launch tab picker (Steps by default), Summary (Daily/Week/Month), a Steps or Running tab with goal ring and chart, and Settings (Tabs, Goals, Highlights, Preferences, Apple Health, About). No accounts, UGC or paid content.
+
+2. PURPOSE AND TARGET AUDIENCE
+RunCheck is a private stats app for walkers, joggers and runners. It reads Apple Health on device, sorts movement by speed into walk, jog and run, and shows daily, weekly and monthly totals against goals, plus optional sleep stats. No account or subscription; works offline. English and Arabic (Saudi wording, RTL).
+
+3. SETUP AND MAIN FEATURES
+No login. Please test on an iPhone with some step history (or zeros if Health is empty).
+a) Launch, Continue, Turn On All and Allow on the Health sheet.
+b) Tab picker: keep Steps (optionally add Running), Continue.
+c) Summary: Daily / Week / Month; swipe between days or weeks.
+d) Settings > Tabs: turn on Race. Then Settings > Goals > Race: tap Riyadh Marathon under Find a race, or enter any race. Keep Training plan on, then Save.
+e) Tap the race card at the top of Summary: stage, this week's progress, weekly plan, preparation guide, registration links.
+
+NEW IN 1.6.2:
+- The You tab is now called Settings, with its options regrouped on one screen.
+- Tab bar: up to five tabs share the bar. With more, or with larger text, the other tabs scroll and Settings stays at the end.
+- Darker green accent in light mode for easier reading.
+- Settings > About has a Rate RunCheck link to the App Store review page, shown after the app has been used on 3 different days.
+Unchanged from 1.6.1: the Race tab is optional and off by default. Race reminders are local notifications, off by default, and ask for permission only when turned on. On iPhones set to the Saudi Arabia region, Summary shows a Riyadh Marathon banner that can be closed.
+No new Health data types.
+
+4. EXTERNAL SERVICES
+Only Apple services: a daily App Store lookup (itunes.apple.com/lookup, app ID and country only) and Apple's in-app App Store page when the user taps an app in More from Mujassir. Race links open the organiser's website in the browser; RunCheck sends it no data and takes no payment. No third-party SDKs, analytics, ads, auth, payments or AI.
+
+5. REGIONAL DIFFERENCES
+The race banner shows only in the race's region. Arabic is RTL with the iPhone's number and date formats. Otherwise the same everywhere offered.
+
+6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not a medical device; no medical advice, and the race screen says so. The Riyadh Marathon is named only to identify the event. The app states it is not affiliated with the organiser and uses its own artwork, not the event's logo. The organiser's guides are linked, not copied.
+
+Permissions: Apple Health read only (steps, walking/running distance and speed, walking step length, body weight, active energy, exercise minutes, workouts, sleep analysis). Never writes to Health; the update usage string is required by HealthKit and says so. Notifications optional. Health data stays on device, not in iCloud, not for ads. App Group group.com.mujassir.runcheck shares an on-device widget snapshot only. No location, motion, camera, mic or contacts.
+Privacy: https://mujassir.com/runcheck/privacy
+Support: https://mujassir.com/runcheck/support
+```
+
 ## 1.6.1
 
 3,343 characters. Race training, reminders and the Riyadh Marathon, December 2026.

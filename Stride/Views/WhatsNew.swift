@@ -12,6 +12,23 @@ enum WhatsNew {
 
     /// Features to show per version. A version with no entry shows nothing.
     static let releases: [String: [Feature]] = [
+        "1.6.2": [
+            Feature(
+                symbol: "gearshape.fill",
+                title: String(localized: "You is now Settings"),
+                detail: String(localized: "Tabs, goals, highlights and preferences are easier to find, all on one screen.")
+            ),
+            Feature(
+                symbol: "dock.rectangle",
+                title: String(localized: "A better tab bar"),
+                detail: String(localized: "Up to five tabs fit side by side. With more, Settings always stays at the end.")
+            ),
+            Feature(
+                symbol: "paintpalette.fill",
+                title: String(localized: "Clearer colours"),
+                detail: String(localized: "A deeper green in light mode makes buttons and text easier to read.")
+            )
+        ],
         "1.6.1": [
             Feature(
                 symbol: "calendar.badge.checkmark",
@@ -157,6 +174,7 @@ enum WhatsNew {
 
     /// Shown under the features, so people know where the new things live.
     static let footnote: [String: String] = [
+        "1.6.2": String(localized: "To see Race in Goals, turn on Race in Settings \u{2192} Tabs."),
         "1.6.0": String(localized: "Turn on Race in Settings \u{2192} Tabs, then add your race in Goals. To add a RunCheck control, open Control Center, tap +, then Add a Control."),
         "1.5.5": String(localized: "Find Personal bests and Year in Review in Settings \u{2192} Highlights. In December and January, Summary shows your year too. With the Hijri calendar, it also shows your Hijri year as it ends."),
         "1.5.0": String(localized: "To show your streak on a widget, touch and hold the widget, tap Edit Widget, and turn on Step Streak."),

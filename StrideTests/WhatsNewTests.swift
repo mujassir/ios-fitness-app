@@ -39,8 +39,8 @@ final class WhatsNewTests: XCTestCase {
     }
 
     func testVersionsAreNewestFirst() {
-        XCTAssertEqual(WhatsNew.versions.first, "1.6.1")
-        XCTAssertEqual(Array(WhatsNew.versions.prefix(3)), ["1.6.1", "1.6.0", "1.5.5"])
+        XCTAssertEqual(WhatsNew.versions.first, "1.6.2")
+        XCTAssertEqual(Array(WhatsNew.versions.prefix(3)), ["1.6.2", "1.6.1", "1.6.0"])
         XCTAssertEqual(WhatsNew.versions.last, "1.3.0")
     }
 
