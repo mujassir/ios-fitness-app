@@ -23,6 +23,7 @@ struct PermissionBanner: View {
                         }
                         Text(isWorking ? String(localized: "Waiting for Health…") : actionTitle)
                     }
+                    .foregroundStyle(Palette.onAccent)
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(isWorking)
@@ -46,7 +47,9 @@ struct ScreenTitle: View {
     var body: some View {
         Text(text)
             .font(.largeTitle.bold())
-            .foregroundStyle(.primary)
+            // The colour, not the `.primary` style: in a form's section
+            // header the style turns into the header's grey.
+            .foregroundStyle(Color.primary)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityAddTraits(.isHeader)
     }

@@ -2,6 +2,7 @@ import Charts
 import SwiftUI
 
 struct SessionDetailView: View {
+    @Environment(AppModel.self) private var model
     let session: HealthActivitySession
     let metric: Bool
     @State private var chartMetric: SessionChartMetric = .speed
@@ -10,6 +11,9 @@ struct SessionDetailView: View {
         ScrollView {
             VStack(spacing: 20) {
                 header
+                if !personalBests.isEmpty {
+                    PersonalBestBadge(records: personalBests)
+                }
                 summaryGrid
                 rangeCard(title: String(localized: "Speed"), unit: Formatters.speedUnit(metric: metric)) {
                     (Formatters.speedValue(session.averageSpeedKmh, metric: metric),
@@ -41,6 +45,12 @@ struct SessionDetailView: View {
                     .labelStyle(.iconOnly)
             }
         }
+    }
+
+    /// The personal bests this session set, for the units in use.
+    private var personalBests: [PersonalBest] {
+        let shown = PersonalBestKind.shown(metric: metric)
+        return model.settings.personalBests.records(setBy: session).filter { shown.contains($0.kind) }
     }
 
     private var header: some View {

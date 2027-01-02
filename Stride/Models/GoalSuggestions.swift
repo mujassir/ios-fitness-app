@@ -54,6 +54,7 @@ extension AppSettings {
         case .kind(let kind): distanceGoalKm(for: kind, .daily)
         case .energy: Double(energyGoal(.daily))
         case .sleep: sleepGoalHours
+        case .race: nil
         case .steps, .summary: Double(dailyStepGoal)
         }
     }
@@ -63,6 +64,7 @@ extension AppSettings {
         case .kind(let kind): setDistanceGoalKm(value, for: kind, .daily)
         case .energy: setEnergyGoal(Int(value), for: .daily)
         case .sleep: sleepGoalHours = value
+        case .race: break
         case .steps, .summary: setStepGoal(Int(value), for: .daily)
         }
     }
@@ -72,7 +74,7 @@ extension AppSettings {
         case .kind: GoalPeriod.daily.distanceIncrementKm
         case .energy: Double(GoalPeriod.daily.energyIncrement)
         case .sleep: GoalDefaults.sleepHoursIncrement
-        case .steps, .summary: Double(GoalPeriod.daily.stepIncrement)
+        case .steps, .summary, .race: Double(GoalPeriod.daily.stepIncrement)
         }
     }
 
@@ -81,7 +83,7 @@ extension AppSettings {
         case .kind: GoalPeriod.daily.distanceRangeKm.upperBound
         case .energy: Double(GoalPeriod.daily.energyRange.upperBound)
         case .sleep: GoalDefaults.sleepHoursRange.upperBound
-        case .steps, .summary: Double(GoalPeriod.daily.stepRange.upperBound)
+        case .steps, .summary, .race: Double(GoalPeriod.daily.stepRange.upperBound)
         }
     }
 
@@ -90,7 +92,7 @@ extension AppSettings {
         case .kind: Formatters.distance(value * 1000, metric: usesMetric)
         case .energy: String(localized: "\(Formatters.steps(Int(value))) kcal")
         case .sleep: Formatters.sleepDuration(value * 3600)
-        case .steps, .summary: String(localized: "\(Int(value)) steps")
+        case .steps, .summary, .race: String(localized: "\(Int(value)) steps")
         }
     }
 }

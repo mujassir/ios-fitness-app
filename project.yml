@@ -42,8 +42,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mujassir.runcheck
         PRODUCT_NAME: Stride
-        MARKETING_VERSION: "1.4.1"
-        CURRENT_PROJECT_VERSION: "2"
+        MARKETING_VERSION: "1.6.2"
+        CURRENT_PROJECT_VERSION: "26"
         DEVELOPMENT_TEAM: KMW97A6XG2
         INFOPLIST_FILE: Stride/Info.plist
         GENERATE_INFOPLIST_FILE: false
@@ -87,8 +87,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.mujassir.runcheck.widgets
         PRODUCT_NAME: RunCheckWidgets
-        MARKETING_VERSION: "1.4.1"
-        CURRENT_PROJECT_VERSION: "2"
+        MARKETING_VERSION: "1.6.2"
+        CURRENT_PROJECT_VERSION: "26"
         DEVELOPMENT_TEAM: KMW97A6XG2
         INFOPLIST_FILE: RunCheckWidgets/Info.plist
         GENERATE_INFOPLIST_FILE: false
@@ -96,6 +96,7 @@ targets:
         CODE_SIGN_STYLE: Automatic
         LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
         SKIP_INSTALL: "YES"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) WIDGET_EXTENSION"
         TARGETED_DEVICE_FAMILY: "1"
         SWIFT_STRICT_CONCURRENCY: complete
     entitlements:

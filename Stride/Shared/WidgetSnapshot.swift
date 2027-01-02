@@ -115,6 +115,9 @@ struct WidgetSnapshot: Codable, Equatable, Sendable {
     var usesMetric: Bool
     var enabledTabRaws: [String]
     var modes: [WidgetModeProgress]
+    /// Days in a row at the daily step goal. Nil in snapshots from before
+    /// 1.5 and before step history has loaded.
+    var stepStreak: WidgetStreak? = nil
 
     static let storageKey = "widgetSnapshot"
 
@@ -129,7 +132,7 @@ struct WidgetSnapshot: Codable, Equatable, Sendable {
     static func appTabOrderRaws() -> [String] {
         let defaults = UserDefaults(suiteName: RunCheckAppGroup.id)
         let order = defaults?.stringArray(forKey: RunCheckAppGroup.tabOrderKey) ?? []
-        let known = ["run", "jog", "walk", "stepper", "energy"]
+        let known = ["run", "jog", "walk", "stepper", "energy", "sleep"]
         var result = order.filter(known.contains)
         for raw in known where !result.contains(raw) {
             result.append(raw)

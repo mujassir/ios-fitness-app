@@ -5,5 +5,7 @@ import SwiftUI
 struct RunCheckWidgetsBundle: WidgetBundle {
     var body: some Widget {
         RunCheckProgressWidget()
+        StepsTodayControl()
+        OpenRunCheckControl()
     }
 }

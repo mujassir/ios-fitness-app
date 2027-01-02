@@ -59,6 +59,20 @@ final class AppSettings {
         static let goalDefaultsMigrated = "goalDefaultsV2Migrated"
         static let suggestsGoalIncreases = "suggestsGoalIncreases"
         static let goalSuggestionSnoozes = "goalSuggestionSnoozes"
+        static let bestStepStreak = "bestStepStreak"
+        static let usesHealthWeight = "usesHealthWeight"
+        static let healthWeight = "healthWeightKilograms"
+        static let healthStepLength = "healthWalkingStepLengthMeters"
+        static let bestStepStreakGoal = "bestStepStreakGoal"
+        static let bestSleepStreak = "bestSleepStreak"
+        static let bestSleepStreakGoalMinutes = "bestSleepStreakGoalMinutes"
+        static let personalBests = "personalBests"
+        static let raceGoal = "raceGoal"
+        static let dismissedRaceEvents = "dismissedRaceEvents"
+        static let pastRaces = "pastRaces"
+        static let dismissedRaceSuggestions = "dismissedRaceSuggestions"
+        static let yearReviewDismissed = "yearInReviewDismissedYear"
+        static let hijriYearReviewDismissed = "yearInReviewDismissedHijriYear"
     }
 
     /// App Group shared with the Home Screen widget extension.
@@ -72,6 +86,8 @@ final class AppSettings {
         case .stepper: "steps"
         case .energy: "energy"
         case .sleep: "sleep"
+        // Race has no widget.
+        case .race: "run"
         }
     }
 
@@ -225,7 +241,7 @@ final class AppSettings {
             switch kind {
             case .run: runGoalKm = value
             case .jog: jogGoalKm = value
-            case .walk: walkGoalKm = value ?? GoalDefaults.dailyWalkKm
+            case .walk: walkGoalKm = value ?? GoalDefaults.dailyWalkKm(strideMeters: walkStrideMeters)
             }
             return
         }
@@ -291,6 +307,140 @@ final class AppSettings {
         return "celebrated.\(tab.rawValue).\(period.rawValue).\(formatter.string(from: anchor))"
     }
 
+    /// Longest step streak seen, kept past the year of history RunCheck
+    /// reads. Only valid for `bestStepStreakGoal`; a new goal starts over.
+    private(set) var bestStepStreak: Int {
+        didSet { UserDefaults.standard.set(bestStepStreak, forKey: Keys.bestStepStreak) }
+    }
+
+    private(set) var bestStepStreakGoal: Int {
+        didSet { UserDefaults.standard.set(bestStepStreakGoal, forKey: Keys.bestStepStreakGoal) }
+    }
+
+    /// The best streak to show for `streak`, worked out at today's goal.
+    func bestStepStreak(for streak: StepStreak) -> Int {
+        bestStepStreakGoal == dailyStepGoal ? max(bestStepStreak, streak.best) : streak.best
+    }
+
+    /// Remembers `streak`'s best for the current goal.
+    func recordStepStreak(_ streak: StepStreak) {
+        let best = bestStepStreak(for: streak)
+        if bestStepStreakGoal != dailyStepGoal { bestStepStreakGoal = dailyStepGoal }
+        if bestStepStreak != best { bestStepStreak = best }
+    }
+
+    /// Longest sleep streak seen, kept past the weeks of sleep RunCheck
+    /// reads. Only valid for `bestSleepStreakGoalMinutes`; a new goal starts
+    /// over.
+    private(set) var bestSleepStreak: Int {
+        didSet { UserDefaults.standard.set(bestSleepStreak, forKey: Keys.bestSleepStreak) }
+    }
+
+    private(set) var bestSleepStreakGoalMinutes: Int {
+        didSet { UserDefaults.standard.set(bestSleepStreakGoalMinutes, forKey: Keys.bestSleepStreakGoalMinutes) }
+    }
+
+    private var sleepGoalMinutes: Int { Int((sleepGoalHours * 60).rounded()) }
+
+    /// The best sleep streak to show for `streak`, at today's sleep goal.
+    func bestSleepStreak(for streak: SleepStreak) -> Int {
+        bestSleepStreakGoalMinutes == sleepGoalMinutes ? max(bestSleepStreak, streak.best) : streak.best
+    }
+
+    /// Remembers `streak`'s best for the current sleep goal.
+    func recordSleepStreak(_ streak: SleepStreak) {
+        let best = bestSleepStreak(for: streak)
+        if bestSleepStreakGoalMinutes != sleepGoalMinutes { bestSleepStreakGoalMinutes = sleepGoalMinutes }
+        if bestSleepStreak != best { bestSleepStreak = best }
+    }
+
+    /// Personal bests found so far (issue #35), kept past the year of
+    /// history RunCheck reads.
+    var personalBests: PersonalBests {
+        didSet {
+            guard personalBests != oldValue,
+                  let data = try? JSONEncoder().encode(personalBests) else { return }
+            UserDefaults.standard.set(data, forKey: Keys.personalBests)
+        }
+    }
+
+    /// Races already run, newest first: the goal race once its day is over,
+    /// and any added by hand.
+    var pastRaces: [PastRace] {
+        didSet {
+            guard pastRaces != oldValue else { return }
+            UserDefaults.standard.set(try? JSONEncoder().encode(pastRaces), forKey: Keys.pastRaces)
+        }
+    }
+
+    /// Adds `race`, or replaces the one with its id.
+    func savePastRace(_ race: PastRace) {
+        var races = pastRaces.filter { $0.id != race.id }
+        races.append(race)
+        pastRaces = races.sorted { $0.date > $1.date }
+    }
+
+    /// Removes a race. The goal race goes too when it's the same one, or it
+    /// would be added again.
+    func deletePastRace(_ race: PastRace) {
+        pastRaces.removeAll { $0.id == race.id }
+        if let goal = raceGoal, race.matches(goal) { raceGoal = nil }
+    }
+
+    /// Start times of the runs turned down as races.
+    var dismissedRaceSuggestions: Set<Date> {
+        didSet {
+            UserDefaults.standard.set(Array(dismissedRaceSuggestions), forKey: Keys.dismissedRaceSuggestions)
+        }
+    }
+
+    /// The race being trained for, set in Settings → Goals → Race. One at a time.
+    var raceGoal: RaceGoal? {
+        didSet {
+            guard raceGoal != oldValue else { return }
+            if let raceGoal, let data = try? JSONEncoder().encode(raceGoal) {
+                UserDefaults.standard.set(data, forKey: Keys.raceGoal)
+            } else {
+                UserDefaults.standard.removeObject(forKey: Keys.raceGoal)
+            }
+        }
+    }
+
+    /// The race being trained for, until a week after race day.
+    var activeRace: RaceGoal? {
+        guard let raceGoal, raceGoal.phase() != .expired else { return nil }
+        return raceGoal
+    }
+
+    /// Events whose banner was closed on Summary.
+    var dismissedRaceEvents: [String] {
+        didSet { UserDefaults.standard.set(dismissedRaceEvents, forKey: Keys.dismissedRaceEvents) }
+    }
+
+    /// The Gregorian year whose Year in Review card was closed on Summary.
+    var dismissedYearInReview: Int {
+        didSet { UserDefaults.standard.set(dismissedYearInReview, forKey: Keys.yearReviewDismissed) }
+    }
+
+    /// The Hijri year whose Year in Review card was closed on Summary.
+    var dismissedHijriYearInReview: Int {
+        didSet { UserDefaults.standard.set(dismissedHijriYearInReview, forKey: Keys.hijriYearReviewDismissed) }
+    }
+
+    func isYearInReviewDismissed(_ key: YearInReview.Key) -> Bool {
+        switch key.calendar {
+        case .gregorian: dismissedYearInReview == key.year
+        case .hijri: dismissedHijriYearInReview == key.year
+        }
+    }
+
+    func dismissYearInReview(_ key: YearInReview.Key) {
+        switch key.calendar {
+        case .gregorian: dismissedYearInReview = key.year
+        case .hijri: dismissedHijriYearInReview = key.year
+        }
+    }
+
     var dailyStepGoal: Int {
         didSet { UserDefaults.standard.set(dailyStepGoal, forKey: Keys.stepGoal) }
     }
@@ -301,8 +451,57 @@ final class AppSettings {
 
     var usesMetric: Bool { unitSystem == .metric }
 
+    /// The weight typed in Settings. Used when Health has none, or when
+    /// `usesHealthWeight` is off.
+    var manualWeightKilograms: Double {
+        didSet { UserDefaults.standard.set(manualWeightKilograms, forKey: Keys.weight) }
+    }
+
+    /// Use the latest body weight in Apple Health (issue #20). On by default.
+    var usesHealthWeight: Bool {
+        didSet { UserDefaults.standard.set(usesHealthWeight, forKey: Keys.usesHealthWeight) }
+    }
+
+    /// Latest body weight in Apple Health, kept between launches.
+    private(set) var healthWeightKilograms: Double? {
+        didSet { Self.store(healthWeightKilograms, forKey: Keys.healthWeight) }
+    }
+
+    /// Average walking step length in Apple Health over the last 30 days.
+    private(set) var healthStepLengthMeters: Double? {
+        didSet { Self.store(healthStepLengthMeters, forKey: Keys.healthStepLength) }
+    }
+
+    /// The weight for energy estimates: Health's when it's on and known,
+    /// otherwise the one typed in Settings.
     var weightKilograms: Double {
-        didSet { UserDefaults.standard.set(weightKilograms, forKey: Keys.weight) }
+        if usesHealthWeight, let healthWeightKilograms { return healthWeightKilograms }
+        return manualWeightKilograms
+    }
+
+    /// True when `weightKilograms` comes from Apple Health.
+    var weightIsFromHealth: Bool { usesHealthWeight && healthWeightKilograms != nil }
+
+    /// Walking step length for step-based distances.
+    var walkStrideMeters: Double {
+        healthStepLengthMeters ?? ActivityKind.defaultWalkStrideMeters
+    }
+
+    static let healthWeightRange: ClosedRange<Double> = 25...300
+    static let healthStepLengthRange: ClosedRange<Double> = 0.3...1.2
+
+    /// Saves what Apple Health reported. Values outside a sane range are
+    /// ignored, and nil (nothing in Health) clears the old value. A walk goal
+    /// that was never set follows the new step length.
+    func applyHealthBody(stepLengthMeters: Double?, weightKilograms: Double?) {
+        let stride = stepLengthMeters.flatMap { Self.healthStepLengthRange.contains($0) ? $0 : nil }
+        let weight = weightKilograms.flatMap { Self.healthWeightRange.contains($0) ? $0 : nil }
+        if healthWeightKilograms != weight { healthWeightKilograms = weight }
+        guard healthStepLengthMeters != stride else { return }
+        healthStepLengthMeters = stride
+        if UserDefaults.standard.object(forKey: Keys.walkGoalKm) == nil {
+            walkGoalKm = GoalDefaults.dailyWalkKm(strideMeters: walkStrideMeters)
+        }
     }
 
     var autoPause: Bool {
@@ -360,7 +559,8 @@ final class AppSettings {
             runMinSessionMinutes: runMinSessionMinutes,
             walkMergeGapSeconds: walkMergeGapSeconds,
             jogMergeGapSeconds: jogMergeGapSeconds,
-            runMergeGapSeconds: runMergeGapSeconds
+            runMergeGapSeconds: runMergeGapSeconds,
+            walkStrideMeters: walkStrideMeters
         )
     }
 
@@ -407,9 +607,26 @@ final class AppSettings {
         Self.migrateGoalDefaults(defaults, existingUser: completedOnboarding)
         hasCompletedOnboarding = completedOnboarding
         dailyStepGoal = (defaults.object(forKey: Keys.stepGoal) as? Int) ?? GoalDefaults.dailySteps
+        bestStepStreak = defaults.integer(forKey: Keys.bestStepStreak)
+        bestStepStreakGoal = defaults.integer(forKey: Keys.bestStepStreakGoal)
+        bestSleepStreak = defaults.integer(forKey: Keys.bestSleepStreak)
+        bestSleepStreakGoalMinutes = defaults.integer(forKey: Keys.bestSleepStreakGoalMinutes)
+        personalBests = defaults.data(forKey: Keys.personalBests)
+            .flatMap { try? JSONDecoder().decode(PersonalBests.self, from: $0) } ?? PersonalBests()
+        raceGoal = defaults.data(forKey: Keys.raceGoal)
+            .flatMap { try? JSONDecoder().decode(RaceGoal.self, from: $0) }
+        dismissedRaceEvents = defaults.stringArray(forKey: Keys.dismissedRaceEvents) ?? []
+        pastRaces = defaults.data(forKey: Keys.pastRaces)
+            .flatMap { try? JSONDecoder().decode([PastRace].self, from: $0) } ?? []
+        dismissedRaceSuggestions = Set((defaults.array(forKey: Keys.dismissedRaceSuggestions) as? [Date]) ?? [])
+        dismissedYearInReview = defaults.integer(forKey: Keys.yearReviewDismissed)
+        dismissedHijriYearInReview = defaults.integer(forKey: Keys.hijriYearReviewDismissed)
         unitSystem = UnitSystem(rawValue: defaults.string(forKey: Keys.units) ?? "") ?? .metric
         appearance = AppAppearance(rawValue: defaults.string(forKey: Keys.appearance) ?? "") ?? .system
-        weightKilograms = (defaults.object(forKey: Keys.weight) as? Double) ?? 70
+        manualWeightKilograms = (defaults.object(forKey: Keys.weight) as? Double) ?? 70
+        usesHealthWeight = (defaults.object(forKey: Keys.usesHealthWeight) as? Bool) ?? true
+        healthWeightKilograms = defaults.object(forKey: Keys.healthWeight) as? Double
+        healthStepLengthMeters = defaults.object(forKey: Keys.healthStepLength) as? Double
         if defaults.object(forKey: Keys.autoPause) == nil {
             autoPause = true
         } else {
@@ -445,7 +662,11 @@ final class AppSettings {
         celebratedGoalKeys = Set(defaults.stringArray(forKey: Keys.celebratedGoals) ?? [])
         runGoalKm = defaults.object(forKey: Keys.runGoalKm) as? Double
         jogGoalKm = defaults.object(forKey: Keys.jogGoalKm) as? Double
-        walkGoalKm = (defaults.object(forKey: Keys.walkGoalKm) as? Double) ?? GoalDefaults.dailyWalkKm
+        walkGoalKm = (defaults.object(forKey: Keys.walkGoalKm) as? Double)
+            ?? GoalDefaults.dailyWalkKm(
+                strideMeters: (defaults.object(forKey: Keys.healthStepLength) as? Double)
+                    ?? ActivityKind.defaultWalkStrideMeters
+            )
         periodGoals = (defaults.dictionary(forKey: Keys.periodGoals) as? [String: Double]) ?? [:]
         suggestsGoalIncreases = defaults.bool(forKey: Keys.suggestsGoalIncreases)
         goalSuggestionSnoozes = (defaults.dictionary(forKey: Keys.goalSuggestionSnoozes) as? [String: Double]) ?? [:]
@@ -465,6 +686,12 @@ struct ActivityDetectionSettings: Hashable, Sendable {
     var walkMergeGapSeconds: Double
     var jogMergeGapSeconds: Double
     var runMergeGapSeconds: Double
+    /// Walking step length for distances worked out from steps.
+    var walkStrideMeters: Double = ActivityKind.defaultWalkStrideMeters
+
+    func strideMeters(for kind: ActivityKind) -> Double {
+        kind == .walk ? walkStrideMeters : kind.strideMeters
+    }
 
     func kind(fromSpeedKmh kmh: Double) -> ActivityKind {
         if kmh >= runMinSpeedKmh { return .run }

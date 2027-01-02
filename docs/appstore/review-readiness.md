@@ -1,4 +1,21 @@
-# App Review readiness: RunCheck 1.4.1 (build 2) and 1.4.0 (build 1)
+# App Review readiness: RunCheck
+
+## 1.6.2 (build 26)
+
+Checked on 1 January 2027 against the App Review Guidelines, App Store Connect and the code. **Submitted for review on 1 January 2027, 6:00 PM (Asia/Riyadh): Waiting for Review.** 1.6.1 is live.
+
+| Area | Guideline | Status |
+|---|---|---|
+| Version and build | — | **Done.** 1.6.2 created, build 26 attached. Automatic release, all users at once, keep existing rating. |
+| What's New, English and Arabic | 2.3 | **Done.** |
+| English description | 2.3 | **Fixed.** You → Tabs is now Settings → Tabs. Removed "Minimum session length and how short breaks are joined": the app has no such setting. |
+| Review notes | 2.1 | **Done.** 3,377 characters (`review-notes.md`). No recording attached. |
+| Screenshots | 2.3.3 | **Fixed.** Removed English 8 to 10 and Arabic 9, which showed the old You screen; they stay in the Asset Library. 7 English and 9 Arabic are left. **Next version:** add new Settings screenshots, and replace the last Arabic one (the 1.4.0 What's New sheet). |
+| App Privacy, Content Rights | 5.1 | OK. Data Not Collected, published. No third-party content. |
+| Permissions, privacy manifests, export compliance | 5.1.1 | OK. Health read only; manifests in the app and the widget; no non-exempt encryption. |
+| Marketing, support and privacy URLs | 1.5 | OK. All return 200. |
+| Unit tests | — | 170 passed. |
+| Look through the app on a device | 2.1 | **Not done.** Installed on an iPhone 17 Pro, not opened by the agent. |
 
 ## 1.4.1 (build 2)
 

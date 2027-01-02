@@ -44,6 +44,10 @@ struct KindFocusStack: View {
 
             HealthAccessBanner(isEmpty: breakdown.isEmpty)
 
+            if kind == .run, goalPeriod == .daily, isCurrentPeriod {
+                RaceCountdownCard()
+            }
+
             GoalRingView(
                 progress: goalMeters.map { $0 > 0 ? stats.distanceMeters / $0 : 0 } ?? 0,
                 value: Formatters.distance(stats.distanceMeters, metric: metric),
@@ -78,6 +82,14 @@ struct KindFocusStack: View {
                     value: Formatters.steps(stats.steps),
                     unit: String(localized: "steps"),
                     symbol: "shoeprints.fill"
+                )
+            }
+
+            if kind == .run, goalPeriod == .weekly, !model.trainingWeeks.isEmpty {
+                TrainingWeeksChart(
+                    weeks: model.trainingWeeks,
+                    goalMeters: model.settings.distanceGoalKm(for: .run, .weekly).map { $0 * 1000 },
+                    metric: metric
                 )
             }
 
@@ -388,8 +400,8 @@ struct SummaryRings: View {
 
     /// The modes shown as rings: the tabs that are on, or Steps when none are.
     static func shownTabs(_ settings: AppSettings) -> [ActivityTab] {
-        // Sleep has its own tab but no ring; with no activity tab on, the
-        // ring still shows steps.
+        // Sleep and Race have their own tab but no ring; with no activity
+        // tab on, the ring still shows steps.
         let enabled = settings.orderedEnabledTabs.filter(\.isActivity)
         return enabled.isEmpty ? [ActivityTab.stepper] : enabled
     }
@@ -430,13 +442,13 @@ struct SummaryRings: View {
                 value: String(localized: "\(Formatters.calories(kcal)) kcal"),
                 hasValue: kcal >= 0.5
             )
-        case .sleep:
-            // Sleep isn't a ring; `shownTabs` leaves it out.
+        case .sleep, .race:
+            // Sleep and Race aren't rings; `shownTabs` leaves them out.
             return Ring(
                 id: tab,
                 title: tab.title,
                 symbol: tab.symbol,
-                color: Palette.sleep,
+                color: tab.color,
                 progress: 0,
                 detail: "",
                 value: "",

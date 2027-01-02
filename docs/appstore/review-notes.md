@@ -2,6 +2,249 @@
 
 Paste the text below into App Store Connect → App Review Information → Notes (plain text, under 4,000 characters).
 
+## 1.6.2 (build 26)
+
+3,377 characters. Settings redesign, January 2027.
+
+```
+1. WALKTHROUGH
+No recording attached; available on request. From launch: Health permission, first-launch tab picker (Steps by default), Summary (Daily/Week/Month), a Steps or Running tab with goal ring and chart, and Settings (Tabs, Goals, Highlights, Preferences, Apple Health, About). No accounts, UGC or paid content.
+
+2. PURPOSE AND TARGET AUDIENCE
+RunCheck is a private stats app for walkers, joggers and runners. It reads Apple Health on device, sorts movement by speed into walk, jog and run, and shows daily, weekly and monthly totals against goals, plus optional sleep stats. No account or subscription; works offline. English and Arabic (Saudi wording, RTL).
+
+3. SETUP AND MAIN FEATURES
+No login. Please test on an iPhone with some step history (or zeros if Health is empty).
+a) Launch, Continue, Turn On All and Allow on the Health sheet.
+b) Tab picker: keep Steps (optionally add Running), Continue.
+c) Summary: Daily / Week / Month; swipe between days or weeks.
+d) Settings > Tabs: turn on Race. Then Settings > Goals > Race: tap Riyadh Marathon under Find a race, or enter any race. Keep Training plan on, then Save.
+e) Tap the race card at the top of Summary: stage, this week's progress, weekly plan, preparation guide, registration links.
+
+NEW IN 1.6.2:
+- The You tab is now called Settings, with its options regrouped on one screen.
+- Tab bar: up to five tabs share the bar. With more, or with larger text, the other tabs scroll and Settings stays at the end.
+- Darker green accent in light mode for easier reading.
+- Settings > About has a Rate RunCheck link to the App Store review page, shown after the app has been used on 3 different days.
+Unchanged from 1.6.1: the Race tab is optional and off by default. Race reminders are local notifications, off by default, and ask for permission only when turned on. On iPhones set to the Saudi Arabia region, Summary shows a Riyadh Marathon banner that can be closed.
+No new Health data types.
+
+4. EXTERNAL SERVICES
+Only Apple services: a daily App Store lookup (itunes.apple.com/lookup, app ID and country only) and Apple's in-app App Store page when the user taps an app in More from Mujassir. Race links open the organiser's website in the browser; RunCheck sends it no data and takes no payment. No third-party SDKs, analytics, ads, auth, payments or AI.
+
+5. REGIONAL DIFFERENCES
+The race banner shows only in the race's region. Arabic is RTL with the iPhone's number and date formats. Otherwise the same everywhere offered.
+
+6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not a medical device; no medical advice, and the race screen says so. The Riyadh Marathon is named only to identify the event. The app states it is not affiliated with the organiser and uses its own artwork, not the event's logo. The organiser's guides are linked, not copied.
+
+Permissions: Apple Health read only (steps, walking/running distance and speed, walking step length, body weight, active energy, exercise minutes, workouts, sleep analysis). Never writes to Health; the update usage string is required by HealthKit and says so. Notifications optional. Health data stays on device, not in iCloud, not for ads. App Group group.com.mujassir.runcheck shares an on-device widget snapshot only. No location, motion, camera, mic or contacts.
+Privacy: https://mujassir.com/runcheck/privacy
+Support: https://mujassir.com/runcheck/support
+```
+
+## 1.6.1
+
+3,343 characters. Race training, reminders and the Riyadh Marathon, December 2026.
+
+```
+1. WALKTHROUGH
+No recording attached; available on request. From launch: Health permission, first-launch tab picker (Steps by default), Summary (Daily/Week/Month), a Steps or Running tab with goal ring and chart, and You (Tabs, Goals, Highlights, Body, Language, Advanced, Appearance, Units, About). No accounts, UGC or paid content.
+
+2. PURPOSE AND TARGET AUDIENCE
+RunCheck is a private stats app for walkers, joggers and runners. It reads Apple Health on device, sorts movement by speed into walk, jog and run, and shows daily, weekly and monthly totals against goals, plus optional sleep stats. No account or subscription; works offline. English and Arabic (Saudi wording, RTL).
+
+3. SETUP AND MAIN FEATURES
+No login. Please test on an iPhone with some step history (or zeros if Health is empty).
+a) Launch, Continue, Turn On All and Allow on the Health sheet.
+b) Tab picker: keep Steps (optionally add Running), Continue.
+c) Summary: Daily / Week / Month; swipe between days or weeks.
+d) You > Goals > Race: tap Riyadh Marathon under Find a race, or enter any race. Keep Training plan on, then Save.
+e) Tap the race card at the top of Summary: stage, this week's progress, weekly plan, preparation guide, registration links.
+
+NEW IN 1.6.1:
+- Race training: a race goal with a countdown, weekly distance targets worked out on device from recent runs, a short preparation guide and estimated race times. General fitness guidance only.
+- Race tab: optional, off by default (You > Tabs). Past races the user adds, with splits and tips worked out on device from Apple Health.
+- Race reminders: local notifications, off by default. Permission is requested only when the user turns Reminders on. No push notifications.
+- On iPhones set to the Saudi Arabia region, Summary shows a banner for the Riyadh Marathon (6 February 2027) that can be closed. In other regions it is listed in You > Goals > Race.
+No new Health data types.
+
+4. EXTERNAL SERVICES
+Only Apple services: a daily App Store lookup (itunes.apple.com/lookup, app ID and country only) and Apple's in-app App Store page when the user taps an app in More from Mujassir. Race links open the organiser's website in the browser; RunCheck sends it no data and takes no payment. No third-party SDKs, analytics, ads, auth, payments or AI.
+
+5. REGIONAL DIFFERENCES
+The race banner shows only in the race's region. Arabic is RTL with the iPhone's number and date formats. Otherwise the same everywhere offered.
+
+6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not a medical device; no medical advice, and the race screen says so. The Riyadh Marathon is named only to identify the event. The app states it is not affiliated with the organiser and uses its own artwork, not the event's logo. The organiser's guides are linked, not copied.
+
+Permissions: Apple Health read only (steps, walking/running distance and speed, walking step length, body weight, active energy, exercise minutes, workouts, sleep analysis). Never writes to Health; the update usage string is required by HealthKit and says so. Notifications optional. Health data stays on device, not in iCloud, not for ads. App Group group.com.mujassir.runcheck shares an on-device widget snapshot only. No location, motion, camera, mic or contacts.
+Privacy: https://mujassir.com/runcheck/privacy
+Support: https://mujassir.com/runcheck/support
+```
+
+## 1.5.6 (build 1)
+
+3,493 characters. More from Mujassir, December 2026.
+
+```
+1. WALKTHROUGH
+No recording attached; available on request. From launch: Health permission, first-launch tab picker (Steps by default), Summary (Daily/Week/Month) with Step Streak and the optional Sleep tab, a Steps or Running tab with goal ring and "by this point" chart, You → Highlights (Personal bests, Year in Review), and You (Tabs, Goals, Body, Language, Advanced, Appearance, Units, About). No accounts, UGC or paid content.
+
+2. PURPOSE AND TARGET AUDIENCE
+RunCheck is a private stats app for walkers, joggers and runners. It reads Apple Health on device, sorts movement by speed into walk, jog and run, and shows daily, weekly and monthly totals against goals, plus optional sleep stats. No account or subscription; works offline. Localized in English and Arabic (Saudi wording, RTL).
+
+3. SETUP AND MAIN FEATURES
+No login. Please test on an iPhone with some step history (or zeros if Health is empty).
+a) Launch → Continue → Turn On All and Allow on the Health sheet.
+b) Tab picker: keep Steps (optionally add Running) → Continue.
+c) Summary: Daily / Week / Month; swipe between days or weeks.
+d) Steps or Running: goal ring, by-each-day, comparison chart.
+e) You: Tabs (Sleep tab is optional, off by default); Goals; Body; Language; Advanced; Units; About.
+f) Widgets: Add Widget → RunCheck; edit Daily/Weekly/Monthly, modes and Sleep.
+
+NEW IN 1.5.6:
+- You → About → More from Mujassir lists the developer's other two apps (Cassette, Offload). Tapping one shows Apple's in-app App Store page (StoreKit, SKStoreProductViewController); if it can't load, the App Store app opens instead. No tracking, no data shared, no payments in RunCheck.
+No new Health data types and no new permissions.
+Since 1.5.5 (all on device from Health): Personal bests and Year in Review (You → Highlights; Gregorian year, plus the Hijri year on a Hijri-calendar iPhone), Sleep tab → Sleep and activity, and You → About → What's New.
+
+4. EXTERNAL SERVICES
+Only Apple services: a daily App Store lookup (itunes.apple.com/lookup) for the latest version number (app ID and country only), and Apple's in-app App Store page (StoreKit), loaded only when the user taps an app in More from Mujassir. No third-party SDKs, analytics, ads, auth, payments or AI. Siri and Shortcuts answers, sleep need, personal bests and Year in Review are computed on device from Health.
+
+5. REGIONAL DIFFERENCES
+English and Arabic. Arabic is RTL with the iPhone's number/date formats. Stats week/month ranges stay Gregorian so they match Health history; streaks and sleep nights count local calendar days; Year in Review uses the Gregorian year, plus the Hijri year on a Hijri-calendar iPhone. Otherwise the same everywhere offered.
+
+6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not applicable. Activity and sleep stats only; not a medical device; no medical advice; no third-party content.
+
+Permissions: Apple Health read only (steps, walking/running distance and speed, walking step length, body weight, active energy, exercise minutes, workouts, sleep analysis). Step length and weight are read only to make distance and energy estimates match the user. Never writes to Health; the update usage string is required by HealthKit and says so. Health data stays on device, not in iCloud, not for ads. App Group group.com.mujassir.runcheck shares an on-device widget snapshot only. No location, motion, camera, mic, contacts or notifications.
+Privacy: https://mujassir.com/runcheck/privacy
+Support: https://mujassir.com/runcheck/support
+```
+
+## 1.5.5 (build 2)
+
+3,994 characters. For issue #45 (#34, #35, #39), December 2026.
+
+```
+1. WALKTHROUGH
+No recording attached; available on request. From launch: Health permission, first-launch tab picker (Steps by default), Summary (Daily/Week/Month) with Step Streak and the optional Sleep tab, a Steps or Running tab with goal ring and "by this point" chart, You → Highlights (Personal bests, Year in Review), and You (Tabs, Goals, Body, Language, Advanced, Appearance, Units, About). No accounts, UGC or paid content.
+
+2. PURPOSE AND TARGET AUDIENCE
+RunCheck is a private stats app for walkers, joggers and runners. It reads Apple Health on device, sorts movement by speed into walk, jog and run, and shows daily, weekly and monthly totals against goals, plus optional sleep stats. No account or subscription; works offline. Localized in English and Arabic (Saudi wording, RTL).
+
+3. SETUP AND MAIN FEATURES
+No login. Please test on an iPhone with some step history (or zeros if Health is empty).
+a) Launch → Continue → Turn On All and Allow on the Health sheet.
+b) Tab picker: keep Steps (optionally add Running) → Continue.
+c) Summary: Daily / Week / Month; swipe between days or weeks.
+d) Steps or Running: goal ring, by-each-day, comparison chart.
+e) You: Tabs (Sleep tab is optional, off by default); Goals; Body; Language; Advanced; Units; About.
+f) Widgets: Add Widget → RunCheck; edit Daily/Weekly/Monthly, modes and Sleep.
+
+NEW IN 1.5.5 (all computed on device from Health data the app already reads):
+- Personal bests (You → Highlights → Personal bests): fastest km/mile, 5 km and 10 km; longest run, jog and walk; most steps in a day and a week; most distance in a day. Worked out from the last year of Health data and kept on the iPhone. Sessions that set a record show a trophy and a Personal best card.
+- Year in Review (You → Highlights; a Summary card in December and January, and on a Hijri-calendar iPhone one for the Hijri year in Dhu al-Hijjah and Muharram, with a Gregorian / Hijri switch; each card can be closed for the year): totals, active days, best month, streaks, bests and sleep for this year or last year, shareable as an image card through the system share sheet.
+- Sleep tab → Sleep and activity: compares the last 90 days (sleep after step-goal days, steps and run speed after nights at the sleep goal); shown only with enough data.
+- You → About → What's New lists every version.
+No new Health data types and no new permissions. Nothing leaves the iPhone.
+Since 1.5.1: more accurate sleep nights, sleep needed and sleep debt, a Sleep widget option.
+
+4. EXTERNAL SERVICES
+None except a daily App Store lookup (itunes.apple.com/lookup) for the latest version number (app ID and country only). No third-party SDKs, analytics, ads, auth, payments or AI. Siri and Shortcuts answers, sleep need, personal bests and Year in Review are computed on device from Health.
+
+5. REGIONAL DIFFERENCES
+English and Arabic. Arabic is RTL with the iPhone's number/date formats. Stats week/month ranges stay Gregorian so they match Health history; streaks and sleep nights count local calendar days; Year in Review uses the Gregorian year, plus the Hijri year on a Hijri-calendar iPhone; display formatting follows the region. Otherwise the same everywhere offered.
+
+6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not applicable. Activity and sleep stats only; not a medical device; no medical advice; no third-party content.
+
+Permissions: Apple Health read only (steps, walking/running distance and speed, walking step length, body weight, active energy, exercise minutes, workouts, sleep analysis). Step length and weight are read only to make distance and energy estimates match the user. Never writes to Health; the update usage string is required by HealthKit and says so. Health data stays on device, not in iCloud, not for ads. App Group group.com.mujassir.runcheck shares an on-device widget snapshot only. No location, motion, camera, mic, contacts or notifications.
+Privacy: https://mujassir.com/runcheck/privacy
+Support: https://mujassir.com/runcheck/support
+```
+
+## 1.5.1 (build 2)
+
+3,774 characters. For issue #33 (sleep from #32), December 2026.
+
+```
+1. WALKTHROUGH
+No screen recording attached; available on request. From launch: Health permission, first-launch tab picker (Steps by default), Summary (Daily/Week/Month) with Step Streak and the optional Sleep tab, a Steps or Running tab with goal ring and "by this point" chart, and You (Tabs, Goals, Body, Language, Advanced, Appearance, Units, About). No accounts, UGC or paid content.
+
+2. PURPOSE AND TARGET AUDIENCE
+RunCheck is a private stats app for walkers, joggers and runners. It reads Apple Health on device, sorts movement by speed into walk, jog and run, and shows daily, weekly and monthly totals against goals, plus optional sleep stats. No account or subscription; works offline. Localized in English and Arabic (Saudi wording, RTL).
+
+3. SETUP AND MAIN FEATURES
+No login. Please test on an iPhone with some step history (or zeros if Health is empty).
+a) Launch → Continue → Turn On All and Allow on the Health sheet.
+b) Tab picker: keep Steps (optionally add Running) → Continue.
+c) Summary: Daily / Week / Month; swipe between days or weeks.
+d) Steps or Running: goal ring, by-each-day, comparison chart.
+e) You: Tabs (Sleep tab is optional, off by default); Goals; Body; Language; Advanced; Units; About.
+f) Widgets: Add Widget → RunCheck; edit Daily/Weekly/Monthly, modes and Sleep.
+
+NEW IN 1.5.1 (sleep; Sleep tab is optional: You → Tabs → Sleep):
+- More accurate nights: naps are kept apart from the main night; when an Apple Watch and another app both record sleep, one source is used; wake-ups count only awake stretches of 2 minutes or more.
+- Sleep needed tonight = sleep goal + a small amount for activity + half the sleep debt. Shown on Sleep → Daily and in You → Goals (Daily). New cards: asleep timeline, naps, restorative sleep, sleep debt, stage totals with the usual range, and a sleep streak.
+- Week and Month: each night's bar is split into Deep, Core and REM.
+- Widgets: edit widget → Sleep shows last night vs the goal (Today) or the average night (This Week / This Month). Step and sleep streaks show from 2 days or nights in a row.
+No new Health data types: sleep analysis was already read in 1.4.1. Sleep is read and computed on device only; nothing leaves the iPhone.
+Since 1.5.0, also: Siri and Shortcuts (App Intents), step streaks, and step length and weight from Health (You → Body).
+
+4. EXTERNAL SERVICES
+None except a daily App Store lookup (itunes.apple.com/lookup) for the latest version number (app ID and country only). No third-party SDKs, analytics, ads, auth, payments or AI. Siri and Shortcuts answers and sleep need are computed on device from Health. On-device: HealthKit, App Intents, SwiftUI, Swift Charts, WidgetKit.
+
+5. REGIONAL DIFFERENCES
+English and Arabic. Arabic is RTL with the iPhone's number/date formats. Stats week/month ranges stay Gregorian so they match Health history; streaks and sleep nights count local calendar days; display formatting follows the region. Otherwise the same everywhere offered.
+
+6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not applicable. Activity and sleep stats only; not a medical device; no medical advice; no third-party content.
+
+Permissions: Apple Health read only (steps, walking/running distance and speed, walking step length, body weight, active energy, exercise minutes, workouts, sleep analysis). Step length and weight are read only to make distance and energy estimates match the user. Never writes to Health; the update usage string is required by HealthKit and says so. Health data stays on device, not in iCloud, not for ads. App Group group.com.mujassir.runcheck shares an on-device widget snapshot only. No location, motion, camera, mic, contacts or notifications.
+Privacy: https://mujassir.com/runcheck/privacy
+Support: https://mujassir.com/runcheck/support
+```
+
+## 1.5.0 (build 1)
+
+3,611 characters. Entered in App Store Connect for issue #31 on 9 December 2026.
+
+```
+1. WALKTHROUGH
+No screen recording attached; available on request. From launch: Health permission, first-launch tab picker (Steps by default), Summary (Daily/Week/Month) with the new Step Streak card, a Steps or Running tab with goal ring and "by this point" chart, and You (Tabs, Goals, Body, Language, Advanced, Appearance, Units, About). No accounts, UGC or paid content.
+
+2. PURPOSE AND TARGET AUDIENCE
+RunCheck is a private stats app for walkers, joggers and runners. It reads Apple Health on device, sorts movement by speed into walk, jog and run, and shows daily, weekly and monthly totals against goals, plus optional sleep stats. No account or subscription; works offline. Localized in English and Arabic (Saudi wording, RTL).
+
+3. SETUP AND MAIN FEATURES
+No login. Please test on an iPhone with some step history (or zeros if Health is empty).
+a) Launch → Continue → Turn On All and Allow on the Health sheet.
+b) Tab picker: keep Steps (optionally add Running) → Continue.
+c) Summary: Daily / Week / Month; swipe between days or weeks.
+d) Steps or Running: goal ring, by-each-day, comparison chart.
+e) You: Tabs (Sleep tab is optional, off by default); Goals; Body; Language; Advanced; Units; About.
+f) Widgets: Add Widget → RunCheck; edit Daily/Weekly/Monthly and modes.
+
+NEW IN 1.5.0:
+- Siri and Shortcuts (App Intents, no SiriKit entitlement): say "How many steps have I taken in RunCheck", "RunCheck energy today", "RunCheck goal progress", or "How far have I been walking in RunCheck". Answers are spoken and shown as a snippet. "Open Tab" opens a RunCheck tab. All are also in the Shortcuts app. If Health access is missing, RunCheck opens instead of answering. English and Arabic phrases.
+- Step streaks: Summary (Daily, today) shows the current and best run of days at the step goal. Widgets have an optional Step Streak chip (edit widget → Step Streak).
+- Step length and weight: walking distance from steps uses the 30-day average walking step length from Health, and energy uses the latest body weight from Health. You → Body shows both, with a Use weight from Health toggle and a manual weight fallback. Updating users see the Health sheet once more for these two read types.
+
+4. EXTERNAL SERVICES
+None except a daily App Store lookup (itunes.apple.com/lookup) for the latest version number (app ID and country only). No third-party SDKs, analytics, ads, auth, payments or AI. Siri and Shortcuts answers are computed on device from Health. On-device: HealthKit, App Intents, SwiftUI, Swift Charts, WidgetKit.
+
+5. REGIONAL DIFFERENCES
+English and Arabic. Arabic is RTL with the iPhone's number/date formats. Stats week/month ranges stay Gregorian so they match Health history; streaks count local calendar days; display formatting follows the region. Otherwise the same everywhere offered.
+
+6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not applicable. Activity and sleep stats only; not a medical device; no medical advice; no third-party content.
+
+Permissions: Apple Health read only (steps, walking/running distance and speed, walking step length, body weight, active energy, exercise minutes, workouts, sleep analysis). Step length and weight are read only to make distance and energy estimates match the user. Never writes to Health; the update usage string is required by HealthKit and says so. Health data stays on device, not in iCloud, not for ads. App Group group.com.mujassir.runcheck shares an on-device widget snapshot only. No location, motion, camera, mic, contacts or notifications.
+Privacy: https://mujassir.com/runcheck/privacy
+Support: https://mujassir.com/runcheck/support
+```
+
 ## 1.4.1 (build 2)
 
 3,480 characters. Entered in App Store Connect for issue #29 on 7 December 2026.

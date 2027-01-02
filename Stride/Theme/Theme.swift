@@ -1,13 +1,18 @@
 import SwiftUI
 
 enum Palette {
+    /// Emerald in light mode, bright green in dark mode.
     static let accent = Color("AccentColor")
+    /// Text and icons on top of `accent`: white on the emerald, black on the
+    /// bright green, which is too light for white text.
+    static let onAccent = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? .black : .white })
     static let walk = Color("WalkColor")
     static let jog = Color("JogColor")
     static let run = Color("RunColor")
     static let steps = Color.cyan
     static let energy = Color.purple
     static let sleep = Color.indigo
+    static let race = Color.pink
     static let ringTrack = Color.primary.opacity(0.08)
 }
 
@@ -53,6 +58,25 @@ enum Formatters {
     static func distance(_ meters: Double, metric: Bool) -> String {
         let value = distanceValue(meters, metric: metric)
         let unit = distanceUnit(meters, metric: metric)
+        return String(localized: "\(value) \(unit)", comment: "A value and its unit, e.g. 3.20 km")
+    }
+
+    static func bodyWeight(_ kilograms: Double, metric: Bool) -> String {
+        metric
+            ? String(localized: "\(Int(kilograms.rounded())) kg")
+            : String(localized: "\(Int((kilograms * 2.20462).rounded())) lb")
+    }
+
+    static func stepLength(_ meters: Double, metric: Bool) -> String {
+        metric
+            ? String(localized: "\(Int((meters * 100).rounded())) cm")
+            : String(localized: "\(Int((meters / 0.0254).rounded())) in")
+    }
+
+    /// A planned distance, without the decimals of a measured one ("30 km").
+    static func plannedDistance(_ meters: Double, metric: Bool) -> String {
+        let value = (meters / (metric ? 1000 : 1609.344)).formatted(.number.precision(.fractionLength(0...1)))
+        let unit = metric ? String(localized: "km", comment: "Unit: kilometres") : String(localized: "mi", comment: "Unit: miles")
         return String(localized: "\(value) \(unit)", comment: "A value and its unit, e.g. 3.20 km")
     }
 

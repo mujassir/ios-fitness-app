@@ -29,7 +29,7 @@ No account, no ads, works offline. RunCheck only reads Apple Health, and your da
 The full list, with screenshots of each screen, is in [docs/features.md](docs/features.md).
 
 ### Tabs
-- **Summary** and **You** are always shown. **Running**, **Jogging**, **Walk**, **Steps** and **Energy** are optional tabs. New installs default to **Steps** and pick tabs on first launch; change them any time in **You → Tabs**.
+- **Summary** and **Settings** are always shown. **Running**, **Jogging**, **Walk**, **Steps** and **Energy** are optional tabs. New installs default to **Steps** and pick tabs on first launch; change them any time in **Settings → Tabs**.
 - When the tabs don't all fit, swipe the tab bar.
 - Each kind has one colour everywhere: Summary green, Running red, Jogging orange, Walk blue, Steps cyan, Energy purple.
 
@@ -54,11 +54,17 @@ The full list, with screenshots of each screen, is in [docs/features.md](docs/fe
 ### Steps and Energy
 - **Steps**: steps against the step goal, distance, energy, and steps **By each day**.
 - **Energy**: active energy against the energy goal, time, steps, energy by kind, and energy **By each day**.
+- **Race**: your next race, estimated times, weekly running, and past races from start to finish: how much you ran, jogged, walked and stopped, splits, and tips for next time.
 
 ### Sessions
 - Built from Health's minute-by-minute speed. Runs are found first, then jogs, then walks, and each minute belongs to one session, so a long run with a few slow minutes stays one run.
 - Walk sessions only count steady walks, so moving around at home or the office adds to Walk totals but isn't listed.
 - Session detail: **Distance**, **Avg speed**, **Energy** and **Steps** tiles; Speed, Pace and Tempo cards (average, minimum, maximum); a graph; and **Each km** (or mile) with the time and speed for each one.
+
+### Highlights
+- **Personal bests**: fastest km, 5 km and 10 km, longest run, jog and walk, and best step days and weeks. Sessions that set one get a trophy.
+- **Year in Review**: the year's steps, distance, sessions, best month, streaks and sleep, shared as a card. Summary offers it in December and January; with the Hijri calendar, also the Hijri year in Dhu al-Hijjah and Muharram.
+- **Sleep and activity**: on the Sleep tab, how your sleep links to steps and run speed over the last 90 days.
 
 ### You
 - **Tabs**: turn the optional tabs on or off.
@@ -68,7 +74,7 @@ The full list, with screenshots of each screen, is in [docs/features.md](docs/fe
 - **Pace**: the speeds where jogging and running start.
 - **Sessions**: the minimum length and the join window for walks, jogs and runs.
 - **Apple Health**: access status, and a shortcut to allow or manage it.
-- **About**: version, Check for Updates, Privacy Policy and Support.
+- **About**: version, Rate RunCheck (after 3 days of use), What’s New (every version’s new features), Check for Updates, Privacy Policy and Support.
 
 ### Behind the scenes
 - If Health access is missing, RunCheck asks again on launch, and offers to open Health when it still can't read anything.

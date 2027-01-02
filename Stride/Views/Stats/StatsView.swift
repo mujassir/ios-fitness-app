@@ -113,7 +113,18 @@ struct StatsView: View {
 
                     if focus == .summary, period == .daily, isReady,
                        Calendar.current.isDateInToday(selectedDay) {
+                        // The race being trained for, or an event to train for.
+                        if model.settings.activeRace != nil {
+                            RaceCountdownCard()
+                        } else {
+                            RaceEventBanner()
+                        }
                         InsightCards()
+                        YearInReviewBanner()
+                        // Only once there are 2 days in a row.
+                        if model.stepStreak.current > 1 {
+                            StepStreakCard()
+                        }
                     }
 
                     Group {
@@ -352,6 +363,9 @@ struct StatsView: View {
                 days: days,
                 selectedDay: selectedDay
             )
+        case .race:
+            // Race has its own screen, `RaceTabView`.
+            EmptyView()
         case .steps:
             StepsFocusStack(
                 breakdown: breakdown,
@@ -561,6 +575,7 @@ struct StatsView: View {
                 ForEach(-pastWeekLimit...0, id: \.self) { offset in
                     WeekDayStrip(
                         tint: focus.color,
+                        onTint: focus.onColor,
                         dates: StatsPeriod.daysInWeek(containing: weekStart(for: offset)),
                         selectedDay: Bindable(selection).selectedDay
                     )
@@ -621,6 +636,7 @@ struct StatsView: View {
 
             MonthStrip(
                 tint: focus.color,
+                onTint: focus.onColor,
                 monthStarts: (-pastMonthTiles...0).map(monthStart(for:)),
                 selectedMonthStart: selectedMonthStart
             ) { start in
@@ -653,6 +669,7 @@ struct StatsView: View {
                 ForEach(-pastMonthLimit...0, id: \.self) { offset in
                     MonthWeekStrip(
                         tint: focus.color,
+                        onTint: focus.onColor,
                         // Every week of the month, so this month's tiles keep
                         // their size; weeks still to come are greyed out.
                         weekStarts: StatsPeriod.weekStarts(
@@ -701,6 +718,7 @@ struct StatsView: View {
 
 private struct MonthStrip: View {
     let tint: Color
+    let onTint: Color
     let monthStarts: [Date]
     let selectedMonthStart: Date
     let select: (Date) -> Void
@@ -723,7 +741,7 @@ private struct MonthStrip: View {
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
-                    .foregroundStyle(isSelected ? Color.white : Color.primary)
+                    .foregroundStyle(isSelected ? onTint : Color.primary)
                     .background(
                         isSelected ? tint : Color.primary.opacity(0.06),
                         in: RoundedRectangle(cornerRadius: 14, style: .continuous)
@@ -739,6 +757,7 @@ private struct MonthStrip: View {
 
 private struct MonthWeekStrip: View {
     let tint: Color
+    let onTint: Color
     let weekStarts: [Date]
     @Binding var selectedWeekStart: Date
 
@@ -766,7 +785,7 @@ private struct MonthWeekStrip: View {
                     .foregroundStyle(
                         isFuture
                             ? Color.primary.opacity(0.28)
-                            : isSelected ? Color.white : Color.primary
+                            : isSelected ? onTint : Color.primary
                     )
                     .background(
                         isSelected
@@ -788,6 +807,7 @@ private struct MonthWeekStrip: View {
 
 private struct WeekDayStrip: View {
     let tint: Color
+    let onTint: Color
     let dates: [Date]
     @Binding var selectedDay: Date
 
@@ -812,7 +832,7 @@ private struct WeekDayStrip: View {
                     .foregroundStyle(
                         isFuture
                             ? Color.primary.opacity(0.28)
-                            : isSelected ? Color.white : Color.primary
+                            : isSelected ? onTint : Color.primary
                     )
                     .background(
                         isSelected
@@ -1191,8 +1211,14 @@ private struct KindStatsCard: View {
 }
 
 struct HealthSessionRow: View {
+    @Environment(AppModel.self) private var model
     let session: HealthActivitySession
     let metric: Bool
+
+    private var isPersonalBest: Bool {
+        let shown = PersonalBestKind.shown(metric: metric)
+        return model.settings.personalBests.records(setBy: session).contains { shown.contains($0.kind) }
+    }
 
     var body: some View {
         HStack(spacing: 14) {
@@ -1205,8 +1231,16 @@ struct HealthSessionRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 // Lists show one kind at a time, so the date says more than
                 // repeating "Running" on every row.
-                Text(session.start.formatted(.dateTime.day().month(.abbreviated)))
-                    .font(.headline)
+                HStack(spacing: 6) {
+                    Text(session.start.formatted(.dateTime.day().month(.abbreviated)))
+                        .font(.headline)
+                    if isPersonalBest {
+                        Image(systemName: "trophy.fill")
+                            .font(.caption)
+                            .foregroundStyle(.yellow)
+                            .accessibilityLabel("Personal best")
+                    }
+                }
                 Text(session.start.formatted(date: .omitted, time: .shortened))
                     .font(.caption)
                     .foregroundStyle(.secondary)

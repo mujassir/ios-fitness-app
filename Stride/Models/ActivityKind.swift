@@ -67,9 +67,14 @@ enum ActivityKind: String, Codable, CaseIterable, Identifiable {
         }
     }
 
+    /// Walking step length used when Apple Health has none (issue #20).
+    static let defaultWalkStrideMeters = 0.76
+
+    /// Typical step length for each kind. Walking uses Apple Health's own
+    /// step length when there is one; see `ActivityDetectionSettings`.
     var strideMeters: Double {
         switch self {
-        case .walk: 0.76
+        case .walk: Self.defaultWalkStrideMeters
         case .jog: 0.90
         case .run: 1.05
         }
